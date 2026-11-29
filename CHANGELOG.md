@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta2
 
-- A shelf toast announces an available DSlot system update after boot or wake.
+- With Wi-Fi connected, the shelf shows a short notice when a newer DSlot update is available after boot or wake. Open System → Update to install it.
+- System notices lead with the message itself, and menus, help and update messages use the DSlot name.
 
 ## 1.0.0-beta1
 
