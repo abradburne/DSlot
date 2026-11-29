@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A shelf toast announces an available DSlot system update after boot or wake.
+
 ## 1.0.0-beta1
 
 The first beta of DSlot 1.0: a Home page across every console, artwork DSlot fetches itself,

@@ -70,7 +70,7 @@ impl Status {
     /// it doesn't know (only where it is plain words, never a URL or a tool's output), else a
     /// line saying the journal has it. `None` where there is nothing to say.
     pub fn message(&self) -> Option<String> {
-        let here = format!("nibOS {}", self.version);
+        let here = format!("DSlot {}", self.version);
         let line = match self.code.as_str() {
             // Nothing newer.
             "none_published" => format!("No updates published yet ({here})"),
@@ -96,7 +96,7 @@ impl Status {
             "damaged" => "The download was damaged: try again".into(),
             // The device.
             "low_battery" => "Charge to 30% or plug the charger in, then try again".into(),
-            "not_confirmed" => "Update once nibOS has started properly".into(),
+            "not_confirmed" => "Update once DSlot has started properly".into(),
             "no_slot" | "no_second_slot" => {
                 "This card can't be updated: it has no second system".into()
             }
@@ -110,7 +110,9 @@ impl Status {
             }
             "no_update_source" | "no_update_key" => "Updates aren't set up on this system".into(),
             // Anything else (io_error among them): the updater's own words.
-            _ if !self.detail.is_empty() && plain(&self.detail) => self.detail.clone(),
+            _ if !self.detail.is_empty() && plain(&self.detail) => {
+                self.detail.replace("nibOS", "DSlot")
+            }
             "" if self.phase == "current" => format!("You're up to date ({here})"),
             "" if self.phase == "error" => {
                 "Something went wrong: the journal has the details".into()
@@ -132,6 +134,25 @@ impl Status {
     /// The download's size in megabytes, as a person would round it.
     pub fn megabytes(&self) -> u64 {
         (self.size + 500_000) / 1_000_000
+    }
+}
+
+/// Versions announced on the shelf during this DSlot session, including across games.
+#[derive(Default)]
+pub struct Announcements(std::collections::HashSet<String>);
+
+impl Announcements {
+    pub fn next(&mut self) -> Option<String> {
+        let version = std::fs::read_to_string("/run/nibos-update-discovery/version").ok()?;
+        self.new_version(&version)
+    }
+
+    fn new_version(&mut self, version: &str) -> Option<String> {
+        let version = version.trim();
+        if version.is_empty() || !self.0.insert(version.to_owned()) {
+            return None;
+        }
+        Some(format!("DSlot {version} available · System → Update"))
     }
 }
 
@@ -239,6 +260,18 @@ mod tests {
     use super::*;
 
     #[test]
+    fn announces_each_available_version_once() {
+        let mut seen = Announcements::default();
+        assert_eq!(seen.new_version(""), None);
+        assert_eq!(
+            seen.new_version("1.0.0\n").as_deref(),
+            Some("DSlot 1.0.0 available · System → Update")
+        );
+        assert_eq!(seen.new_version("1.0.0"), None);
+        assert!(seen.new_version("1.0.1").is_some());
+    }
+
+    #[test]
     fn reads_the_status() {
         let s = parse(
             r#"{"phase":"downloading","detail":"","version":"0.1.0-alpha1","edition":"dslot",
@@ -269,7 +302,7 @@ mod tests {
         };
         assert_eq!(
             s("current", "none_published", "").message().unwrap(),
-            "No updates published yet (nibOS 0.1.0-alpha1)"
+            "No updates published yet (DSlot 0.1.0-alpha1)"
         );
         assert_eq!(
             s("error", "no_network", "No network").message().unwrap(),
@@ -294,7 +327,7 @@ mod tests {
             .contains("weird"));
         assert_eq!(
             s("current", "", "").message().unwrap(),
-            "You're up to date (nibOS 0.1.0-alpha1)"
+            "You're up to date (DSlot 0.1.0-alpha1)"
         );
         assert_eq!(s("available", "", "").message(), None);
     }

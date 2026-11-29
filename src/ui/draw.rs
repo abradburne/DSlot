@@ -88,7 +88,7 @@ const NOTICE_LINES: usize = 6;
 /// What the stopped notice shows: the reason, the bug report's outcome and its code once it has
 /// one (shown large), and the line of hints under it all (empty while the report is on its way).
 pub struct NoticeShown<'a> {
-    pub title: &'static str,
+    pub title: Option<&'static str>,
     pub text: &'a str,
     pub outcome: Option<String>,
     pub code: Option<&'a str>,
@@ -2618,9 +2618,8 @@ impl Ui<'_> {
         Ok(())
     }
 
-    /// Subtle progress pill in the top-right corner of the top screen while a background artwork
-    /// download is running (or briefly after it completes) after the menu is closed.
-    pub fn draw_artwork_pill(&mut self, text: &str, progress: Option<f32>) -> Result<(), String> {
+    /// A shelf toast in the top corner, optionally showing download progress.
+    pub fn draw_status_pill(&mut self, text: &str, progress: Option<f32>) -> Result<(), String> {
         let v = self.top;
         self.canvases[v.c].set_clip_rect(v.rect(0.0, 0.0, SW, SH));
         const PAD_X: f32 = 14.0;
@@ -2690,21 +2689,17 @@ impl Ui<'_> {
             (true, false) => 56.0,
             (true, true) => 128.0,
         };
-        let height = 150.0 + lines.len().min(NOTICE_LINES) as f32 * step + outcome_h;
+        let title_height = if shown.title.is_some() { 50.0 } else { 0.0 };
+        let height = 100.0 + title_height + lines.len().min(NOTICE_LINES) as f32 * step + outcome_h;
         let (x, width) = (40.0, SW - 80.0);
         let top = (SH - height) / 2.0;
         self.white[v.c].set_alpha_mod(255);
         self.white[v.c].set_color_mod(PANEL.r, PANEL.g, PANEL.b);
         self.canvases[v.c].copy(&self.white[v.c], None, v.rect(x, top, width, height))?;
-        self.text(
-            v,
-            shown.title,
-            (28.0, true),
-            (SW / 2.0, top + 22.0),
-            0.5,
-            RED,
-        )?;
-        let mut y = top + 74.0;
+        if let Some(title) = shown.title {
+            self.text(v, title, (28.0, true), (SW / 2.0, top + 22.0), 0.5, RED)?;
+        }
+        let mut y = top + 24.0 + title_height;
         for line in lines.iter().take(NOTICE_LINES) {
             self.text(v, line, (20.0, false), (x + 24.0, y), 0.0, WHITE)?;
             y += step;
@@ -2717,8 +2712,8 @@ impl Ui<'_> {
                 self.text(v, code, (56.0, true), (SW / 2.0, y), 0.5, WHITE)?;
             }
         }
-        let hint = if shown.hint.is_empty() {
-            String::new()
+        let hint = if shown.hint.is_empty() || shown.title.is_none() {
+            shown.hint.to_owned()
         } else {
             format!(
                 "The whole log: {}   \u{b7}   {}",

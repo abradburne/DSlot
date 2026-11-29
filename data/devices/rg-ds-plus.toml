@@ -3,7 +3,7 @@
 # `board` is nibOS's name for it (NIBOS_BOARD in /usr/lib/nibos/board.conf).
 board = "rg-ds-plus"
 name = "Anbernic RG DS+"
-source = "nibOS board notes: boards/rg-ds-plus"
+source = "DSlot board notes: boards/rg-ds-plus"
 
 [[specs]]
 label = "Chip"

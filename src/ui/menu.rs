@@ -329,7 +329,7 @@ impl Item {
             Item::BluetoothPower => "Bluetooth",
             Item::Gadget { name, .. } => name,
             Item::PairNew => "Pair a new device",
-            Item::UpdateVersion => "nibOS",
+            Item::UpdateVersion => "DSlot",
             Item::UpdateChannel => "Updates",
             Item::UpdateState => "Update",
             Item::WhatsNew => "What's new",
@@ -460,11 +460,11 @@ impl SysRow {
     fn label(self) -> &'static str {
         match self {
             SysRow::Board => "Board",
-            SysRow::Nibos => "nibOS",
+            SysRow::Nibos => "DSlot",
             SysRow::Kernel => "Kernel",
             SysRow::Uptime => "Up for",
             SysRow::Slot => "Slot",
-            SysRow::Dslot => "DSlot",
+            SysRow::Dslot => "Launcher",
             SysRow::Memory => "Memory",
             SysRow::Available => "Available",
             SysRow::DslotMemory => "DSlot's own",
@@ -1239,10 +1239,15 @@ impl Menu {
             }
             (Page::System, Part::Help) => {
                 let reading = self.help.reading().is_some();
-                items.extend(self.help.rows().into_iter().map(|r| match r {
-                    r if !reading => Item::HelpTopic(r.label),
-                    r if r.heading => Item::HelpHeading(r.label),
-                    r => Item::HelpLine(r.label),
+                items.extend(self.help.rows().into_iter().map(|row| {
+                    let label = row.label.replace("nibOS", "DSlot");
+                    if !reading {
+                        Item::HelpTopic(label)
+                    } else if row.heading {
+                        Item::HelpHeading(label)
+                    } else {
+                        Item::HelpLine(label)
+                    }
                 }));
             }
             (Page::System, _) => {}
@@ -1296,7 +1301,7 @@ impl Menu {
             (Page::Update, _) if self.reading_notes => {
                 let notes = self.update_notes.as_ref().map_or("", |(_, n)| n.as_str());
                 items.extend(
-                    update::wrap(notes, NOTES_WIDTH)
+                    update::wrap(&notes.replace("nibOS", "DSlot"), NOTES_WIDTH)
                         .into_iter()
                         .map(Item::NoteLine),
                 );
@@ -1697,12 +1702,12 @@ impl Menu {
         }
         let s = update::status().unwrap_or_default();
         if self.update_notice.is_none() && !s.updated_to.is_empty() {
-            self.update_notice = Some(format!("Updated to nibOS {}", s.updated_to));
+            self.update_notice = Some(format!("Updated to DSlot {}", s.updated_to));
             self.update_notes = update::notes_for(&s.updated_to).map(|n| (s.updated_to.clone(), n));
             update::start("ack");
         } else if self.update_notice.is_none() && !s.failed.is_empty() {
             self.update_notice = Some(format!(
-                "The update to nibOS {} didn't start: you're back on {}",
+                "The update to DSlot {} didn't start: you're back on {}",
                 s.failed, s.version
             ));
             update::start("ack");
@@ -2405,7 +2410,7 @@ impl Menu {
             let s = self.update.as_ref().map(|(s, _)| s);
             match (&self.update_notice, s) {
                 _ if self.reading_notes => match &self.update_notes {
-                    Some((v, _)) => format!("What's new in nibOS {v}"),
+                    Some((v, _)) => format!("What's new in DSlot {v}"),
                     None => "What's new".into(),
                 },
                 (Some(notice), _) => notice.clone(),
@@ -2414,17 +2419,17 @@ impl Menu {
                     "current" | "error" => s
                         .message()
                         .and_then(|m| update::wrap(&m, NOTES_WIDTH).into_iter().next())
-                        .unwrap_or_else(|| "nibOS updates".into()),
-                    "available" => format!("nibOS {} is available", s.available),
+                        .unwrap_or_else(|| "DSlot updates".into()),
+                    "available" => format!("DSlot {} is available", s.available),
                     "downloading" => format!(
-                        "Downloading nibOS {}\u{2026} you can keep playing",
+                        "Downloading DSlot {}\u{2026} you can keep playing",
                         s.available
                     ),
-                    "paused" => format!("Downloading nibOS {} is paused", s.available),
-                    "ready" => format!("nibOS {} is ready to install", s.available),
-                    _ => "nibOS updates".into(),
+                    "paused" => format!("Downloading DSlot {} is paused", s.available),
+                    "ready" => format!("DSlot {} is ready to install", s.available),
+                    _ => "DSlot updates".into(),
                 },
-                _ => "nibOS updates".into(),
+                _ => "DSlot updates".into(),
             }
         };
         let title = match (self.page, cx.game) {
@@ -2441,7 +2446,9 @@ impl Menu {
                 _ => "Box art, cart labels and disc art".to_owned(),
             },
             (Page::System, _) if here.1 == Part::About => self.sys.summary(),
-            (Page::System, _) if here.1 == Part::Help => self.help.title(),
+            (Page::System, _) if here.1 == Part::Help => {
+                self.help.title().replace("nibOS", "DSlot")
+            }
             (Page::System, _) => "DSlot and the device".to_owned(),
             (Page::View, _) if cx.settings.page.is_home() => "How Home is shown".to_owned(),
             (Page::View, _) if cx.console == Console::Apps => "How Apps are shown".to_owned(),
@@ -2659,7 +2666,7 @@ impl Menu {
             Item::Rollback => self
                 .update
                 .as_ref()
-                .map(|(s, _)| format!("nibOS {}", s.previous)),
+                .map(|(s, _)| format!("DSlot {}", s.previous)),
             Item::Sys(row) => self.sys_value(*row).and_then(|(_, note)| note),
             Item::ClockRow(ClockRow::Manual) => {
                 Some("network time goes off until turned back on".into())
@@ -3089,7 +3096,7 @@ impl Menu {
             | Item::RaEarned { .. }
             | Item::RaNoneEarned => self.ra.value(item, r == self.row, self.armed == Some(r)),
             Item::SpeakerTuning => text(match self.tuning {
-                Some(nibkit::audio::Tuning::Nibos) => "nibOS",
+                Some(nibkit::audio::Tuning::Nibos) => "DSlot",
                 Some(nibkit::audio::Tuning::Official) => "Official",
                 Some(nibkit::audio::Tuning::Other) => "Other",
                 Some(nibkit::audio::Tuning::None) => "None",
@@ -4434,10 +4441,10 @@ mod tests {
             labels(&menu, &cx),
             [
                 "Board",
-                "nibOS",
+                "DSlot",
                 "Up for",
                 "Slot",
-                "DSlot",
+                "Launcher",
                 "Memory",
                 "Available",
                 "DSlot's own",
@@ -4454,17 +4461,17 @@ mod tests {
             ]
         );
         let shown = menu.shown(&cx);
-        assert_eq!(shown.title, "nibOS 0.1.0-alpha2 on Anbernic RG DS+");
+        assert_eq!(shown.title, "DSlot 0.1.0-alpha2 on Anbernic RG DS+");
         let row = |label: &str| shown.rows.iter().find(|r| r.label == label).unwrap();
         let prompt = |text: &str| Value::Prompt {
             text: text.into(),
             warning: false,
         };
         assert_eq!(
-            row("nibOS").value,
+            row("DSlot").value,
             prompt("0.1.0-alpha2 \u{b7} dslot \u{b7} stable")
         );
-        assert_eq!(row("nibOS").source.as_deref(), Some("build b32321d"));
+        assert_eq!(row("DSlot").source.as_deref(), Some("build b32321d"));
         assert_eq!(row("Up for").value, prompt("15 min"));
         assert_eq!(row("Slot").value, prompt("B"));
         assert_eq!(row("Memory").value, Value::Slider(57));

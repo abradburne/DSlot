@@ -50,8 +50,7 @@ const USAGE: &str = "usage: dslot [--roms DIR]... [--swap] [--shot FILE.png] [--
   --launch ROM     start one game as the shelf would (its emulator, settings and saves
                    folder), without the shelf; exits with the emulator's status
 
-  DSLOT_KMS=0      no skeleton at start-up (on nibOS: the shelf's layout straight through
-                   KMS while SDL and GL start)
+  DSLOT_KMS=0      skip the shelf preview drawn through KMS while SDL and GL start
   DSLOT_PRELOAD=0  leave loading Mesa to SDL rather than starting it at once
   DSLOT_WAIT_FOR   a mount point to wait for (up to 3 s) before listing games
   DSLOT_SWAP=1     as --swap
@@ -110,6 +109,7 @@ fn run() -> Result<(), String> {
         searched: Default::default(),
         outputs: std::sync::Mutex::new(None),
         last_frame: std::sync::Mutex::new(None),
+        update_announcements: Default::default(),
         notices: std::sync::Mutex::new(notices::Notices::system()),
         deferred_scan: std::sync::Mutex::new(Vec::new()),
         pending_folders: std::sync::Mutex::new(None),

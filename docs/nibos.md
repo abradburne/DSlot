@@ -126,7 +126,7 @@ zone picker and the fields; from the section itself it closes the menu. The pars
 ## Notices from nibOS
 
 Each file under `/run/nibos/notice/` (a tmpfs) is a notice for the shelf: its text, wrapped,
-in the same box as the stopped notice ("A notice from nibOS"), until any button. nibOS's
+over the shelf, with the message itself first, until any button. nibOS's
 `root-verify` leaves one there at every start while the card was written badly, for instance.
 The folder is read when the shelf comes up and every three seconds while it shows (notices.rs);
 a file is shown once per run of DSlot, by name and modification time, and again at the next

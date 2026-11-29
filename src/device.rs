@@ -230,8 +230,8 @@ fn release(file: &Path) -> Option<String> {
     let get = |key| fields(&text).find(|&(k, _)| k == key).map(|(_, v)| v);
     let version = get("VERSION")?;
     Some(match get("BUILD_DATE") {
-        Some(date) => format!("nibOS {version}, built {date}"),
-        None => format!("nibOS {version}"),
+        Some(date) => format!("DSlot {version}, built {date}"),
+        None => format!("DSlot {version}"),
     })
 }
 
@@ -256,8 +256,8 @@ fn package(db: &Path, name: &str) -> Option<String> {
     let version = field("%VERSION%")?;
     let built = field("%BUILDDATE%").and_then(|t| t.parse::<i64>().ok());
     Some(match built {
-        Some(t) => format!("nibOS {version}, built {}", crate::stats::date(t)),
-        None => format!("nibOS {version}"),
+        Some(t) => format!("DSlot {version}, built {}", crate::stats::date(t)),
+        None => format!("DSlot {version}"),
     })
 }
 
@@ -265,7 +265,7 @@ fn package(db: &Path, name: &str) -> Option<String> {
 fn os_release(file: &Path) -> Option<String> {
     let text = std::fs::read_to_string(file).ok()?;
     let name = fields(&text).find(|&(k, _)| k == "PRETTY_NAME")?.1;
-    Some(name.to_owned())
+    Some(name.replace("nibOS", "DSlot"))
 }
 
 /// What changes while the card is up, read every few seconds.
@@ -403,7 +403,7 @@ mod tests {
             fs::write(db.join(name).join("desc"), desc).unwrap();
         }
         let line = package(&db, "nibos-hw").unwrap();
-        assert!(line.starts_with("nibOS 0.1.0-34, built "), "{line}");
+        assert!(line.starts_with("DSlot 0.1.0-34, built "), "{line}");
         assert!(line.ends_with(" 2026"), "{line}");
         assert_eq!(package(&db, "nibos"), None);
 
@@ -411,7 +411,7 @@ mod tests {
         fs::write(&rel, "NAME=nibOS\nVERSION=\"0.2\"\nBUILD_DATE=2026-10-21\n").unwrap();
         assert_eq!(
             release(&rel).as_deref(),
-            Some("nibOS 0.2, built 2026-10-21")
+            Some("DSlot 0.2, built 2026-10-21")
         );
         let os = dir.path().join("os-release");
         fs::write(&os, "NAME=\"Linux\"\nPRETTY_NAME=\"Ubuntu 18.04\"\n").unwrap();

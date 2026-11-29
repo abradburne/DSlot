@@ -257,7 +257,7 @@ struct State {
 /// The notice of a game that came straight back: why, and a bug report about it, where one can
 /// be sent from here (nibOS: bugreport.rs).
 struct Notice {
-    title: &'static str,
+    title: Option<&'static str>,
     text: String,
     report: Report,
 }
@@ -281,7 +281,7 @@ impl Notice {
             Report::NotHere
         };
         Notice {
-            title: "The game stopped",
+            title: Some("The game stopped"),
             text,
             report,
         }
@@ -290,8 +290,8 @@ impl Notice {
     /// A notice nibOS left for the shelf (notices.rs): its text, nothing to send.
     fn from_system(text: String) -> Notice {
         Notice {
-            title: "A notice from nibOS",
-            text,
+            title: None,
+            text: text.replace("nibOS", "DSlot"),
             report: Report::NotHere,
         }
     }
@@ -1640,6 +1640,10 @@ fn show(
     let from_boot = back.is_none();
     let mut state = State::new(games, stats, settings, back, &shelf.opts.searched, shelf.ra);
     let started = Instant::now();
+    let can_announce_updates =
+        cfg!(feature = "nibos") && opts.shot.is_none() && crate::update::there();
+    let mut poll_update_at = started;
+    let mut update_toast: Option<(String, Instant)> = None;
     let mut check_update = from_boot
         && state.menu.is_none()
         && crate::update::there()
@@ -1766,6 +1770,37 @@ fn show(
             };
             std::thread::sleep(poll);
             continue;
+        }
+        // Check the small discovery result while the shelf is visible, even at rest.
+        // Force a redraw both when the toast arrives and when its time is up.
+        let now = Instant::now();
+        if update_toast
+            .as_ref()
+            .is_some_and(|(_, until)| now >= *until)
+        {
+            update_toast = None;
+            was_settled = false;
+            resting_now = false;
+        }
+        if can_announce_updates && now >= poll_update_at {
+            poll_update_at = now + Duration::from_secs(2);
+            if state.menu.is_none()
+                && state.power.is_none()
+                && state.notice.is_none()
+                && !state.busy()
+                && leaving.is_none()
+            {
+                if let Some(text) = opts
+                    .update_announcements
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .next()
+                {
+                    update_toast = Some((text, now + Duration::from_secs(6)));
+                    resting_now = false;
+                    was_settled = false;
+                }
+            }
         }
         // Fast resting path for the idle shelf: poll input/events with zero per-frame allocations,
         // and check status/artwork/notices/screensaver at 2 Hz instead of 20 Hz.
@@ -2950,8 +2985,10 @@ fn show(
             let labels: Vec<&str> = open.choices.iter().map(|c| c.label()).collect();
             ui.draw_power(&labels, open.row)?;
         }
-        if let Some((text, progress)) = &artwork_pill {
-            soft("the artwork pill", ui.draw_artwork_pill(text, *progress));
+        if let Some((text, _)) = &update_toast {
+            soft("the update toast", ui.draw_status_pill(text, None));
+        } else if let Some((text, progress)) = &artwork_pill {
+            soft("the artwork pill", ui.draw_status_pill(text, *progress));
         }
         // The indicator over everything, but not on the frame kept while a game starts.
         level_drawn = level_opacity > 0.0 && leaving.is_none();

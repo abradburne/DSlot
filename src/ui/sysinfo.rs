@@ -112,8 +112,8 @@ impl Info {
     /// The title line: what the device is, in a few words.
     pub fn summary(&self) -> String {
         match (&self.release, &self.board) {
-            (Some(r), Some(b)) => format!("nibOS {} on {b}", r.version),
-            (Some(r), None) => format!("nibOS {}", r.version),
+            (Some(r), Some(b)) => format!("DSlot {} on {b}", r.version),
+            (Some(r), None) => format!("DSlot {}", r.version),
             (None, Some(b)) => b.clone(),
             (None, None) if self.read => "This device".into(),
             (None, None) => "Reading\u{2026}".into(),
@@ -568,7 +568,7 @@ CmaFree:           30592 kB
             version: "0.1.0-alpha2".into(),
             ..Release::default()
         });
-        assert_eq!(info.summary(), "nibOS 0.1.0-alpha2 on Anbernic RG DS+");
+        assert_eq!(info.summary(), "DSlot 0.1.0-alpha2 on Anbernic RG DS+");
     }
 
     /// Reading the live system never panics, whatever the machine has.

@@ -164,7 +164,7 @@ pub fn start_at_power_on() -> Option<bool> {
 
 pub fn set_start_at_power_on(_on: bool) -> std::io::Result<()> {
     Err(std::io::Error::other(
-        "switched with `sudo nib boot-ui on|off` on nibOS",
+        "switched with `sudo nib boot-ui on|off`",
     ))
 }
 

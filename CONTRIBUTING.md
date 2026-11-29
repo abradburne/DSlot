@@ -5,6 +5,8 @@ the code and [docs/building.md](docs/building.md) says how to build, test and ru
 preview; run the tests for both builds (`--features nibos` and `--features stock`) before
 sending a change.
 
+Use **DSlot** in player-facing text, including system settings, help, notices and update messages.
+
 ## Signing off (DCO)
 
 Every commit carries a `Signed-off-by:` line with your real name and email, saying you wrote it
