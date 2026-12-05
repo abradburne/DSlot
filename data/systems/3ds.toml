@@ -1,0 +1,37 @@
+# Nintendo 3DS: the system card's facts, from https://en.wikipedia.org/wiki/Nintendo_3DS
+# (read 5 December 2026). The bio and fun fact are DSlot's own words.
+name = "Nintendo 3DS"
+maker = "Nintendo"
+source = "https://en.wikipedia.org/wiki/Nintendo_3DS"
+bio = "The DS's successor came out in Japan on 26 February 2011: two screens again, the upper one wide and in 3D without glasses, with a slider beside it to set the depth or turn it off. It plays DS games too. Nintendo shipped 75.94 million before it was discontinued in 2020."
+fact = "Its best-selling game was Mario Kart 7, at 18.99 million copies."
+
+[[stats]]
+label = "Released"
+value = "2011"
+bar = 2011
+
+[[stats]]
+label = "Launch price"
+value = "US$249.99"
+bar = 249.99
+
+[[stats]]
+label = "Sold"
+value = "75.94 million"
+bar = 75.94
+
+[[stats]]
+label = "Processor"
+value = "268 MHz dual-core ARM11"
+bar = 268
+
+[[stats]]
+label = "Memory"
+value = "128 MB"
+bar = 131072
+
+[[stats]]
+label = "Screen"
+value = "800 × 240 in 3D, and 320 × 240"
+bar = 268800

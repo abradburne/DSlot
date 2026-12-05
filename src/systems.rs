@@ -34,10 +34,11 @@ pub struct Stat {
 }
 
 /// The cards, by console: built into DSlot.
-const FILES: [(Console, &str); 25] = [
+const FILES: [(Console, &str); 26] = [
     (Console::Ds, include_str!("../data/systems/ds.toml")),
     (Console::Gba, include_str!("../data/systems/gba.toml")),
     (Console::GbaDs, include_str!("../data/systems/gbads.toml")),
+    (Console::N3ds, include_str!("../data/systems/3ds.toml")),
     (Console::Gb, include_str!("../data/systems/gb.toml")),
     (Console::Gbc, include_str!("../data/systems/gbc.toml")),
     (Console::Snes, include_str!("../data/systems/snes.toml")),
@@ -245,8 +246,9 @@ mod tests {
         assert_eq!(bar("Sold", 154.02), 1.0);
         assert!((bar("Sold", 0.4) - 0.12).abs() < 1e-6);
         assert!(bar("Sold", 61.91) > bar("Sold", 30.75));
-        // The year: the Game & Watch's first, the DS's last.
+        // The year: the Game & Watch's first, the 3DS's last.
         assert!(bar("Released", 1980.0) < bar("Released", 1990.0));
-        assert_eq!(bar("Released", 2004.0), 1.0);
+        assert!(bar("Released", 2004.0) < 1.0);
+        assert_eq!(bar("Released", 2011.0), 1.0);
     }
 }

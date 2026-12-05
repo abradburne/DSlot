@@ -4,6 +4,7 @@
 //! same filename rule, with its LoROM/HiROM/ExHiROM headers read by `snes`.
 
 mod gbads;
+mod n3ds;
 mod ports;
 mod snes;
 
@@ -32,6 +33,10 @@ pub enum Console {
     /// list (rom/gbads.rs). The same files as on the GBA page; its emulators, settings and
     /// saves go by `GBADS`.
     GbaDs,
+    /// Nintendo 3DS games rebuilt for the handheld by Pocket Native's kit: each a folder in
+    /// `Roms/3DS` holding its `game.3ds` and the program made of it (`title.so`), as the kit
+    /// leaves it. No carts drawn.
+    N3ds,
     Gb,
     Gbc,
     Snes,
@@ -179,10 +184,11 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 25] = [
+    pub const ALL: [Console; 26] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
+        Console::N3ds,
         Console::Gb,
         Console::Gbc,
         Console::Snes,
@@ -207,10 +213,11 @@ impl Console {
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 26] = [
+    pub const PAGES: [Console; 27] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
+        Console::N3ds,
         Console::Gb,
         Console::Gbc,
         Console::Snes,
@@ -244,6 +251,7 @@ impl Console {
             Console::Ds => "NDS",
             Console::Gba => "GBA",
             Console::GbaDs => "GBADS",
+            Console::N3ds => "3DS",
             Console::Gb => "GB",
             Console::Gbc => "GBC",
             Console::Snes => "SFC",
@@ -285,6 +293,7 @@ impl Console {
             Console::Ds => "Nintendo DS",
             Console::Gba => "Game Boy Advance",
             Console::GbaDs => "GBA DS",
+            Console::N3ds => "Nintendo 3DS",
             Console::Gb => "Game Boy",
             Console::Gbc => "Game Boy Color",
             Console::Snes => "Super Nintendo",
@@ -317,6 +326,7 @@ impl Console {
             Console::Ds => "DS",
             Console::Gba => "GBA",
             Console::GbaDs => "GBA DS",
+            Console::N3ds => "3DS",
             Console::Gb => "GB",
             Console::Gbc => "GBC",
             Console::Snes => "SNES",
@@ -349,6 +359,7 @@ impl Console {
             Console::Ds => "ds",
             Console::Gba => "gba",
             Console::GbaDs => "gbads",
+            Console::N3ds => "3ds",
             Console::Gb => "gb",
             Console::Gbc => "gbc",
             Console::Snes => "snes",
@@ -390,6 +401,7 @@ impl Console {
             Console::Ds => "nds",
             Console::Gba => "gba",
             Console::GbaDs => "gba",
+            Console::N3ds => "3ds",
             Console::Gb => "gb",
             Console::Gbc => "gbc",
             Console::Snes => "sfc",
@@ -431,6 +443,8 @@ impl Console {
         match self {
             Console::Ds => &["nds", "zip"],
             Console::Gba | Console::GbaDs => &["gba", "zip"],
+            // Only as a built game's `game.3ds`, in its folder (`built`).
+            Console::N3ds => &["3ds"],
             Console::Gb | Console::Gbc => &["gb", "gbc", "zip"],
             Console::Snes => &["sfc", "smc", "zip"],
             Console::Nes => &["nes", "unf", "unif", "zip"],
@@ -464,6 +478,7 @@ impl Console {
             Console::Ds => "games.bin",
             Console::Gba => "gba.bin",
             Console::GbaDs => "gbads.bin",
+            Console::N3ds => "n3ds.bin",
             Console::Gb => "gb.bin",
             Console::Gbc => "gbc.bin",
             Console::Snes => "snes.bin",
@@ -496,6 +511,7 @@ impl Console {
             Console::Ds => "NTR",
             Console::Gba => "AGB",
             Console::GbaDs => "AGB",
+            Console::N3ds => "CTR",
             Console::Gb => "DMG",
             Console::Gbc => "CGB",
             Console::Snes => "SNS",
@@ -628,9 +644,11 @@ impl Game {
     /// EBOOT.PBP in a folder of its own, named after it), the one that folder is in.
     pub fn dir(&self) -> &Path {
         let dir = self.path.parent().unwrap_or(Path::new("."));
-        let download = self.console == Console::Psp
-            && is_eboot(&self.path)
-            && dir.file_name().and_then(|n| n.to_str()) == Some(self.stem.as_str());
+        let download = match self.console {
+            Console::Psp => is_eboot(&self.path),
+            Console::N3ds => n3ds::is_game(&self.path),
+            _ => false,
+        } && dir.file_name().and_then(|n| n.to_str()) == Some(self.stem.as_str());
         match dir.parent() {
             Some(up) if download => up,
             _ => dir,
@@ -684,6 +702,8 @@ pub fn scan(console: Console, dirs: &[PathBuf], known: &Path) -> Vec<Game> {
                     todo.push((entry.path(), inner));
                     continue;
                 }
+                // A 3DS game not built yet is no game the handheld can play.
+                None if console == Console::N3ds => continue,
                 None => {
                     let path = entry.path();
                     let Some(stem) = rom_name(&path) else {
@@ -977,6 +997,9 @@ fn is_bios_set(stem: &str) -> bool {
 /// EBOOT.PBP (`Roms/PSP/<Name>/EBOOT.PBP`). The game is the EBOOT.PBP, its name the folder's.
 /// None for anything else, and for a folder with no EBOOT.PBP in it (`Imgs/`, say).
 fn download(console: Console, entry: &fs::DirEntry) -> Option<(PathBuf, String)> {
+    if console == Console::N3ds {
+        return n3ds::built(entry);
+    }
     if console != Console::Psp || !entry.file_type().ok()?.is_dir() {
         return None;
     }
@@ -1078,6 +1101,7 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
     match console {
         Console::Ds => parse(path).unwrap_or_default(),
         Console::Gba | Console::GbaDs => parse_gba(path, stem),
+        Console::N3ds => n3ds::parse(path, stem),
         Console::Gb | Console::Gbc => parse_gb(path, stem),
         Console::Snes => snes::parse(path, stem),
         // NES cartridge dumps have no universal title/publisher/serial fields. Keep the
@@ -1114,8 +1138,27 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
 pub fn read_one(path: &Path) -> Option<Game> {
     // A PSP download, `Roms/PSP/<Name>/EBOOT.PBP`: the game is named after its folder.
     let up = path.parent()?;
-    let download = is_eboot(path)
-        && up.parent().and_then(Path::file_name) == Some(Console::Psp.folder().as_ref());
+    let within =
+        |console: Console| up.parent().and_then(Path::file_name) == Some(console.folder().as_ref());
+    // A built 3DS game, `Roms/3DS/<folder>/game.3ds`: known by its folder, named by its ROM.
+    if n3ds::is_game(path) && within(Console::N3ds) {
+        let stem = up.file_name()?.to_str()?.to_owned();
+        let (code, title, icon) = n3ds::parse(path, &stem);
+        return Some(Game {
+            console: Console::N3ds,
+            path: path.to_owned(),
+            title,
+            stem,
+            code,
+            icon,
+            cover: None,
+            gone: false,
+            group: String::new(),
+            folder: false,
+            sub: String::new(),
+        });
+    }
+    let download = is_eboot(path) && within(Console::Psp);
     if download {
         let stem = up.file_name()?.to_str()?.to_owned();
         return Some(Game {

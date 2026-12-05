@@ -9,6 +9,7 @@
 | PC Engine CD / PCE CD | `PCECD` | `.cue`, `.chd` (never zipped) | `nibcase-beetle-pce-fast` (needs `syscard3.pce` in `BIOS/`) |
 | PlayStation / PS | `PS` | `.m3u`, `.chd`, `.cue`, `.pbp` (never zipped) | `nibcase-pcsx-rearmed` (a BIOS such as `scph5501.bin` in `BIOS/` is optional) |
 | PlayStation Portable / PSP | `PSP` | `.iso`, `.cso`, `.chd`, `.pbp` (never zipped); a download as `<Name>/EBOOT.PBP` | nibcase with the PPSSPP core (no BIOS) |
+| Nintendo 3DS / 3DS | `3DS` | a folder Pocket Native's kit built: `<Name>/game.3ds` with `title.so` beside it | `pocket-native` |
 | Neo Geo Pocket / NGP | `NGP` | `.ngp`, `.ngc`, `.zip` | `nibcase-beetle-ngp` |
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
 
@@ -17,6 +18,14 @@ Names come from the files, less what is in brackets; box art goes in `Imgs/` as 
 system. A CD game is its cue sheet (the `.bin` tracks it lists are not shown as games of their
 own), a CHD, or a playlist (`.m3u`) of a game's discs, whose discs are not shown as games of
 their own either.
+
+A 3DS game is not emulated: Pocket Native's kit rebuilds the game's code for the handheld, on
+a computer (the handheld is too small to do it), from your own dump of the game. What it makes
+is a folder, named by the game's title ID, holding `game.3ds`, `title.so` and the game's
+shaders: copy the folder to `Roms/3DS`. DSlot lists it as one game, with the title and icon
+the game carries; you may rename the folder. Its box art is `Roms/3DS/Imgs/<folder>.png` and
+its saves are in `Saves/3DS/<folder>/`. A `.3ds` file on its own, not built, is not listed. The
+games show as boxes, a DS case's shape (no cart drawn yet).
 
 A PSP game is its UMD's image (`.iso`, `.cso` or `.chd`) or an `.pbp`. A game from the
 PlayStation Store is usually a folder of its own with an `EBOOT.PBP` in it:

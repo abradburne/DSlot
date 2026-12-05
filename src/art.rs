@@ -258,6 +258,7 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::N3ds
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Arcade
@@ -312,6 +313,7 @@ pub fn slot(console: Console) -> Slot {
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::N3ds
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Arcade
@@ -479,6 +481,7 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Arcade
+        | Console::N3ds
         | Console::Pico => (GBA_CART_W, GBA_CART_H),
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
     }
@@ -487,7 +490,8 @@ pub fn cart_size(console: Console) -> (usize, usize) {
 /// The size of a console's box on the top screen.
 pub fn box_size(console: Console) -> (usize, usize) {
     match console {
-        Console::Ds => CASE_SIZE,
+        // A 3DS case is a DS case's size.
+        Console::Ds | Console::N3ds => CASE_SIZE,
         Console::Snes => SNES_BOX,
         Console::Nes => NES_BOX,
         Console::MegaDrive
@@ -1152,6 +1156,7 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::N3ds
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Arcade

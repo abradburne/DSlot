@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **The Nintendo 3DS**: a page for games built by Pocket Native's kit, `Roms/3DS/<folder>/`
+  (`game.3ds` with `title.so` beside it), played by the `pocket-native` package. A game is
+  named after its folder, and shows the title and icon it carries; a ROM not built is not
+  listed. It comes after GBA DS in the tabs. Its card has no photo yet.
+
 ## 1.0.0-beta2
 
 - With Wi-Fi connected, the shelf shows a short notice when a newer DSlot update is available after boot or wake. Open System → Update to install it.

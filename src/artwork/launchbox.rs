@@ -177,7 +177,8 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::WonderSwan => "ws",
         Console::GameWatch => "gw",
         Console::Arcade => "arcade",
-        Console::Ports | Console::Apps => return None,
+        // No index of 3DS art yet.
+        Console::Ports | Console::Apps | Console::N3ds => return None,
     })
 }
 
