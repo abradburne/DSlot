@@ -11,11 +11,13 @@ console. The Mega-CD, 32X and Pico photos were added on 7 November 2026; the Meg
 32X's are Evan Amos's public-domain photos. The Pico's is by Muband (Japanese Wikipedia)
 under the Creative Commons Attribution-ShareAlike 3.0 licence
 (https://creativecommons.org/licenses/by-sa/3.0/), reduced from Commons' original (400 ×
-300); it shows the Japanese Kids Computer Pico, and its card credits it.
+300); it shows the Japanese Kids Computer Pico, and its card credits it. The 3DS's, Evan
+Amos's public-domain photo, was added on 5 December 2026.
 
 | Card | Photograph | Author | Licence | Source |
 |---|---|---|---|---|
 | `ds.png` | Nintendo-DS-Fat-Blue.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Nintendo-DS-Fat-Blue.jpg |
+| `3ds.png` | Nintendo-3DS-AquaOpen.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Nintendo-3DS-AquaOpen.jpg |
 | `gba.png` | Nintendo-Game-Boy-Advance-Purple-FL.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Purple-FL.jpg |
 | `gb.png` | Game-Boy-FL.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Game-Boy-FL.jpg |
 | `gbc.png` | Nintendo-Game-Boy-Color-FL.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Color-FL.jpg |
