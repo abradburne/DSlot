@@ -7,7 +7,7 @@ stays up on the other. DSlot gives it a page of its own, **GBA DS**, after the G
 - **Its games** are the ones in `Roms/GBA`, on either card, that GBA DS has a second screen
   for: it knows a game by the four-character code in its cart's header, and DSlot keeps the
   codes of its supported games (`src/rom/gbads.rs`, from its
-  [list](https://github.com/kyannon/gba-ds/wiki/Supported-games) as of GBA DS 1.5: 51 games,
+  [list](https://github.com/kyannon/gba-ds/wiki/Supported-games) as of GBA DS 1.8: 97 games,
   their regional releases, and romhacks that keep the code). Nothing is copied or moved: the
   same files are on the GBA page too, with the same box art, labels and carts. A folder of games
   is on the page when it holds one of them.

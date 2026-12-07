@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The GBA DS page knows GBA DS 1.8's games: 97 of them (51 before), among them Pokémon
+  FireRed, LeafGreen, Ruby, Sapphire and Emerald, the Kirbys, Final Fantasy I & II and IV, and
+  more releases of the games it had.
+
 ## 1.0.0-beta2
 
 - With Wi-Fi connected, the shelf shows a short notice when a newer DSlot update is available after boot or wake. Open System → Update to install it.
