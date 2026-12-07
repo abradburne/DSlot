@@ -9,6 +9,7 @@
 //! once its code is added here; until then it is on the GBA page alone.
 
 /// The codes, a game a line (the Japanese Advance Wars 1+2 is on both of theirs).
+#[rustfmt::skip]
 const CODES: &[&str] = &[
     // Advance Wars
     "AWRE", "AWRP",
