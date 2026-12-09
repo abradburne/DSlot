@@ -259,6 +259,20 @@ pub fn builtin(key: &str) -> Option<Def> {
                 "",
             )
         },
+        // A console's only: the system's switch is nibOS's own (rumble.rs), never kept here.
+        RUMBLE => Def {
+            default: Some(Value::Boolean(true)),
+            ..def(
+                "Rumble",
+                Kind::Toggle,
+                Levels {
+                    system: false,
+                    console: true,
+                    game: false,
+                },
+                "",
+            )
+        },
         SHOW_EMPTY => Def {
             default: Some(Value::Boolean(false)),
             ..def(
@@ -280,6 +294,8 @@ pub const CASE: &str = "case";
 pub const SNES_CART: &str = "snes_cart";
 pub const REPEAT: &str = "repeat";
 pub const SOUNDS: &str = "sounds";
+/// Whether a console's games rumble (nibOS's game switch, set at each launch: rumble.rs).
+pub const RUMBLE: &str = "rumble";
 /// Whether a console with no games on either card has a page (and a tab) all the same.
 pub const SHOW_EMPTY: &str = "show_empty_systems";
 /// Whether a folder of games named `_chromatic` is shown as `chromatic`.

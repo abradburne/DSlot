@@ -170,6 +170,7 @@ The System page of the menu changes the device itself, through what nibOS offers
 | Battery | Shown, not changed: the charge (the RK817's coulomb count, `nibkit::battery::read`, the same as the status bar's) and what it is doing: charging with an estimate of the time to full (to 80% with protect on), holding at 80% for protect, full. Read every 3 s while the page is shown. |
 | Speaker tuning | The speaker amps' tuning (`nibkit::audio`): nibOS's own (the DSP bypassed, conservative) or the official one, which **Import official tuning** brings in from your own stock firmware (a stock card in TF2, or a stock image in Roms; it can take a few minutes, in the background). Both apply at the next restart, which the page then offers (**Restart now**). Hidden where the system has no such choice. |
 | Battery protect | `nib battery protect on` / `off` (`nibkit::battery::set_protect`): charging stops at 80% and starts again at 75%, so a device left on its charger ages slower. Followed when changed elsewhere (`nibkit::battery::watch`). |
+| Rumble | nibOS's system rumble switch, as `nib rumble on` / `off` sets it: `/var/lib/nibos/rumble/off`, present meaning off, which DSlot (in the input group) makes or removes itself and reads when the page is shown; never copied into DSlot's settings. Off, nibos-input stops the motor at once and no game's rumble moves it; games still see a pad with rumble. Hidden where `/var/lib/nibos/rumble` is missing. |
 
 Menu + volume up / down changes both screens' brightness from anywhere; that is nibOS's own
 (nibos-input), not DSlot's. nibOS is the one place the levels are kept: DSlot keeps none, and
@@ -231,6 +232,16 @@ DSlot lets go of both panels (it closes SDL) before a game starts and takes them
 exits. Games run inside `dslot.service`, with its limits: real-time priority up to 10, for an
 emulator's frame and audio threads. With DSperate, Menu in a game saves and comes back to the
 shelf, and starting the game again resumes where it left off.
+
+Each console has a **Rumble** setting (its page, Emulator section; on by default, kept in
+DSlot's settings as `rumble = false` under the console). Before **every** game DSlot sets
+nibOS's game switch from it, as `nib rumble game on` / `off` would: `/run/nibos/rumble/game-off`
+made for a console with rumble off, removed otherwise. When the game exits (or fails to start,
+or is put away) it is removed again. Being set on every launch, not only for consoles with
+rumble off, a game whose end DSlot never saw (DSlot killed mid-game) can't leave rumble off for
+the next one. nibos-input watches the file and logs `rumble off` / `rumble on`. The System
+page's Rumble (above) is the other switch; either off stops the motor. Where
+`/run/nibos/rumble` is missing (another system), nothing is written and the row is hidden.
 
 ## Measured on the DS+
 

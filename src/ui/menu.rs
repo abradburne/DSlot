@@ -1146,6 +1146,10 @@ impl Menu {
                     items.push(Item::Emulator);
                 }
                 options(&mut items);
+                // Where the system has rumble switches (nibOS): this console's games' own.
+                if crate::rumble::Switch::game().there() {
+                    setting(&mut items, &[def::RUMBLE]);
+                }
             }
             (Page::Console, _) => {
                 shelf(&mut items);
@@ -1199,6 +1203,7 @@ impl Menu {
             (Page::System, Part::Sound) => {
                 control(&mut items, Control::Volume);
                 setting(&mut items, &[def::SOUNDS]);
+                control(&mut items, Control::Rumble);
                 if self.tuning.is_some() {
                     items.extend([Item::SpeakerTuning, Item::ImportTuning]);
                 }
@@ -2651,6 +2656,17 @@ impl Menu {
     fn source(&self, item: &Item, cx: &Context) -> Option<String> {
         match item {
             Item::Control(Control::BatteryProtect) => Some("stops charging at about 80%".into()),
+            Item::Control(Control::Rumble) => Some("in games; each console has its own too".into()),
+            // The system's switch is off: no console's games rumble.
+            Item::Setting(def)
+                if def.key == def::RUMBLE
+                    && self
+                        .controls
+                        .iter()
+                        .any(|&(c, v)| c == Control::Rumble && v == Some(0)) =>
+            {
+                Some("off for every console in System".into())
+            }
             Item::ArtworkKind => Some("saved beside ROMs in Imgs, Labels and Carts".into()),
             Item::ArtworkStatus => cx
                 .artwork

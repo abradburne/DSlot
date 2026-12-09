@@ -341,6 +341,16 @@ impl Settings {
             .unwrap_or(true)
     }
 
+    /// Whether `console`'s games rumble: on unless the console's Rumble is off. The system's
+    /// switch is nibOS's, and not here (rumble.rs).
+    pub fn rumble(&self, console: Console) -> bool {
+        let def = def::builtin(def::RUMBLE)
+            .unwrap_or_else(|| unreachable!("rumble is a built-in setting"));
+        self.value(&console_chain(console), &def)
+            .and_then(|v| v.as_bool())
+            .unwrap_or(true)
+    }
+
     /// RetroAchievements: hardcore was chosen (softcore by default). Whether it is offered at
     /// all is the achievements module's to say (`Ra::env`).
     pub fn hardcore_chosen(&self) -> bool {

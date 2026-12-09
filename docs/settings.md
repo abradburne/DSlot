@@ -20,6 +20,7 @@ is its default. Each setting can be set at some of the levels:
 | SNES carts (match the game's region, US, or Super Famicom; the SNES page only) | | ✓ | | Match the game's region |
 | Show systems with no games (a page for each system with an emulator, games or not) | ✓ | | | Off |
 | Sounds (the slot's clicks) | ✓ | | | On |
+| Rumble (whether the console's games move the motor; the console page's Emulator section, on nibOS) | | ✓ | | On |
 | Button repeat (a held D-pad) | ✓ | | | Normal |
 | Screensaver (off, or after 1, 2, 5 or 10 minutes left alone) | ✓ | | | 2 min |
 | Screensaver style (Animated: the logo drifting, drawn a few times a second; Still: moved once a minute; Screens off: the backlights off) | ✓ | | | Animated |
@@ -40,7 +41,7 @@ The System page is in sections, under its tab (L2 / R2 or a tap go through them)
 and **Shelf**.
 
 Not kept in DSlot's file, but on the System page: the device's **volume**, the **brightness** of
-each screen, **Wi-Fi** (where there is no Network page for it), the **battery** and **battery protect**, and the **clock** (12-hour or
+each screen, **Wi-Fi** (where there is no Network page for it), the **battery** and **battery protect**, **Rumble** (Sound section, on nibOS: off, no game's rumble moves the motor, whatever each console has), and the **clock** (12-hour or
 24-hour, nibOS's preference for every app: `nibkit::clock`, else the locale's habit), where the platform lets DSlot change them (nibOS; on the stock OS
 its own helper keeps volume and brightness, and DSlot leaves them be). Brightness changes as
 the slider moves, and is saved by nibOS when it is let go of; the sliders follow changes made

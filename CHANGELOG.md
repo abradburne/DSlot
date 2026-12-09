@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the
+  whole device (nibOS's `nib rumble`), and each console's page (Emulator) has its own Rumble
+  setting, on by default, which DSlot applies before every game of that console and lifts when
+  it exits (`nib rumble game`). docs/nibos.md, "Games".
 - The GBA DS page knows GBA DS 1.8's games: 97 of them (51 before), among them Pokémon
   FireRed, LeafGreen, Ruby, Sapphire and Emerald, the Kirbys, Final Fantasy I & II and IV, and
   more releases of the games it had.

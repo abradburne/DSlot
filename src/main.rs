@@ -21,6 +21,7 @@ mod platform;
 mod rescan;
 mod resume;
 mod rom;
+mod rumble;
 mod settings;
 mod splash;
 mod stats;
@@ -631,6 +632,7 @@ fn play(
     }
     let options = launch::options(settings, emulator, game);
     let mut launch = Launch::new(emulator, game, &options, platform::saves().as_deref())?;
+    launch.rumble = settings.rumble(game.console);
     // Signed in to RetroAchievements: an emulator that earns them for this system is told where
     // the token is (never the password), and whether hardcore was chosen.
     launch

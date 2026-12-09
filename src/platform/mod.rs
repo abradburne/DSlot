@@ -149,6 +149,8 @@ pub enum Control {
     Wifi,
     /// nibOS's battery protect: charging stops at 80% (and starts again at 75%).
     BatteryProtect,
+    /// nibOS's rumble switch (`nib rumble`): whether games' rumble moves the motor (rumble.rs).
+    Rumble,
 }
 
 pub const CONTROLS: &[Control] = &[
@@ -157,6 +159,7 @@ pub const CONTROLS: &[Control] = &[
     Control::Brightness(Screen::Bottom),
     Control::Wifi,
     Control::BatteryProtect,
+    Control::Rumble,
 ];
 
 impl Control {
@@ -167,18 +170,25 @@ impl Control {
             Control::Brightness(Screen::Bottom) => "Bottom screen",
             Control::Wifi => "Wi-Fi",
             Control::BatteryProtect => "Battery protect",
+            Control::Rumble => "Rumble",
         }
     }
 
     /// Whether it is on or off, as against a percentage.
     pub fn is_switch(self) -> bool {
-        matches!(self, Control::Wifi | Control::BatteryProtect)
+        matches!(
+            self,
+            Control::Wifi | Control::BatteryProtect | Control::Rumble
+        )
     }
 
     /// Whether reading it is a file read (sysfs), cheap enough to do whenever it may have
     /// changed; volume and Wi-Fi run a command.
     pub fn cheap(self) -> bool {
-        matches!(self, Control::Brightness(_) | Control::BatteryProtect)
+        matches!(
+            self,
+            Control::Brightness(_) | Control::BatteryProtect | Control::Rumble
+        )
     }
 }
 
@@ -189,6 +199,7 @@ pub fn control(control: Control) -> Option<i64> {
         Control::Brightness(screen) => backlight::get(screen).map(i64::from),
         Control::Wifi => device::wifi().map(i64::from),
         Control::BatteryProtect => nibkit::battery::protect().map(i64::from),
+        Control::Rumble => crate::rumble::Switch::system().read().map(i64::from),
     }
 }
 
@@ -207,6 +218,12 @@ pub fn set_control(control: Control, value: i64) {
                     eprintln!("dslot: battery protect: {e}");
                 }
             });
+        }
+        // A file made or removed: at once.
+        Control::Rumble => {
+            if let Err(e) = crate::rumble::Switch::system().set(value != 0) {
+                eprintln!("dslot: rumble: {e}");
+            }
         }
     }
 }

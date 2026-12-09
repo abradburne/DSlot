@@ -8,6 +8,7 @@
 
 use crate::emulator::{Action, Emulator, Emulators, Seed};
 use crate::rom::Game;
+use crate::rumble;
 use crate::settings::{def, game_chain, Settings};
 use nibkit::dslot;
 use std::collections::VecDeque;
@@ -156,6 +157,9 @@ pub struct Launch {
     pub dir: Option<PathBuf>,
     pub seed: Vec<Seed>,
     pub quit_on_output: Option<String>,
+    /// Whether its rumble moves the motor: nibOS's game switch is set so before it starts, and
+    /// on again after (rumble.rs). On unless the console's Rumble is off.
+    pub rumble: bool,
 }
 
 impl Launch {
@@ -198,6 +202,7 @@ impl Launch {
             dir: None,
             seed: emulator.seed.clone(),
             quit_on_output: emulator.quit_on_output.clone(),
+            rumble: true,
         })
     }
 
@@ -215,6 +220,7 @@ impl Launch {
             dir: Some(found.folder.clone()),
             seed: Vec::new(),
             quit_on_output: None,
+            rumble: true,
         })
     }
 
@@ -222,6 +228,17 @@ impl Launch {
     /// menu was asked for): it is then asked to save its auto-resume state and quit (SIGTERM),
     /// and killed if it hasn't within [`QUIT_GRACE`].
     pub fn run(&self, put_away: impl Fn() -> bool) -> std::io::Result<Ended> {
+        self.run_switched(put_away, rumble::Switch::game())
+    }
+
+    /// [`Launch::run`], with the game's rumble switch it sets: set explicitly for every game,
+    /// and on again however it ends (an error starting it too).
+    fn run_switched(
+        &self,
+        put_away: impl Fn() -> bool,
+        switch: rumble::Switch,
+    ) -> std::io::Result<Ended> {
+        let _rumble = rumble::ForGame::set(switch, self.rumble);
         put_seeds(&self.seed);
         if let Some(dir) = &self.saves {
             // Without its saves folder (the card not mounted, say) the game still starts.
@@ -864,6 +881,68 @@ mod tests {
             ])),
             Some("dsperate: crashed (SIGBUS) after \"displays open\", loading /mnt/ds/Roms/NDS/X.nds")
         );
+    }
+
+    #[test]
+    fn rumble_follows_the_console_for_every_game() {
+        let Fixture {
+            emulators,
+            mut settings,
+            ..
+        } = fixture("launch-rumble");
+        let dir = TempDir::new("launch-rumble-switch");
+        let switch = rumble::Switch::new(dir.path(), "game-off");
+        let off = dir.path().join("game-off");
+        let gs = game(Console::Ds, "/r/NDS/Golden Sun - Dark Dawn (USA).nds");
+        let aw = game(Console::Gba, "/r/GBA/Advance Wars (USA).zip");
+        // A game that exits 0 when the switch is off while it runs, 1 when it is on.
+        let probe = |rumble: bool| Launch {
+            program: "/bin/sh".into(),
+            args: vec!["-c".into(), format!("test -e '{}'", off.display())],
+            env: Vec::new(),
+            saves: None,
+            dir: None,
+            seed: Vec::new(),
+            quit_on_output: None,
+            rumble,
+        };
+        let off_while_running = |rumble: bool| {
+            probe(rumble)
+                .run_switched(|| false, switch.clone())
+                .unwrap()
+                .status
+                .success()
+        };
+
+        // On by default, for every console.
+        assert!(settings.rumble(Console::Ds) && settings.rumble(Console::Gba));
+        let dsperate = emulators.get("dsperate").unwrap();
+        let ds = Launch::new(dsperate, &gs, &[], Some(Path::new("/s"))).unwrap();
+        assert!(ds.rumble);
+
+        // Off for DS only: off while its game runs, and on again after.
+        settings.set(
+            console_scope(Console::Ds),
+            def::RUMBLE,
+            Value::Boolean(false),
+        );
+        assert!(!settings.rumble(Console::Ds) && settings.rumble(Console::Gba));
+        assert!(off_while_running(settings.rumble(gs.console)));
+        assert!(!off.exists());
+
+        // Left off by a game whose end was never seen: set on explicitly for a GBA game.
+        std::fs::write(&off, b"").unwrap();
+        assert!(!off_while_running(settings.rumble(aw.console)));
+        assert!(!off.exists());
+
+        // A game that can't start at all still leaves it on.
+        std::fs::write(&off, b"").unwrap();
+        let missing = Launch {
+            program: "/nonexistent/emulator".into(),
+            ..probe(false)
+        };
+        assert!(missing.run_switched(|| false, switch.clone()).is_err());
+        assert!(!off.exists());
     }
 
     #[test]
