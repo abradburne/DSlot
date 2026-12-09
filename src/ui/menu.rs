@@ -3958,7 +3958,13 @@ mod tests {
         assert!(menu.shown(&cx).sections.is_empty());
         menu.turn_to(Page::Console);
         assert_eq!(menu.part, Part::Emulator);
-        assert_eq!(labels(&menu, &cx), ["3D resolution"]);
+        // The console's Rumble where the system has rumble switches (nibOS, or a build machine
+        // whose /run has nibos-hw's tmpfiles applied).
+        let mut emulator_rows = vec!["3D resolution"];
+        if crate::rumble::Switch::game().there() {
+            emulator_rows.push("Rumble");
+        }
+        assert_eq!(labels(&menu, &cx), emulator_rows);
         let sections = |m: &Menu, cx: &Context| m.shown(cx).sections;
         assert_eq!(
             sections(&menu, &cx),
@@ -4011,7 +4017,11 @@ mod tests {
         };
         let menu = Menu::open(false, &w.ra);
         assert_eq!(menu.page, Page::Console);
-        assert_eq!(labels(&menu, &cx), ["Emulator"]);
+        let mut gba_rows = vec!["Emulator"];
+        if crate::rumble::Switch::game().there() {
+            gba_rows.push("Rumble");
+        }
+        assert_eq!(labels(&menu, &cx), gba_rows);
         assert_eq!(
             menu.pages(&cx),
             with_radios(&menu, vec![Page::Console, Page::System])
