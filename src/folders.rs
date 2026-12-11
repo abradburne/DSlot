@@ -248,6 +248,22 @@ mod tests {
         assert!(!slot.join("Games/GBA").join(README).exists());
     }
 
+    /// A folder's README names the BIOS its system needs: the PC-FX's one file, the Neo Geo
+    /// CD's in a folder of its own; the SuperGrafx needs none.
+    #[test]
+    fn readmes_name_the_bios() {
+        let pcfx = readme("PCFX");
+        assert!(pcfx.contains("PC-FX games go in this folder."), "{pcfx}");
+        assert!(pcfx.contains("Files: .cue, .chd, .m3u."), "{pcfx}");
+        assert!(pcfx.contains("PC-FX needs pcfx.rom in the BIOS folder"));
+        let neocd = readme("NEOCD");
+        assert!(neocd.contains("Files: .cue, .chd."), "{neocd}");
+        assert!(neocd.contains("BIOS/neocd/") && neocd.contains("neocd_z.rom"));
+        let sgfx = readme("SGFX");
+        assert!(sgfx.contains("Files: .sgx, .pce, .zip."), "{sgfx}");
+        assert!(sgfx.contains("BIOS: none needed."));
+    }
+
     #[test]
     fn cards_from_roots() {
         let roots = ["/a/Roms", "/b/Roms", "/a/Games", "/b/Games"].map(PathBuf::from);
