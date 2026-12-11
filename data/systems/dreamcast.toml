@@ -3,7 +3,7 @@
 name = "Dreamcast"
 maker = "Sega"
 source = "https://en.wikipedia.org/wiki/Dreamcast"
-bio = "Sega's last home console came out in Japan on 27 November 1998, and in North America on 9 September 1999. Its games are on GD-ROM, a disc format of Sega's own, and saves go on the VMU, a memory card with a small screen. Sega stopped making it on 31 March 2001."
+bio = "Sega's last home console came out in Japan on 27 November 1998, and in North America on 9 September 1999. Its games are on GD-ROM discs, and saves go on the VMU, its memory card. Sega stopped making it on 31 March 2001."
 fact = "It was the first console to come with a modem built in, for going online and playing over the internet."
 
 [[stats]]

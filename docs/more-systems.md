@@ -30,9 +30,10 @@ with no `EBOOT.PBP` in it is passed over. A folder copied in while DSlot runs sh
 A Dreamcast game is a `.chd`, a `.gdi` (a GD-ROM's track list: the `.bin` and `.raw` tracks
 beside it are not shown as games of their own, as a cue sheet's aren't), a `.cue`, a `.cdi`, or
 a playlist of a game's discs. A `.gdi` and a `.cdi` are the Dreamcast's wherever they are; a
-`.chd` or `.cue` is by its folder, `Roms/DC`. Dumps that keep each game in a folder of its own
-(`<Name>/disc.gdi`) show as a folder with the game inside, named after the file: a `.chd` beside
-the others reads better. The shelf shows no RetroAchievements for a Dreamcast game yet:
+`.chd` or `.cue` is by its folder, `Roms/DC`. A dump that keeps each game in a folder of its own
+(`<Name>/disc.gdi`) shows as a folder with the game inside, named after the file ("disc"), and
+saves go by that name too, so two such games would share `Saves/DC/disc/`: name the `.gdi`
+after its game, or keep a `.chd` beside the others. The shelf shows no RetroAchievements for a Dreamcast game yet:
 nib-cheevos has no rule for the console.
 
 The PlayStation's, PC Engine CD's, Mega-CD's and Dreamcast's games are drawn as discs on the shelf, their print the box

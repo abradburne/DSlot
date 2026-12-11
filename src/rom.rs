@@ -49,6 +49,8 @@ pub enum Console {
     MasterSystem,
     Sg1000,
     GameGear,
+    /// Sega's Dreamcast's discs (GD-ROMs, and CDs), from `Roms/DC`: no carts.
+    Dreamcast,
     PcEngine,
     /// The PC Engine CD's discs: no carts.
     PcEngineCd,
@@ -57,8 +59,6 @@ pub enum Console {
     /// The PlayStation Portable's UMDs (small discs in a shell), and its downloads (an
     /// EBOOT.PBP in a folder of its own): no carts.
     Psp,
-    /// Sega's Dreamcast's discs (GD-ROMs, and CDs), from `Roms/DC`: no carts.
-    Dreamcast,
     Lynx,
     NeoGeoPocket,
     WonderSwan,
@@ -2090,9 +2090,17 @@ mod tests {
             "Long Road (USA) (Disc 1).chd\nLong Road (USA) (Disc 2).chd\n",
         )
         .unwrap();
+        // A dump kept in a folder of its own is a folder on the shelf, its game named after
+        // the file: `disc`.
+        let own = dc.join("Night Shift (USA)");
+        fs::create_dir_all(&own).unwrap();
+        fs::write(own.join("disc.gdi"), b"fixture").unwrap();
+        fs::write(own.join("track03.bin"), b"fixture").unwrap();
         let cache = dir.path().join(Console::Dreamcast.known());
-        let mut names: Vec<String> = scan(Console::Dreamcast, std::slice::from_ref(&dc), &cache)
-            .into_iter()
+        let games = scan(Console::Dreamcast, std::slice::from_ref(&dc), &cache);
+        let mut names: Vec<String> = games
+            .iter()
+            .filter(|g| !g.folder)
             .map(|g| g.title.join(" "))
             .collect();
         names.sort();
@@ -2103,9 +2111,16 @@ mod tests {
                 "Kite Fighters",
                 "Long Road",
                 "Moon Courier",
-                "Paper Kingdom"
+                "Paper Kingdom",
+                "disc"
             ]
         );
+        let folders: Vec<&str> = games
+            .iter()
+            .filter(|g| g.folder)
+            .map(|g| g.name())
+            .collect();
+        assert_eq!(folders, ["Night Shift (USA)"]);
         assert_eq!(Console::from_folder("DC"), Some(Console::Dreamcast));
         let console = |p: &Path| read_one(p).map(|g| g.console);
         assert_eq!(
