@@ -34,7 +34,7 @@ pub struct Stat {
 }
 
 /// The cards, by console: built into DSlot.
-const FILES: [(Console, &str); 33] = [
+const FILES: [(Console, &str); 36] = [
     (Console::Ds, include_str!("../data/systems/ds.toml")),
     (Console::Gba, include_str!("../data/systems/gba.toml")),
     (Console::GbaDs, include_str!("../data/systems/gbads.toml")),
@@ -121,6 +121,15 @@ const FILES: [(Console, &str); 33] = [
         Console::Vectrex,
         include_str!("../data/systems/vectrex.toml"),
     ),
+    (
+        Console::SuperGrafx,
+        include_str!("../data/systems/supergrafx.toml"),
+    ),
+    (Console::PcFx, include_str!("../data/systems/pcfx.toml")),
+    (
+        Console::NeoGeoCd,
+        include_str!("../data/systems/neogeocd.toml"),
+    ),
     (Console::Ports, include_str!("../data/systems/ports.toml")),
 ];
 
@@ -167,6 +176,9 @@ const PHOTOS: [(Console, Photo); 27] = [
 const EVAN_AMOS_BY_SA: &str = "Photo: Evan Amos, CC BY-SA 3.0 (Wikimedia Commons)";
 
 const PHOTOS: [(Console, Photo); 25] = [
+const EVAN_AMOS_SA: &str = "Photo: Evan Amos, CC BY-SA 3.0 (Wikimedia Commons)";
+
+const PHOTOS: [(Console, Photo); 25] = [
     (Console::Ds, photo!("ds", EVAN_AMOS)),
     (Console::Gba, photo!("gba", EVAN_AMOS)),
     (Console::Gb, photo!("gb", EVAN_AMOS)),
@@ -200,6 +212,9 @@ const PHOTOS: [(Console, Photo); 25] = [
     (Console::Supervision, photo!("supervision", EVAN_AMOS)),
     (Console::Atari2600, photo!("atari2600", EVAN_AMOS)),
     (Console::Atari7800, photo!("atari7800", EVAN_AMOS)),
+    (Console::SuperGrafx, photo!("supergrafx", EVAN_AMOS_SA)),
+    (Console::PcFx, photo!("pcfx", EVAN_AMOS_SA)),
+    (Console::NeoGeoCd, photo!("neogeocd", EVAN_AMOS)),
 ];
 
 /// `console`'s photo, if it has one.

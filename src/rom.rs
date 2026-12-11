@@ -62,6 +62,11 @@ pub enum Console {
     PcEngine,
     /// The PC Engine CD's discs: no carts.
     PcEngineCd,
+    /// The PC Engine SuperGrafx's HuCards, from `Roms/SGFX`: `.sgx`, or `.pce` there (many
+    /// dumps are named as the PC Engine's). No carts drawn, as for the PC Engine.
+    SuperGrafx,
+    /// NEC's PC-FX's discs, from `Roms/PCFX`: no carts.
+    PcFx,
     /// The PlayStation's discs: no carts.
     PlayStation,
     /// The PlayStation Portable's UMDs (small discs in a shell), and its downloads (an
@@ -73,6 +78,8 @@ pub enum Console {
     Atari7800,
     Lynx,
     NeoGeoPocket,
+    /// SNK's Neo Geo CD's discs, from `Roms/NEOCD`: no carts.
+    NeoGeoCd,
     WonderSwan,
     /// Watara's Supervision, from `Roms/SUPERVISION`: `.sv` carts, and `.bin` there (a `.bin`
     /// anywhere else is a Mega Drive cart). No carts drawn.
@@ -196,7 +203,7 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 33] = [
+    pub const ALL: [Console; 36] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -216,12 +223,15 @@ impl Console {
         Console::GameGear,
         Console::PcEngine,
         Console::PcEngineCd,
+        Console::SuperGrafx,
+        Console::PcFx,
         Console::PlayStation,
         Console::Psp,
         Console::Atari2600,
         Console::Atari7800,
         Console::Lynx,
         Console::NeoGeoPocket,
+        Console::NeoGeoCd,
         Console::WonderSwan,
         Console::Supervision,
         Console::ColecoVision,
@@ -232,7 +242,7 @@ impl Console {
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 34] = [
+    pub const PAGES: [Console; 37] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -252,12 +262,15 @@ impl Console {
         Console::GameGear,
         Console::PcEngine,
         Console::PcEngineCd,
+        Console::SuperGrafx,
+        Console::PcFx,
         Console::PlayStation,
         Console::Psp,
         Console::Atari2600,
         Console::Atari7800,
         Console::Lynx,
         Console::NeoGeoPocket,
+        Console::NeoGeoCd,
         Console::WonderSwan,
         Console::Supervision,
         Console::ColecoVision,
@@ -296,12 +309,15 @@ impl Console {
             Console::GameGear => "GG",
             Console::PcEngine => "PCE",
             Console::PcEngineCd => "PCECD",
+            Console::SuperGrafx => "SGFX",
+            Console::PcFx => "PCFX",
             Console::PlayStation => "PS",
             Console::Psp => "PSP",
             Console::Atari2600 => "A2600",
             Console::Atari7800 => "A7800",
             Console::Lynx => "LYNX",
             Console::NeoGeoPocket => "NGP",
+            Console::NeoGeoCd => "NEOCD",
             Console::WonderSwan => "WS",
             Console::Supervision => "SUPERVISION",
             Console::GameWatch => "GW",
@@ -345,12 +361,15 @@ impl Console {
             Console::GameGear => "Game Gear",
             Console::PcEngine => "PC Engine",
             Console::PcEngineCd => "PC Engine CD",
+            Console::SuperGrafx => "SuperGrafx",
+            Console::PcFx => "PC-FX",
             Console::PlayStation => "PlayStation",
             Console::Psp => "PlayStation Portable",
             Console::Atari2600 => "Atari 2600",
             Console::Atari7800 => "Atari 7800",
             Console::Lynx => "Atari Lynx",
             Console::NeoGeoPocket => "Neo Geo Pocket",
+            Console::NeoGeoCd => "Neo Geo CD",
             Console::WonderSwan => "WonderSwan",
             Console::Supervision => "Supervision",
             Console::GameWatch => "Game & Watch",
@@ -385,12 +404,15 @@ impl Console {
             Console::GameGear => "GG",
             Console::PcEngine => "PCE",
             Console::PcEngineCd => "PCE CD",
+            Console::SuperGrafx => "SGX",
+            Console::PcFx => "PC-FX",
             Console::PlayStation => "PS",
             Console::Psp => "PSP",
             Console::Atari2600 => "2600",
             Console::Atari7800 => "7800",
             Console::Lynx => "Lynx",
             Console::NeoGeoPocket => "NGP",
+            Console::NeoGeoCd => "NG CD",
             Console::WonderSwan => "WS",
             Console::Supervision => "SV",
             Console::GameWatch => "G&W",
@@ -425,12 +447,15 @@ impl Console {
             Console::GameGear => "gamegear",
             Console::PcEngine => "pcengine",
             Console::PcEngineCd => "pcenginecd",
+            Console::SuperGrafx => "supergrafx",
+            Console::PcFx => "pcfx",
             Console::PlayStation => "playstation",
             Console::Psp => "psp",
             Console::Atari2600 => "atari2600",
             Console::Atari7800 => "atari7800",
             Console::Lynx => "lynx",
             Console::NeoGeoPocket => "neogeopocket",
+            Console::NeoGeoCd => "neogeocd",
             Console::WonderSwan => "wonderswan",
             Console::Supervision => "supervision",
             Console::GameWatch => "gamewatch",
@@ -474,12 +499,15 @@ impl Console {
             Console::GameGear => "gg",
             Console::PcEngine => "pce",
             Console::PcEngineCd => "cue",
+            Console::SuperGrafx => "sgx",
+            Console::PcFx => "cue",
             Console::PlayStation => "pbp",
             Console::Psp => "iso",
             Console::Atari2600 => "a26",
             Console::Atari7800 => "a78",
             Console::Lynx => "lnx",
             Console::NeoGeoPocket => "ngp",
+            Console::NeoGeoCd => "cue",
             Console::WonderSwan => "ws",
             Console::Supervision => "sv",
             Console::GameWatch => "mgw",
@@ -522,6 +550,8 @@ impl Console {
             Console::GameGear => &["gg", "zip"],
             Console::PcEngine => &["pce", "zip"],
             Console::PcEngineCd => &["cue", "chd", "m3u"],
+            Console::SuperGrafx => &["sgx", "pce", "zip"],
+            Console::PcFx => &["cue", "chd", "m3u"],
             Console::PlayStation => &["m3u", "chd", "cue", "pbp"],
             Console::Psp => &["iso", "cso", "chd", "pbp"],
             // A .bin in their folders is theirs; elsewhere it is a Mega Drive cart. A 2600
@@ -530,6 +560,7 @@ impl Console {
             Console::Atari7800 => &["a78", "bin", "zip"],
             Console::Lynx => &["lnx", "zip"],
             Console::NeoGeoPocket => &["ngp", "ngc", "zip"],
+            Console::NeoGeoCd => &["cue", "chd"],
             Console::WonderSwan => &["ws", "wsc", "zip"],
             Console::Supervision => &["sv", "bin", "zip"],
             Console::Ports => &["sh"],
@@ -566,12 +597,15 @@ impl Console {
             Console::GameGear => "gamegear.bin",
             Console::PcEngine => "pcengine.bin",
             Console::PcEngineCd => "pcenginecd.bin",
+            Console::SuperGrafx => "supergrafx.bin",
+            Console::PcFx => "pcfx.bin",
             Console::PlayStation => "playstation.bin",
             Console::Psp => "psp.bin",
             Console::Atari2600 => "atari2600.bin",
             Console::Atari7800 => "atari7800.bin",
             Console::Lynx => "lynx.bin",
             Console::NeoGeoPocket => "neogeopocket.bin",
+            Console::NeoGeoCd => "neogeocd.bin",
             Console::WonderSwan => "wonderswan.bin",
             Console::Supervision => "supervision.bin",
             Console::GameWatch => "gamewatch.bin",
@@ -606,12 +640,15 @@ impl Console {
             Console::GameGear => "",
             Console::PcEngine => "",
             Console::PcEngineCd => "",
+            Console::SuperGrafx => "",
+            Console::PcFx => "",
             Console::PlayStation => "",
             Console::Psp => "",
             Console::Atari2600 => "",
             Console::Atari7800 => "",
             Console::Lynx => "",
             Console::NeoGeoPocket => "",
+            Console::NeoGeoCd => "",
             Console::WonderSwan => "",
             Console::Supervision => "",
             Console::GameWatch => "",
@@ -1201,6 +1238,8 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::Sg1000
         | Console::PcEngine
         | Console::PcEngineCd
+        | Console::SuperGrafx
+        | Console::PcFx
         | Console::PlayStation
         | Console::Psp
         | Console::NeoGeoPocket
@@ -1208,6 +1247,7 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::VirtualBoy
         | Console::PokemonMini
         | Console::Supervision => (String::new(), vec![tidy(stem)], None),
+        | Console::NeoGeoCd
         // A set's name says little (`mslug`): its emulator's list names it (`name_from_lists`).
         Console::Arcade => (String::new(), vec![stem.to_owned()], None),
         // An app says nothing about itself in a header: its app.toml has been read, and a
@@ -1249,10 +1289,20 @@ pub fn read_one(path: &Path) -> Option<Game> {
     let rom_ext = inner.as_deref().unwrap_or(&ext);
     // An arcade set is known by its folder alone: a zip says nothing of its board. So are a
     // Mega-CD disc (a .cue or .chd is the PC Engine CD's elsewhere, as it was before) and a
-    // Pico cart (a Mega Drive dump).
+    // Pico cart (a Mega Drive dump), and a PC-FX or Neo Geo CD disc. (A SuperGrafx card is
+    // known by its .sgx too; a .pce elsewhere stays the PC Engine's.)
     let by_ext = Console::ALL
         .into_iter()
-        .filter(|c| !matches!(c, Console::Arcade | Console::MegaCd | Console::Pico))
+        .filter(|c| {
+            !matches!(
+                c,
+                Console::Arcade
+                    | Console::MegaCd
+                    | Console::Pico
+                    | Console::PcFx
+                    | Console::NeoGeoCd
+            )
+        })
         .find(|c| {
             c.ext() == rom_ext
                 || (*c == Console::Snes && rom_ext == "smc")
@@ -2335,6 +2385,87 @@ mod tests {
         ] {
             assert_eq!(Console::from_folder(folder), Some(console));
             assert!(Console::ALL.contains(&console) && Console::PAGES.contains(&console));
+        }
+    }
+
+    /// The SuperGrafx's cards by their folder or their .sgx; PC-FX and Neo Geo CD discs by
+    /// their folders, a cue sheet's tracks and a playlist's discs not games of their own.
+    #[test]
+    fn supergrafx_pc_fx_and_neo_geo_cd_by_folder() {
+        let dir = TempDir::new("nec-snk");
+        for (folder, file, console) in [
+            ("SGFX", "Aldynes.sgx", Console::SuperGrafx),
+            ("SGFX", "Daimakaimura.pce", Console::SuperGrafx),
+            ("SGFX", "Battle Ace.zip", Console::SuperGrafx),
+            ("PCFX", "Zenki.chd", Console::PcFx),
+            ("PCFX", "Battle Heat.cue", Console::PcFx),
+            ("PCFX", "Dragon Knight 4.m3u", Console::PcFx),
+            ("NEOCD", "Metal Slug.chd", Console::NeoGeoCd),
+            ("NEOCD", "Samurai Shodown RPG.cue", Console::NeoGeoCd),
+        ] {
+            let at = dir.path().join(folder);
+            fs::create_dir_all(&at).unwrap();
+            fs::write(at.join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&at.join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+            assert_eq!(Console::from_folder(folder), Some(console));
+        }
+        let found = |console: Console| {
+            let at = dir.path().join(console.folder());
+            let cache = dir.path().join(console.known());
+            let mut stems: Vec<String> = scan(console, std::slice::from_ref(&at), &cache)
+                .into_iter()
+                .map(|g| g.stem)
+                .collect();
+            stems.sort();
+            stems
+        };
+        // A cue sheet's tracks, and the discs a playlist lists, are not games of their own.
+        let pcfx = dir.path().join("PCFX");
+        fs::write(pcfx.join("Battle Heat (Track 1).bin"), b"track").unwrap();
+        fs::write(
+            pcfx.join("Dragon Knight 4.m3u"),
+            "Dragon Knight 4 (Disc 1).chd\nDragon Knight 4 (Disc 2).chd\n",
+        )
+        .unwrap();
+        for disc in [
+            "Dragon Knight 4 (Disc 1).chd",
+            "Dragon Knight 4 (Disc 2).chd",
+        ] {
+            fs::write(pcfx.join(disc), b"disc").unwrap();
+        }
+        assert_eq!(
+            found(Console::PcFx),
+            ["Battle Heat", "Dragon Knight 4", "Zenki"]
+        );
+        let neocd = dir.path().join("NEOCD");
+        fs::write(neocd.join("Samurai Shodown RPG (Track 02).bin"), b"track").unwrap();
+        fs::write(neocd.join("Samurai Shodown RPG.zip"), b"never zipped").unwrap();
+        assert_eq!(
+            found(Console::NeoGeoCd),
+            ["Metal Slug", "Samurai Shodown RPG"]
+        );
+        assert_eq!(
+            found(Console::SuperGrafx),
+            ["Aldynes", "Battle Ace", "Daimakaimura"]
+        );
+        // Outside their folders a .sgx is the SuperGrafx's; a .pce, .cue and .chd are whose
+        // they were.
+        for (file, console) in [
+            ("x.sgx", Console::SuperGrafx),
+            ("x.pce", Console::PcEngine),
+            ("x.cue", Console::PcEngineCd),
+            ("x.chd", Console::PcEngineCd),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&dir.path().join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
         }
     }
 

@@ -271,6 +271,10 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::ColecoVision
         | Console::Intellivision
         | Console::Vectrex
+        | Console::Pico
+        | Console::SuperGrafx
+        | Console::PcFx
+        | Console::NeoGeoCd => None,
     }
 }
 
@@ -334,6 +338,10 @@ pub fn slot(console: Console) -> Slot {
         | Console::ColecoVision
         | Console::Intellivision
         | Console::Vectrex
+        | Console::Pico
+        | Console::SuperGrafx
+        | Console::PcFx
+        | Console::NeoGeoCd => Slot::Two,
     }
 }
 
@@ -483,7 +491,12 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         Console::MegaDrive | Console::Sega32x => MD_CART,
         Console::GameGear => GG_CART,
         Console::Lynx => LYNX_CART,
-        Console::PlayStation | Console::Psp | Console::PcEngineCd | Console::MegaCd => disc::SIZE,
+        Console::PlayStation
+        | Console::Psp
+        | Console::PcEngineCd
+        | Console::MegaCd
+        | Console::PcFx
+        | Console::NeoGeoCd => disc::SIZE,
         // A page without carts is a grid or a list: their size is asked for, never drawn.
         Console::GameWatch
         | Console::Apps
@@ -504,6 +517,8 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::ColecoVision
         | Console::Intellivision
         | Console::Vectrex
+        | Console::Pico
+        | Console::SuperGrafx => (GBA_CART_W, GBA_CART_H),
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
     }
 }
@@ -547,6 +562,10 @@ pub fn box_size(console: Console) -> (usize, usize) {
         | Console::PokemonMini
         | Console::Supervision
         | Console::Arcade => GBA_BOX,
+        | Console::Arcade
+        | Console::SuperGrafx
+        | Console::PcFx
+        | Console::NeoGeoCd => GBA_BOX,
         Console::Psp => PSP_BOX,
     }
 }
@@ -1197,6 +1216,10 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::ColecoVision
         | Console::Intellivision
         | Console::Vectrex
+        | Console::Pico
+        | Console::SuperGrafx
+        | Console::PcFx
+        | Console::NeoGeoCd => printed_gba(game, fonts, sw, sh, cover),
     });
     img.blit(&sticker, full(&sticker), frame.sticker, false);
     img.blit(

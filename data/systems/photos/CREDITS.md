@@ -24,6 +24,12 @@ Intellivision and Vectrex photos were added on 11 December 2026, reduced from Co
 1280-pixel-wide renderings; all three are Evan Amos's. The ColecoVision's is public domain;
 the Intellivision's and the Vectrex's are under the Creative Commons Attribution-ShareAlike
 3.0 licence (https://creativecommons.org/licenses/by-sa/3.0/), and their cards credit them.
+300); it shows the Japanese Kids Computer Pico, and its card credits it. The SuperGrafx, PC-FX
+and Neo Geo CD photos were added on 11 December 2026, each Commons' 960-pixel-wide rendering
+trimmed of its white margin and reduced. All three are by Evan Amos: the Neo Geo CD's is in
+the public domain; the SuperGrafx's and the PC-FX's are under the Creative Commons
+Attribution-ShareAlike 3.0 licence (https://creativecommons.org/licenses/by-sa/3.0/), and
+their cards credit them.
 
 | Card | Photograph | Author | Licence | Source |
 |---|---|---|---|---|
@@ -57,3 +63,6 @@ the Intellivision's and the Vectrex's are under the Creative Commons Attribution
 | `colecovision.png` | ColecoVision-wController-L.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:ColecoVision-wController-L.jpg |
 | `intellivision.png` | Intellivision-Console-Set.jpg | Evan Amos | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Intellivision-Console-Set.jpg |
 | `vectrex.png` | Vectrex-Console-Set.jpg | Evan Amos | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Vectrex-Console-Set.jpg |
+| `supergrafx.png` | SuperGrafx-Console-Set.jpg | Evan Amos | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:SuperGrafx-Console-Set.jpg |
+| `pcfx.png` | PC-FX-Console-Set.jpg | Evan Amos | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:PC-FX-Console-Set.jpg |
+| `neogeocd.png` | Neo-Geo-CD-TopLoader-wController-FL.png | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Neo-Geo-CD-TopLoader-wController-FL.png |

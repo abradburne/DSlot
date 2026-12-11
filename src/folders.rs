@@ -118,6 +118,7 @@ fn bios(console: Console) -> (&'static [&'static str], &'static [&'static str]) 
         Console::PlayStation => (&[], &["scph5501.bin", "scph1001.bin", "scph7001.bin"]),
         // PokeMini has a free BIOS of its own; the console's is the player's choice.
         Console::PokemonMini => (&[], &["bios.min"]),
+        Console::PcFx => (&["pcfx.rom"], &[]),
         _ => (&[], &[]),
     }
 }
@@ -163,6 +164,14 @@ pub fn readme(system: &str) -> String {
                 "BIOS: {name} needs {} in the BIOS folder at the card's root (your own copies, \
                  both on the same card).\n",
                 together.join(" and ")
+            )
+        }
+        // NeoCD looks in a folder of its own, and knows a BIOS by its contents.
+        _ if console == Console::NeoGeoCd => {
+            text += &format!(
+                "BIOS: {name} needs your console's BIOS (neocd_z.rom, neocd_f.rom or \
+                 neocd_t.rom; any name will do) in a folder named neocd in the BIOS folder at \
+                 the card's root: BIOS/neocd/ (your own copy).\n"
             )
         }
         ([need], _) => {
@@ -274,6 +283,22 @@ mod tests {
         assert!(slot.join("Games/GB").is_dir());
         assert!(!slot.join("Games/NDS").exists() && !slot.join("Roms").exists());
         assert!(!slot.join("Games/GBA").join(README).exists());
+    }
+
+    /// A folder's README names the BIOS its system needs: the PC-FX's one file, the Neo Geo
+    /// CD's in a folder of its own; the SuperGrafx needs none.
+    #[test]
+    fn readmes_name_the_bios() {
+        let pcfx = readme("PCFX");
+        assert!(pcfx.contains("PC-FX games go in this folder."), "{pcfx}");
+        assert!(pcfx.contains("Files: .cue, .chd, .m3u."), "{pcfx}");
+        assert!(pcfx.contains("PC-FX needs pcfx.rom in the BIOS folder"));
+        let neocd = readme("NEOCD");
+        assert!(neocd.contains("Files: .cue, .chd."), "{neocd}");
+        assert!(neocd.contains("BIOS/neocd/") && neocd.contains("neocd_z.rom"));
+        let sgfx = readme("SGFX");
+        assert!(sgfx.contains("Files: .sgx, .pce, .zip."), "{sgfx}");
+        assert!(sgfx.contains("BIOS: none needed."));
     }
 
     #[test]

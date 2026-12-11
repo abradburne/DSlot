@@ -1,0 +1,42 @@
+# Neo Geo CD: the system card's facts, from https://en.wikipedia.org/wiki/Neo_Geo_CD (read 11
+# December 2026). The bio and fun fact are DSlot's own words.
+name = "Neo Geo CD"
+maker = "SNK"
+source = "https://en.wikipedia.org/wiki/Neo_Geo_CD"
+bio = "SNK put its Neo Geo arcade hardware in a CD console on 9 September 1994, so that a game cost a fraction of its cartridge. The same 12 MHz 68000 ran the same games, but from a single-speed drive, with waits of half a minute or more. 97 games came out for it."
+fact = "The first model, a front loader sold only in Japan, was built just 25,000 times; the top loader that followed is the common one."
+
+[[stats]]
+label = "Released"
+value = "1994"
+bar = 1994
+
+[[stats]]
+label = "Launch price"
+value = "US$399"
+bar = 399
+
+[[stats]]
+label = "Sold"
+value = "570,000"
+bar = 0.57
+
+[[stats]]
+label = "Processor"
+value = "12 MHz Motorola 68000"
+bar = 12
+
+[[stats]]
+label = "Memory"
+value = "2 MB program, 7 MB in all"
+bar = 2048
+
+[[stats]]
+label = "Screen"
+value = "304 × 224, 4,096 of 65,536 colours"
+bar = 68096
+
+[[stats]]
+label = "Games"
+value = "97"
+bar = 97
