@@ -11,7 +11,8 @@ console. The Mega-CD, 32X and Pico photos were added on 7 November 2026; the Meg
 32X's are Evan Amos's public-domain photos. The Pico's is by Muband (Japanese Wikipedia)
 under the Creative Commons Attribution-ShareAlike 3.0 licence
 (https://creativecommons.org/licenses/by-sa/3.0/), reduced from Commons' original (400 ×
-300); it shows the Japanese Kids Computer Pico, and its card credits it.
+300); it shows the Japanese Kids Computer Pico, and its card credits it. The Atari 2600's and
+7800's were added on 11 December 2026, both Evan Amos's public-domain photos.
 
 | Card | Photograph | Author | Licence | Source |
 |---|---|---|---|---|
@@ -37,3 +38,5 @@ under the Creative Commons Attribution-ShareAlike 3.0 licence
 | `megacd.png` | Sega-CD-Model1-Set.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Sega-CD-Model1-Set.jpg |
 | `sega32x.png` | Sega-Genesis-Model2-32X.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Sega-Genesis-Model2-32X.jpg |
 | `pico.png` | Kids_Computer_Pico-01.jpg | Muband | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Kids_Computer_Pico-01.jpg |
+| `atari2600.png` | Atari-2600-Wood-4Sw-Set.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Atari-2600-Wood-4Sw-Set.jpg |
+| `atari7800.png` | Atari-7800-wControl-Pad-L.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Atari-7800-wControl-Pad-L.jpg |

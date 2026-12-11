@@ -1,0 +1,38 @@
+# Atari 2600: the system card's facts, from https://en.wikipedia.org/wiki/Atari_2600
+# (read 11 December 2026). The bio and fun fact are DSlot's own words. The launch price is the
+# article's infobox's (its text says the console launched at $199).
+name = "Atari 2600"
+maker = "Atari"
+source = "https://en.wikipedia.org/wiki/Atari_2600"
+bio = "Sold from September 1977 as the Atari Video Computer System, with two joysticks and Combat in the box, and renamed the 2600 in November 1982. Its 6507 has 128 bytes of memory to work with. Made until 1992."
+fact = "Space Invaders, in 1980, was the game people bought the console for: more than 6 million cartridges by 1983."
+
+[[stats]]
+label = "Released"
+value = "1977"
+bar = 1977
+
+[[stats]]
+label = "Launch price"
+value = "US$189.95"
+bar = 189.95
+
+[[stats]]
+label = "Sold"
+value = "30 million"
+bar = 30
+
+[[stats]]
+label = "Processor"
+value = "1.19 MHz MOS 6507"
+bar = 1.19
+
+[[stats]]
+label = "Memory"
+value = "128 bytes"
+bar = 0.125
+
+[[stats]]
+label = "Screen"
+value = "160 × 192, 16 colours, 8 levels"
+bar = 30720

@@ -44,6 +44,8 @@ PLATFORMS: dict[str, tuple[str, tuple[str, ...]]] = {
     "NEC TurboGrafx-CD": ("pcecd", ("Disc",)),
     "Sony Playstation": ("ps", ("Disc",)),
     "Sony PSP": ("psp", ("Disc",)),
+    "Atari 2600": ("a2600", ("Cart - Front",)),
+    "Atari 7800": ("a7800", ("Cart - Front",)),
     "Atari Lynx": ("lynx", ("Cart - Front",)),
     "SNK Neo Geo Pocket": ("ngp", ("Cart - Front",)),
     "SNK Neo Geo Pocket Color": ("ngp", ("Cart - Front",)),

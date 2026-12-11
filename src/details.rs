@@ -92,6 +92,8 @@ pub fn thumbnail_system(console: Console) -> Option<&'static str> {
         Console::PcEngineCd => "NEC - PC Engine CD - TurboGrafx-CD",
         Console::PlayStation => "Sony - PlayStation",
         Console::Psp => "Sony - PlayStation Portable",
+        Console::Atari2600 => "Atari - 2600",
+        Console::Atari7800 => "Atari - 7800",
         Console::Lynx => "Atari - Lynx",
         Console::NeoGeoPocket => "SNK - Neo Geo Pocket Color",
         Console::WonderSwan => "Bandai - WonderSwan",

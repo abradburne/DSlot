@@ -1,0 +1,37 @@
+# Atari 7800: the system card's facts, from https://en.wikipedia.org/wiki/Atari_7800
+# (read 11 December 2026). The bio and fun fact are DSlot's own words. No launch price: the
+# article gives two (US$140 and US$79.95).
+name = "Atari 7800"
+maker = "Atari (designed by GCC)"
+source = "https://en.wikipedia.org/wiki/Atari_7800"
+bio = "Designed by General Computer Corporation and announced on 21 May 1984, shelved when Atari's consumer division was sold that July, and released in North America in May 1986 with Pole Position II. Its MARIA chip draws the picture; the sound is the 2600's."
+fact = "It plays almost every Atari 2600 cartridge, which made it the first console to run its predecessor's games."
+
+[[stats]]
+label = "Released"
+value = "1986"
+bar = 1986
+
+[[stats]]
+label = "Sold"
+value = "Over 1 million by June 1988"
+
+[[stats]]
+label = "Processor"
+value = "1.79 MHz Atari SALLY (6502)"
+bar = 1.79
+
+[[stats]]
+label = "Memory"
+value = "4 KB"
+bar = 4
+
+[[stats]]
+label = "Screen"
+value = "320 × 240, 25 of 256 colours"
+bar = 76800
+
+[[stats]]
+label = "Games"
+value = "59 official releases"
+bar = 59

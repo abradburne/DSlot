@@ -172,6 +172,8 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::PcEngineCd => "pcecd",
         Console::PlayStation => "ps",
         Console::Psp => "psp",
+        Console::Atari2600 => "a2600",
+        Console::Atari7800 => "a7800",
         Console::Lynx => "lynx",
         Console::NeoGeoPocket => "ngp",
         Console::WonderSwan => "ws",
