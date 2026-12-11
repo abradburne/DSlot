@@ -1,0 +1,33 @@
+# Watara Supervision: the system card's facts, from
+# https://en.wikipedia.org/wiki/Watara_Supervision (read 11 December 2026). The bio and fun
+# fact are DSlot's own words.
+name = "Supervision"
+maker = "Watara"
+source = "https://en.wikipedia.org/wiki/Watara_Supervision"
+bio = "Watara's cut-price rival to the Game Boy reached shops before Christmas 1992 with eighteen games, at US$49.95 against the Game Boy's US$89.99. In the UK it was the QuickShot Supervision. Some versions have a screen that tilts, and it came with Crystball, a game like Breakout."
+fact = "It can be plugged into a television, where its games show in four colours."
+
+[[stats]]
+label = "Released"
+value = "1992"
+bar = 1992
+
+[[stats]]
+label = "Launch price"
+value = "US$49.95"
+bar = 49.95
+
+[[stats]]
+label = "Processor"
+value = "4 MHz 65C02"
+bar = 4
+
+[[stats]]
+label = "Screen"
+value = "160 × 160, 4 shades of grey"
+bar = 25600
+
+[[stats]]
+label = "Games"
+value = "More than 60"
+bar = 60

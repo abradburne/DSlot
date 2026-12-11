@@ -34,7 +34,7 @@ pub struct Stat {
 }
 
 /// The cards, by console: built into DSlot.
-const FILES: [(Console, &str); 25] = [
+const FILES: [(Console, &str); 42] = [
     (Console::Ds, include_str!("../data/systems/ds.toml")),
     (Console::Gba, include_str!("../data/systems/gba.toml")),
     (Console::GbaDs, include_str!("../data/systems/gbads.toml")),
@@ -43,6 +43,7 @@ const FILES: [(Console, &str); 25] = [
     (Console::Snes, include_str!("../data/systems/snes.toml")),
     (Console::Nes, include_str!("../data/systems/nes.toml")),
     (Console::Fds, include_str!("../data/systems/fds.toml")),
+    (Console::N64, include_str!("../data/systems/n64.toml")),
     (
         Console::MegaDrive,
         include_str!("../data/systems/megadrive.toml"),
@@ -82,6 +83,13 @@ const FILES: [(Console, &str); 25] = [
         Console::GameWatch,
         include_str!("../data/systems/gamewatch.toml"),
     ),
+    (Console::Pico8, include_str!("../data/systems/pico8.toml")),
+    (Console::Tic80, include_str!("../data/systems/tic80.toml")),
+    (Console::Wasm4, include_str!("../data/systems/wasm4.toml")),
+    (
+        Console::Arduboy,
+        include_str!("../data/systems/arduboy.toml"),
+    ),
     (Console::Arcade, include_str!("../data/systems/arcade.toml")),
     (Console::MegaCd, include_str!("../data/systems/megacd.toml")),
     (
@@ -89,6 +97,51 @@ const FILES: [(Console, &str); 25] = [
         include_str!("../data/systems/sega32x.toml"),
     ),
     (Console::Pico, include_str!("../data/systems/pico.toml")),
+    (
+        Console::VirtualBoy,
+        include_str!("../data/systems/virtualboy.toml"),
+    ),
+    (
+        Console::PokemonMini,
+        include_str!("../data/systems/pokemonmini.toml"),
+    ),
+    (
+        Console::Supervision,
+        include_str!("../data/systems/supervision.toml"),
+    ),
+    (
+        Console::Atari2600,
+        include_str!("../data/systems/atari2600.toml"),
+    ),
+    (
+        Console::Atari7800,
+        include_str!("../data/systems/atari7800.toml"),
+    ),
+    (
+        Console::ColecoVision,
+        include_str!("../data/systems/colecovision.toml"),
+    ),
+    (
+        Console::Intellivision,
+        include_str!("../data/systems/intellivision.toml"),
+    ),
+    (
+        Console::Vectrex,
+        include_str!("../data/systems/vectrex.toml"),
+    ),
+    (
+        Console::SuperGrafx,
+        include_str!("../data/systems/supergrafx.toml"),
+    ),
+    (Console::PcFx, include_str!("../data/systems/pcfx.toml")),
+    (
+        Console::NeoGeoCd,
+        include_str!("../data/systems/neogeocd.toml"),
+    ),
+    (
+        Console::Dreamcast,
+        include_str!("../data/systems/dreamcast.toml"),
+    ),
     (Console::Ports, include_str!("../data/systems/ports.toml")),
 ];
 
@@ -129,8 +182,14 @@ const EVAN_AMOS: &str = "Photo: Evan Amos, public domain (Wikimedia Commons)";
 const RETRO_EDITOR: &str = "Photo: RetroEditor, CC BY 4.0, cropped (Wikimedia Commons)";
 
 const MUBAND: &str = "Photo: Muband, CC BY-SA 3.0 (Wikimedia Commons)";
+const SESU_PRIME: &str = "Photo: Sesu Prime, CC BY-SA 3.0, background removed (Wikimedia Commons)";
 
-const PHOTOS: [(Console, Photo); 22] = [
+const EVAN_AMOS_BY_SA: &str = "Photo: Evan Amos, CC BY-SA 3.0 (Wikimedia Commons)";
+const DRUMMYFISH: &str = "Photo: Drummyfish, CC0, cropped (Wikimedia Commons)";
+
+const EVAN_AMOS_SA: &str = "Photo: Evan Amos, CC BY-SA 3.0 (Wikimedia Commons)";
+
+const PHOTOS: [(Console, Photo); 36] = [
     (Console::Ds, photo!("ds", EVAN_AMOS)),
     (Console::Gba, photo!("gba", EVAN_AMOS)),
     (Console::Gb, photo!("gb", EVAN_AMOS)),
@@ -138,10 +197,17 @@ const PHOTOS: [(Console, Photo); 22] = [
     (Console::Snes, photo!("snes", EVAN_AMOS)),
     (Console::Nes, photo!("nes", EVAN_AMOS)),
     (Console::Fds, photo!("fds", EVAN_AMOS)),
+    (Console::N64, photo!("n64", EVAN_AMOS)),
     (Console::MegaDrive, photo!("megadrive", EVAN_AMOS)),
     (Console::MegaCd, photo!("megacd", EVAN_AMOS)),
     (Console::Sega32x, photo!("sega32x", EVAN_AMOS)),
     (Console::Pico, photo!("pico", MUBAND)),
+    (Console::ColecoVision, photo!("colecovision", EVAN_AMOS)),
+    (
+        Console::Intellivision,
+        photo!("intellivision", EVAN_AMOS_BY_SA),
+    ),
+    (Console::Vectrex, photo!("vectrex", EVAN_AMOS_BY_SA)),
     (Console::MasterSystem, photo!("mastersystem", EVAN_AMOS)),
     (Console::Sg1000, photo!("sg1000", EVAN_AMOS)),
     (Console::GameGear, photo!("gamegear", EVAN_AMOS)),
@@ -153,6 +219,16 @@ const PHOTOS: [(Console, Photo); 22] = [
     (Console::NeoGeoPocket, photo!("neogeopocket", EVAN_AMOS)),
     (Console::WonderSwan, photo!("wonderswan", EVAN_AMOS)),
     (Console::GameWatch, photo!("gamewatch", EVAN_AMOS)),
+    (Console::VirtualBoy, photo!("virtualboy", EVAN_AMOS)),
+    (Console::PokemonMini, photo!("pokemonmini", SESU_PRIME)),
+    (Console::Supervision, photo!("supervision", EVAN_AMOS)),
+    (Console::Atari2600, photo!("atari2600", EVAN_AMOS)),
+    (Console::Atari7800, photo!("atari7800", EVAN_AMOS)),
+    (Console::SuperGrafx, photo!("supergrafx", EVAN_AMOS_SA)),
+    (Console::PcFx, photo!("pcfx", EVAN_AMOS_SA)),
+    (Console::NeoGeoCd, photo!("neogeocd", EVAN_AMOS)),
+    (Console::Dreamcast, photo!("dreamcast", EVAN_AMOS)),
+    (Console::Arduboy, photo!("arduboy", DRUMMYFISH)),
 ];
 
 /// `console`'s photo, if it has one.
@@ -202,8 +278,17 @@ mod tests {
             let card = card(console).unwrap_or_else(|| panic!("{console:?}'s card doesn't read"));
             assert!(card.source.starts_with("https://"), "{console:?}");
             assert!(!card.bio.is_empty() && !card.fact.is_empty());
-            // Ports, the arcade's boards and GBA DS aren't one console: no stats to give.
-            if !matches!(console, Console::Ports | Console::Arcade | Console::GbaDs) {
+            // Ports, the arcade's boards and GBA DS aren't one console: no stats to give. A
+            // fantasy console is no machine: only the few figures its rules give.
+            if !matches!(
+                console,
+                Console::Ports
+                    | Console::Arcade
+                    | Console::GbaDs
+                    | Console::Pico8
+                    | Console::Tic80
+                    | Console::Wasm4
+            ) {
                 assert!(card.stats.len() >= 5, "{console:?}");
             }
         }
@@ -227,11 +312,18 @@ mod tests {
     #[test]
     fn every_card_has_its_photo() {
         // Ports, the arcade's boards and GBA DS aren't one console: a neutral card, with no
-        // photo.
-        for (console, _) in FILES
-            .into_iter()
-            .filter(|&(c, _)| !matches!(c, Console::Ports | Console::Arcade | Console::GbaDs))
-        {
+        // photo. Nor is there anything to photograph of a fantasy console.
+        for (console, _) in FILES.into_iter().filter(|&(c, _)| {
+            !matches!(
+                c,
+                Console::Ports
+                    | Console::Arcade
+                    | Console::GbaDs
+                    | Console::Pico8
+                    | Console::Tic80
+                    | Console::Wasm4
+            )
+        }) {
             let photo = photo(console).unwrap_or_else(|| panic!("{console:?} has no photo"));
             let img = crate::gfx::decode_png(photo.png).expect("a PNG");
             assert!(photo.credit.starts_with("Photo: "));
@@ -245,7 +337,7 @@ mod tests {
         assert_eq!(bar("Sold", 154.02), 1.0);
         assert!((bar("Sold", 0.4) - 0.12).abs() < 1e-6);
         assert!(bar("Sold", 61.91) > bar("Sold", 30.75));
-        // The year: the Game & Watch's first, the DS's last.
+        // The year: an earlier one shorter, the DS's last.
         assert!(bar("Released", 1980.0) < bar("Released", 1990.0));
         assert_eq!(bar("Released", 2004.0), 1.0);
     }

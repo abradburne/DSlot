@@ -112,10 +112,24 @@ fn bios(console: Console) -> (&'static [&'static str], &'static [&'static str]) 
         Console::Lynx => (&["lynxboot.img"], &[]),
         Console::PcEngineCd => (&["syscard3.pce"], &[]),
         Console::Fds => (&["disksys.rom"], &[]),
+        Console::ColecoVision => (&["colecovision.rom"], &[]),
         // One a region: the US, Europe and Japan's (PicoDrive's names).
         Console::MegaCd => (&["bios_CD_U.bin", "bios_CD_E.bin", "bios_CD_J.bin"], &[]),
         Console::PlayStation => (&[], &["scph5501.bin", "scph1001.bin", "scph7001.bin"]),
+        // PokeMini has a free BIOS of its own; the console's is the player's choice.
+        Console::PokemonMini => (&[], &["bios.min"]),
+        Console::PcFx => (&["pcfx.rom"], &[]),
+        Console::Dreamcast => (&[], &["dc_boot.bin"]),
         _ => (&[], &[]),
+    }
+}
+
+/// The BIOS files a system's emulator needs all of (the Intellivision's Executive and
+/// Graphics ROMs, FreeIntv's names); none for a system [`bios`] speaks for.
+fn bios_together(console: Console) -> &'static [&'static str] {
+    match console {
+        Console::Intellivision => &["exec.bin", "grom.bin"],
+        _ => &[],
     }
 }
 
@@ -138,13 +152,33 @@ pub fn readme(system: &str) -> String {
     let files: Vec<String> = console
         .extensions()
         .iter()
-        .map(|e| format!(".{e}"))
+        // A PICO-8 cart's picture is a `.p8.png`: no other `.png` is a game.
+        .map(|e| match (console, *e) {
+            (Console::Pico8, "png") => ".p8.png".to_owned(),
+            _ => format!(".{e}"),
+        })
         .collect();
     let mut text = format!(
         "{name} games go in this folder.\n\nFiles: {}.\n",
         files.join(", ")
     );
+    let together = bios_together(console);
     match bios(console) {
+        _ if !together.is_empty() => {
+            text += &format!(
+                "BIOS: {name} needs {} in the BIOS folder at the card's root (your own copies, \
+                 both on the same card).\n",
+                together.join(" and ")
+            )
+        }
+        // NeoCD looks in a folder of its own, and knows a BIOS by its contents.
+        _ if console == Console::NeoGeoCd => {
+            text += &format!(
+                "BIOS: {name} needs your console's BIOS (neocd_z.rom, neocd_f.rom or \
+                 neocd_t.rom; any name will do) in a folder named neocd in the BIOS folder at \
+                 the card's root: BIOS/neocd/ (your own copy).\n"
+            )
+        }
         ([need], _) => {
             text += &format!(
             "BIOS: {name} needs {need} in the BIOS folder at the card's root (your own copy).\n"
@@ -215,6 +249,23 @@ mod tests {
         );
     }
 
+    /// A system that needs two BIOS files names both; one that needs one, that one.
+    #[test]
+    fn a_readme_names_every_bios_file_needed() {
+        let intv = readme("INTV");
+        assert!(
+            intv.contains("Intellivision needs exec.bin and grom.bin in the BIOS folder")
+                && intv.contains(".int, .bin, .rom"),
+            "{intv}"
+        );
+        let coleco = readme("COLECO");
+        assert!(
+            coleco.contains("ColecoVision needs colecovision.rom in the BIOS folder"),
+            "{coleco}"
+        );
+        assert!(readme("VECTREX").contains("BIOS: none needed."));
+    }
+
     /// A card with neither Roms/ nor Games/ is untouched, unless it is nibOS's own; a slot
     /// card gets slot's systems under Games/ too.
     #[test]
@@ -237,6 +288,22 @@ mod tests {
         assert!(slot.join("Games/GB").is_dir());
         assert!(!slot.join("Games/NDS").exists() && !slot.join("Roms").exists());
         assert!(!slot.join("Games/GBA").join(README).exists());
+    }
+
+    /// A folder's README names the BIOS its system needs: the PC-FX's one file, the Neo Geo
+    /// CD's in a folder of its own; the SuperGrafx needs none.
+    #[test]
+    fn readmes_name_the_bios() {
+        let pcfx = readme("PCFX");
+        assert!(pcfx.contains("PC-FX games go in this folder."), "{pcfx}");
+        assert!(pcfx.contains("Files: .cue, .chd, .m3u."), "{pcfx}");
+        assert!(pcfx.contains("PC-FX needs pcfx.rom in the BIOS folder"));
+        let neocd = readme("NEOCD");
+        assert!(neocd.contains("Files: .cue, .chd."), "{neocd}");
+        assert!(neocd.contains("BIOS/neocd/") && neocd.contains("neocd_z.rom"));
+        let sgfx = readme("SGFX");
+        assert!(sgfx.contains("Files: .sgx, .pce, .zip."), "{sgfx}");
+        assert!(sgfx.contains("BIOS: none needed."));
     }
 
     #[test]

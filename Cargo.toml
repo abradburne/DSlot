@@ -1,6 +1,6 @@
 [package]
 name = "dslot"
-version = "1.0.0-beta3"
+version = "1.0.0-beta4"
 edition = "2021"
 rust-version = "1.87"
 description = "A cart-and-box game shelf for the Anbernic RG DS+, on its stock OS or on nibOS."
@@ -20,10 +20,10 @@ nibos = ["nibkit/nibos", "nibkit/net-control"]
 # brightness, settings and emulator descriptions DSlot shares with other apps.
 # `menu-raster`: the volume and brightness indicator, drawn as every app draws it; `menu::help`,
 # System → Help (0.5).
-nibkit = { git = "https://github.com/abradburne/nibkit", tag = "v0.5.0", default-features = false, features = ["dslot", "menu-raster"] }
+nibkit = { git = "https://github.com/abradburne/nibkit", tag = "v0.6.2", default-features = false, features = ["dslot", "menu-raster"] }
 # RetroAchievements, nibkit's (rcheevos, vendored there, MIT): a ROM's hash for every console,
 # zipped ones too, and the service's requests built and read by rcheevos (achievements/).
-nib-cheevos = { git = "https://github.com/abradburne/nibkit", tag = "v0.5.0", default-features = false, features = ["zip", "api", "chd", "cso"] }
+nib-cheevos = { git = "https://github.com/abradburne/nibkit", tag = "v0.6.2", default-features = false, features = ["zip", "api", "chd", "cso"] }
 sdl2 = { version = "0.38", features = ["unsafe_textures"] }
 png = "0.17"
 fontdue = "0.9"

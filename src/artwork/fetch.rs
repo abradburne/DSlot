@@ -472,9 +472,12 @@ impl Service {
                         // Optical CDs go to Labels/ so DSlot renders glossy CD sheen + multi-disc badge;
                         // PSP UMDs and all cartridge scans are complete physical media -> Carts/.
                         let folder = match game.console {
-                            Console::PlayStation | Console::MegaCd | Console::PcEngineCd => {
-                                Folder::Labels
-                            }
+                            Console::PlayStation
+                            | Console::MegaCd
+                            | Console::PcEngineCd
+                            | Console::PcFx
+                            | Console::NeoGeoCd => Folder::Labels,
+                            Console::Dreamcast => Folder::Labels,
                             _ => Folder::Carts,
                         };
                         return Ok(Some((img, folder, "LaunchBox · media".into())));

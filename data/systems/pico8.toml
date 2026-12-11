@@ -1,0 +1,17 @@
+# PICO-8: the system card for PICO-8 carts. A fantasy console: there is no machine, so (as
+# Ports) no photo, and only the figures its own rules give; from
+# https://en.wikipedia.org/wiki/PICO-8 (read 11 December 2026). The bio and fact are DSlot's
+# own words.
+name = "PICO-8"
+maker = "Lexaloffle Games (Joseph White)"
+source = "https://en.wikipedia.org/wiki/PICO-8"
+bio = "A fantasy console: a games machine that was never built, only imagined, with tight limits of its own. Joseph White of Lexaloffle Games released it in April 2015, with its code, sprite, map and sound editors built in. Its games are carts written in Lua. They are played here by FAKE-08, a free reimplementation."
+fact = "Celeste began as a PICO-8 game made in four days at a game jam; the full game of 2018 hides the original inside it."
+
+[[stats]]
+label = "Released"
+value = "2015"
+
+[[stats]]
+label = "Screen"
+value = "128 × 128, 16 colours"

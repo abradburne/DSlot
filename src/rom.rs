@@ -38,6 +38,13 @@ pub enum Console {
     Nes,
     /// The Famicom Disk System's disks: no carts.
     Fds,
+    /// Nintendo's Virtual Boy, from `Roms/VB`: `.vb` and `.vboy` carts. No carts drawn.
+    VirtualBoy,
+    /// Nintendo's Pokémon Mini, from `Roms/POKE`: `.min` carts. No carts drawn.
+    PokemonMini,
+    /// The Nintendo 64: carts as `.z64`, `.n64` or `.v64` (one cart in three byte orders). No
+    /// shell drawn: its page shows boxes.
+    N64,
     MegaDrive,
     /// Sega's Mega-CD (Sega CD)'s discs, from `Roms/SEGACD`: no carts.
     MegaCd,
@@ -46,22 +53,57 @@ pub enum Console {
     /// Sega's Pico: its carts (Storyware books) are Mega Drive dumps, so known by their folder,
     /// `Roms/PICO`. No carts drawn.
     Pico,
+    /// The ColecoVision: carts, `.col`; a `.rom` or `.bin` is one by its folder, `Roms/COLECO`.
+    ColecoVision,
+    /// Mattel's Intellivision: carts, `.int`; a `.bin` or `.rom` by its folder, `Roms/INTV`.
+    Intellivision,
+    /// The Vectrex: carts, `.vec`; a `.gam` or `.bin` by its folder, `Roms/VECTREX`.
+    Vectrex,
     MasterSystem,
     Sg1000,
     GameGear,
+    /// Sega's Dreamcast's discs (GD-ROMs, and CDs), from `Roms/DREAMCAST`: no carts.
+    Dreamcast,
     PcEngine,
     /// The PC Engine CD's discs: no carts.
     PcEngineCd,
+    /// The PC Engine SuperGrafx's HuCards, from `Roms/SGFX`: `.sgx`, or `.pce` there (many
+    /// dumps are named as the PC Engine's). No carts drawn, as for the PC Engine.
+    SuperGrafx,
+    /// NEC's PC-FX's discs, from `Roms/PCFX`: no carts.
+    PcFx,
     /// The PlayStation's discs: no carts.
     PlayStation,
     /// The PlayStation Portable's UMDs (small discs in a shell), and its downloads (an
     /// EBOOT.PBP in a folder of its own): no carts.
     Psp,
+    /// Atari's 2600 (VCS): `.a26` carts, or `.bin` in `Roms/A2600`. No cart shell drawn.
+    Atari2600,
+    /// Atari's 7800 ProSystem: `.a78` carts, or `.bin` in `Roms/A7800`. No cart shell drawn.
+    Atari7800,
     Lynx,
     NeoGeoPocket,
+    /// SNK's Neo Geo CD's discs, from `Roms/NEOCD`: no carts.
+    NeoGeoCd,
     WonderSwan,
+    /// Watara's Supervision, from `Roms/SUPERVISION`: `.sv` carts, and `.bin` there (a `.bin`
+    /// anywhere else is a Mega Drive cart). No carts drawn.
+    Supervision,
     /// Nintendo's Game & Watch units: no carts, the unit is the game.
     GameWatch,
+    /// PICO-8 carts, from `Roms/PICO8` (`PICO` is Sega's Pico): `.p8.png`, a picture of the
+    /// cartridge with the game in its pixels, which is also its box art, and `.p8` text carts.
+    /// A `.png` that isn't a `.p8.png` is a picture, not a game. No carts drawn.
+    Pico8,
+    /// TIC-80 carts (`.tic`), from `Roms/TIC80`: the fantasy computer's own format. No carts
+    /// drawn.
+    Tic80,
+    /// WASM-4 carts (`.wasm`), from `Roms/WASM4`: a game is one small WebAssembly file. No
+    /// carts drawn.
+    Wasm4,
+    /// Arduboy games, from `Roms/ARDUBOY`: `.hex` (the program as Intel HEX) and `.arduboy` (a
+    /// package of the program, its FX data and its details). No carts: a game is flashed.
+    Arduboy,
     /// Arcade boards (Neo Geo, CPS and the others): each game a MAME-style set, a `.zip` or
     /// `.7z` named by the set (`mslug.zip`), named on the shelf by its emulator's list
     /// (`[games]`). No carts; a board's BIOS set (`neogeo.zip`) is no game and isn't shown.
@@ -179,7 +221,7 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 25] = [
+    pub const ALL: [Console; 42] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -188,6 +230,9 @@ impl Console {
         Console::Snes,
         Console::Nes,
         Console::Fds,
+        Console::VirtualBoy,
+        Console::PokemonMini,
+        Console::N64,
         Console::MegaDrive,
         Console::MegaCd,
         Console::Sega32x,
@@ -195,19 +240,33 @@ impl Console {
         Console::MasterSystem,
         Console::Sg1000,
         Console::GameGear,
+        Console::Dreamcast,
         Console::PcEngine,
         Console::PcEngineCd,
+        Console::SuperGrafx,
+        Console::PcFx,
         Console::PlayStation,
         Console::Psp,
+        Console::Atari2600,
+        Console::Atari7800,
         Console::Lynx,
         Console::NeoGeoPocket,
+        Console::NeoGeoCd,
         Console::WonderSwan,
+        Console::Supervision,
+        Console::ColecoVision,
+        Console::Intellivision,
+        Console::Vectrex,
         Console::GameWatch,
+        Console::Pico8,
+        Console::Tic80,
+        Console::Wasm4,
+        Console::Arduboy,
         Console::Arcade,
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 26] = [
+    pub const PAGES: [Console; 43] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -216,6 +275,9 @@ impl Console {
         Console::Snes,
         Console::Nes,
         Console::Fds,
+        Console::VirtualBoy,
+        Console::PokemonMini,
+        Console::N64,
         Console::MegaDrive,
         Console::MegaCd,
         Console::Sega32x,
@@ -223,14 +285,28 @@ impl Console {
         Console::MasterSystem,
         Console::Sg1000,
         Console::GameGear,
+        Console::Dreamcast,
         Console::PcEngine,
         Console::PcEngineCd,
+        Console::SuperGrafx,
+        Console::PcFx,
         Console::PlayStation,
         Console::Psp,
+        Console::Atari2600,
+        Console::Atari7800,
         Console::Lynx,
         Console::NeoGeoPocket,
+        Console::NeoGeoCd,
         Console::WonderSwan,
+        Console::Supervision,
+        Console::ColecoVision,
+        Console::Intellivision,
+        Console::Vectrex,
         Console::GameWatch,
+        Console::Pico8,
+        Console::Tic80,
+        Console::Wasm4,
+        Console::Arduboy,
         Console::Arcade,
         Console::Ports,
         Console::Apps,
@@ -249,21 +325,38 @@ impl Console {
             Console::Snes => "SFC",
             Console::Nes => "FC",
             Console::Fds => "FDS",
+            Console::VirtualBoy => "VB",
+            Console::PokemonMini => "POKE",
+            Console::N64 => "N64",
             Console::MegaDrive => "MD",
             Console::MegaCd => "SEGACD",
             Console::Sega32x => "32X",
             Console::Pico => "PICO",
+            Console::ColecoVision => "COLECO",
+            Console::Intellivision => "INTV",
+            Console::Vectrex => "VECTREX",
             Console::MasterSystem => "SMS",
             Console::Sg1000 => "SG1000",
             Console::GameGear => "GG",
             Console::PcEngine => "PCE",
             Console::PcEngineCd => "PCECD",
+            Console::SuperGrafx => "SGFX",
+            Console::PcFx => "PCFX",
             Console::PlayStation => "PS",
             Console::Psp => "PSP",
+            Console::Atari2600 => "A2600",
+            Console::Atari7800 => "A7800",
+            Console::Dreamcast => "DREAMCAST",
             Console::Lynx => "LYNX",
             Console::NeoGeoPocket => "NGP",
+            Console::NeoGeoCd => "NEOCD",
             Console::WonderSwan => "WS",
+            Console::Supervision => "SUPERVISION",
             Console::GameWatch => "GW",
+            Console::Pico8 => "PICO8",
+            Console::Tic80 => "TIC80",
+            Console::Wasm4 => "WASM4",
+            Console::Arduboy => "ARDUBOY",
             Console::Arcade => "ARCADE",
             Console::Ports => "PORTS",
             Console::Apps => "APPS",
@@ -290,21 +383,38 @@ impl Console {
             Console::Snes => "Super Nintendo",
             Console::Nes => "NES / Famicom",
             Console::Fds => "Famicom Disk System",
+            Console::VirtualBoy => "Virtual Boy",
+            Console::PokemonMini => "Pokémon Mini",
+            Console::N64 => "Nintendo 64",
             Console::MegaDrive => "Mega Drive / Genesis",
             Console::MegaCd => "Mega-CD / Sega CD",
             Console::Sega32x => "32X",
             Console::Pico => "Pico",
+            Console::ColecoVision => "ColecoVision",
+            Console::Intellivision => "Intellivision",
+            Console::Vectrex => "Vectrex",
             Console::MasterSystem => "Master System",
             Console::Sg1000 => "SG-1000",
             Console::GameGear => "Game Gear",
             Console::PcEngine => "PC Engine",
             Console::PcEngineCd => "PC Engine CD",
+            Console::SuperGrafx => "SuperGrafx",
+            Console::PcFx => "PC-FX",
             Console::PlayStation => "PlayStation",
             Console::Psp => "PlayStation Portable",
+            Console::Atari2600 => "Atari 2600",
+            Console::Atari7800 => "Atari 7800",
+            Console::Dreamcast => "Dreamcast",
             Console::Lynx => "Atari Lynx",
             Console::NeoGeoPocket => "Neo Geo Pocket",
+            Console::NeoGeoCd => "Neo Geo CD",
             Console::WonderSwan => "WonderSwan",
+            Console::Supervision => "Supervision",
             Console::GameWatch => "Game & Watch",
+            Console::Pico8 => "PICO-8",
+            Console::Tic80 => "TIC-80",
+            Console::Wasm4 => "WASM-4",
+            Console::Arduboy => "Arduboy",
             Console::Arcade => "Arcade",
             Console::Ports => "Ports",
             Console::Apps => "Apps",
@@ -322,21 +432,38 @@ impl Console {
             Console::Snes => "SNES",
             Console::Nes => "NES",
             Console::Fds => "FDS",
+            Console::VirtualBoy => "VB",
+            Console::PokemonMini => "PMini",
+            Console::N64 => "N64",
             Console::MegaDrive => "MD",
             Console::MegaCd => "MCD",
             Console::Sega32x => "32X",
             Console::Pico => "Pico",
+            Console::ColecoVision => "Coleco",
+            Console::Intellivision => "INTV",
+            Console::Vectrex => "Vectrex",
             Console::MasterSystem => "SMS",
             Console::Sg1000 => "SG",
             Console::GameGear => "GG",
             Console::PcEngine => "PCE",
             Console::PcEngineCd => "PCE CD",
+            Console::SuperGrafx => "SGX",
+            Console::PcFx => "PC-FX",
             Console::PlayStation => "PS",
             Console::Psp => "PSP",
+            Console::Atari2600 => "2600",
+            Console::Atari7800 => "7800",
+            Console::Dreamcast => "DC",
             Console::Lynx => "Lynx",
             Console::NeoGeoPocket => "NGP",
+            Console::NeoGeoCd => "NG CD",
             Console::WonderSwan => "WS",
+            Console::Supervision => "SV",
             Console::GameWatch => "G&W",
+            Console::Pico8 => "PICO-8",
+            Console::Tic80 => "TIC-80",
+            Console::Wasm4 => "WASM-4",
+            Console::Arduboy => "Arduboy",
             Console::Arcade => "Arcade",
             Console::Ports => "Ports",
             Console::Apps => "Apps",
@@ -354,21 +481,38 @@ impl Console {
             Console::Snes => "snes",
             Console::Nes => "nes",
             Console::Fds => "fds",
+            Console::VirtualBoy => "virtualboy",
+            Console::PokemonMini => "pokemonmini",
+            Console::N64 => "n64",
             Console::MegaDrive => "megadrive",
             Console::MegaCd => "megacd",
             Console::Sega32x => "sega32x",
             Console::Pico => "pico",
+            Console::ColecoVision => "colecovision",
+            Console::Intellivision => "intellivision",
+            Console::Vectrex => "vectrex",
             Console::MasterSystem => "mastersystem",
             Console::Sg1000 => "sg1000",
             Console::GameGear => "gamegear",
             Console::PcEngine => "pcengine",
             Console::PcEngineCd => "pcenginecd",
+            Console::SuperGrafx => "supergrafx",
+            Console::PcFx => "pcfx",
             Console::PlayStation => "playstation",
             Console::Psp => "psp",
+            Console::Atari2600 => "atari2600",
+            Console::Atari7800 => "atari7800",
+            Console::Dreamcast => "dreamcast",
             Console::Lynx => "lynx",
             Console::NeoGeoPocket => "neogeopocket",
+            Console::NeoGeoCd => "neogeocd",
             Console::WonderSwan => "wonderswan",
+            Console::Supervision => "supervision",
             Console::GameWatch => "gamewatch",
+            Console::Pico8 => "pico8",
+            Console::Tic80 => "tic80",
+            Console::Wasm4 => "wasm4",
+            Console::Arduboy => "arduboy",
             Console::Arcade => "arcade",
             Console::Ports => "ports",
             Console::Apps => "apps",
@@ -395,21 +539,38 @@ impl Console {
             Console::Snes => "sfc",
             Console::Nes => "nes",
             Console::Fds => "fds",
+            Console::VirtualBoy => "vb",
+            Console::PokemonMini => "min",
+            Console::N64 => "z64",
             Console::MegaDrive => "md",
             Console::MegaCd => "cue",
             Console::Sega32x => "32x",
             Console::Pico => "md",
+            Console::ColecoVision => "col",
+            Console::Intellivision => "int",
+            Console::Vectrex => "vec",
             Console::MasterSystem => "sms",
             Console::Sg1000 => "sg",
             Console::GameGear => "gg",
             Console::PcEngine => "pce",
             Console::PcEngineCd => "cue",
+            Console::SuperGrafx => "sgx",
+            Console::PcFx => "cue",
             Console::PlayStation => "pbp",
             Console::Psp => "iso",
+            Console::Atari2600 => "a26",
+            Console::Atari7800 => "a78",
+            Console::Dreamcast => "gdi",
             Console::Lynx => "lnx",
             Console::NeoGeoPocket => "ngp",
+            Console::NeoGeoCd => "cue",
             Console::WonderSwan => "ws",
+            Console::Supervision => "sv",
             Console::GameWatch => "mgw",
+            Console::Pico8 => "p8",
+            Console::Tic80 => "tic",
+            Console::Wasm4 => "wasm",
+            Console::Arduboy => "hex",
             Console::Arcade => "zip",
             Console::Ports => "sh",
             // Apps are folders, not ROM files: never scanned for.
@@ -435,23 +596,46 @@ impl Console {
             Console::Snes => &["sfc", "smc", "zip"],
             Console::Nes => &["nes", "unf", "unif", "zip"],
             Console::Fds => &["fds", "zip"],
+            Console::VirtualBoy => &["vb", "vboy", "zip"],
+            Console::PokemonMini => &["min", "zip"],
+            Console::N64 => &["z64", "n64", "v64", "zip"],
             Console::MegaDrive => &["md", "gen", "bin", "smd", "zip"],
             Console::MegaCd => &["cue", "chd", "m3u", "iso"],
             Console::Sega32x => &["32x", "zip"],
             Console::Pico => &["md", "bin", "zip"],
+            Console::ColecoVision => &["col", "rom", "bin", "zip"],
+            Console::Intellivision => &["int", "bin", "rom", "zip"],
+            Console::Vectrex => &["vec", "gam", "bin", "zip"],
             Console::MasterSystem => &["sms", "zip"],
             Console::Sg1000 => &["sg", "zip"],
             Console::GameGear => &["gg", "zip"],
             Console::PcEngine => &["pce", "zip"],
             Console::PcEngineCd => &["cue", "chd", "m3u"],
+            Console::SuperGrafx => &["sgx", "pce", "zip"],
+            Console::PcFx => &["cue", "chd", "m3u"],
             Console::PlayStation => &["m3u", "chd", "cue", "pbp"],
             Console::Psp => &["iso", "cso", "chd", "pbp"],
+            // A .bin in their folders is theirs; elsewhere it is a Mega Drive cart. A 2600
+            // cart isn't played zipped (Stella refuses it).
+            Console::Atari2600 => &["a26", "bin"],
+            Console::Atari7800 => &["a78", "bin", "zip"],
+            // A .gdi lists a GD-ROM's tracks (.bin, .raw) as a .cue lists a CD's: the tracks
+            // are not games of their own. A .cdi is a whole CD.
+            Console::Dreamcast => &["m3u", "chd", "gdi", "cue", "cdi"],
             Console::Lynx => &["lnx", "zip"],
             Console::NeoGeoPocket => &["ngp", "ngc", "zip"],
+            Console::NeoGeoCd => &["cue", "chd"],
             Console::WonderSwan => &["ws", "wsc", "zip"],
+            Console::Supervision => &["sv", "bin", "zip"],
             Console::Ports => &["sh"],
             // A unit as a MAME set, zipped or 7-Zipped, as well as converted (.mgw).
             Console::GameWatch => &["mgw", "zip", "7z"],
+            // A `.png` only as `.p8.png` ([`is_p8_png`]): the scan passes other pictures over.
+            Console::Pico8 => &["p8", "png", "zip"],
+            Console::Tic80 => &["tic", "zip"],
+            Console::Wasm4 => &["wasm", "zip"],
+            // An `.arduboy` is a zip itself; the core opens it.
+            Console::Arduboy => &["hex", "arduboy"],
             // A set is its archive, zipped or 7-Zipped.
             Console::Arcade => &["zip", "7z"],
             Console::Apps => &[],
@@ -469,21 +653,38 @@ impl Console {
             Console::Snes => "snes.bin",
             Console::Nes => "nes.bin",
             Console::Fds => "fds.bin",
+            Console::VirtualBoy => "virtualboy.bin",
+            Console::PokemonMini => "pokemonmini.bin",
+            Console::N64 => "n64.bin",
             Console::MegaDrive => "megadrive.bin",
             Console::MegaCd => "megacd.bin",
             Console::Sega32x => "sega32x.bin",
             Console::Pico => "pico.bin",
+            Console::ColecoVision => "colecovision.bin",
+            Console::Intellivision => "intellivision.bin",
+            Console::Vectrex => "vectrex.bin",
             Console::MasterSystem => "mastersystem.bin",
             Console::Sg1000 => "sg1000.bin",
             Console::GameGear => "gamegear.bin",
             Console::PcEngine => "pcengine.bin",
             Console::PcEngineCd => "pcenginecd.bin",
+            Console::SuperGrafx => "supergrafx.bin",
+            Console::PcFx => "pcfx.bin",
             Console::PlayStation => "playstation.bin",
             Console::Psp => "psp.bin",
+            Console::Atari2600 => "atari2600.bin",
+            Console::Atari7800 => "atari7800.bin",
+            Console::Dreamcast => "dreamcast.bin",
             Console::Lynx => "lynx.bin",
             Console::NeoGeoPocket => "neogeopocket.bin",
+            Console::NeoGeoCd => "neogeocd.bin",
             Console::WonderSwan => "wonderswan.bin",
+            Console::Supervision => "supervision.bin",
             Console::GameWatch => "gamewatch.bin",
+            Console::Pico8 => "pico8.bin",
+            Console::Tic80 => "tic80.bin",
+            Console::Wasm4 => "wasm4.bin",
+            Console::Arduboy => "arduboy.bin",
             Console::Arcade => "arcade.bin",
             Console::Ports => "ports.bin",
             Console::Apps => "apps.bin",
@@ -501,21 +702,38 @@ impl Console {
             Console::Snes => "SNS",
             Console::Nes => "NES",
             Console::Fds => "",
+            Console::VirtualBoy => "",
+            Console::PokemonMini => "",
+            Console::N64 => "",
             Console::MegaDrive => "",
             Console::MegaCd => "",
             Console::Sega32x => "",
             Console::Pico => "",
+            Console::ColecoVision => "",
+            Console::Intellivision => "",
+            Console::Vectrex => "",
             Console::MasterSystem => "",
             Console::Sg1000 => "",
             Console::GameGear => "",
             Console::PcEngine => "",
             Console::PcEngineCd => "",
+            Console::SuperGrafx => "",
+            Console::PcFx => "",
             Console::PlayStation => "",
             Console::Psp => "",
+            Console::Atari2600 => "",
+            Console::Atari7800 => "",
+            Console::Dreamcast => "",
             Console::Lynx => "",
             Console::NeoGeoPocket => "",
+            Console::NeoGeoCd => "",
             Console::WonderSwan => "",
+            Console::Supervision => "",
             Console::GameWatch => "",
+            Console::Pico8 => "",
+            Console::Tic80 => "",
+            Console::Wasm4 => "",
+            Console::Arduboy => "",
             Console::Arcade => "",
             Console::Ports => "",
             Console::Apps => "",
@@ -603,15 +821,19 @@ impl Game {
         }
         let file = format!("{}.png", self.stem);
         let own = self.dir().join(folder).join(&file);
-        if self.sub.is_empty() || self.folder {
-            return own;
-        }
         let top = self.root_dir().join(folder).join(&file);
-        if !own.is_file() && top.is_file() {
-            top
-        } else {
+        let found = if self.sub.is_empty() || self.folder || own.is_file() || !top.is_file() {
             own
+        } else {
+            top
+        };
+        // A PICO-8 picture cart is its own box art (the PNG is the cartridge's label), unless
+        // the player put a picture of their own in `Imgs/`.
+        let cart = folder == "Imgs" && self.console == Console::Pico8 && !self.folder;
+        if cart && is_p8_png(&self.path) && !found.is_file() {
+            return self.path.clone();
         }
+        found
     }
 
     /// The console's folder (`Roms/GB`), for a game in a folder of games as well.
@@ -697,7 +919,7 @@ pub fn scan(console: Console, dirs: &[PathBuf], known: &Path) -> Vec<Game> {
                 .and_then(|e| e.to_str())
                 .unwrap_or("")
                 .to_ascii_lowercase();
-            if stem.starts_with('.') || !console.takes(&ext) {
+            if stem.starts_with('.') || !console.takes(&ext) || plain_picture(&path) {
                 continue;
             }
             // A board's BIOS set beside its games is no game of its own.
@@ -931,7 +1153,11 @@ pub fn folder_samples(folder: &Game, most: usize) -> Vec<Game> {
                 .and_then(|e| e.to_str())
                 .unwrap_or("")
                 .to_ascii_lowercase();
-            if stem.starts_with('.') || !folder.console.takes(&ext) || !path.is_file() {
+            if stem.starts_with('.')
+                || !folder.console.takes(&ext)
+                || plain_picture(&path)
+                || !path.is_file()
+            {
                 continue;
             }
             let (code, title, icon) = match folder.console == Console::Ds && ext == "zip" {
@@ -1088,19 +1314,36 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::MegaDrive
         | Console::MegaCd
         | Console::Sega32x
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico
         | Console::GameGear
+        | Console::Atari2600
+        | Console::Atari7800
         | Console::Lynx
         | Console::GameWatch
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
         | Console::PcEngineCd
+        | Console::SuperGrafx
+        | Console::PcFx
         | Console::PlayStation
         | Console::Psp
+        | Console::Dreamcast
         | Console::NeoGeoPocket
-        | Console::WonderSwan => (String::new(), vec![tidy(stem)], None),
+        | Console::WonderSwan
+        | Console::VirtualBoy
+        | Console::PokemonMini
+        | Console::Supervision
+        | Console::NeoGeoCd
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy => (String::new(), vec![tidy(stem)], None),
         // A set's name says little (`mslug`): its emulator's list names it (`name_from_lists`).
         Console::Arcade => (String::new(), vec![stem.to_owned()], None),
         // An app says nothing about itself in a header: its app.toml has been read, and a
@@ -1142,21 +1385,37 @@ pub fn read_one(path: &Path) -> Option<Game> {
     let rom_ext = inner.as_deref().unwrap_or(&ext);
     // An arcade set is known by its folder alone: a zip says nothing of its board. So are a
     // Mega-CD disc (a .cue or .chd is the PC Engine CD's elsewhere, as it was before) and a
-    // Pico cart (a Mega Drive dump).
+    // Pico cart (a Mega Drive dump), and a PC-FX or Neo Geo CD disc. (A SuperGrafx card is
+    // known by its .sgx too; a .pce elsewhere stays the PC Engine's.)
     let by_ext = Console::ALL
         .into_iter()
-        .filter(|c| !matches!(c, Console::Arcade | Console::MegaCd | Console::Pico))
+        .filter(|c| {
+            !matches!(
+                c,
+                Console::Arcade
+                    | Console::MegaCd
+                    | Console::Pico
+                    | Console::PcFx
+                    | Console::NeoGeoCd
+            )
+        })
         .find(|c| {
             c.ext() == rom_ext
                 || (*c == Console::Snes && rom_ext == "smc")
                 || (*c == Console::Nes && matches!(rom_ext, "unf" | "unif"))
+                || (*c == Console::N64 && matches!(rom_ext, "n64" | "v64"))
                 || (*c == Console::MegaDrive && matches!(rom_ext, "gen" | "bin" | "smd"))
                 || (*c == Console::NeoGeoPocket && rom_ext == "ngc")
                 || (*c == Console::WonderSwan && rom_ext == "wsc")
+                || (*c == Console::VirtualBoy && rom_ext == "vboy")
                 || (*c == Console::PcEngineCd && rom_ext == "chd")
                 || (*c == Console::Psp && rom_ext == "cso")
+                || (*c == Console::Dreamcast && rom_ext == "cdi")
+                || (*c == Console::Arduboy && rom_ext == "arduboy")
         });
+    // A PICO-8 picture cart says `png`: its two extensions together name it.
     let console = Console::from_folder(folder)
+        .or(is_p8_png(path).then_some(Console::Pico8))
         .or(by_ext)
         .unwrap_or(Console::Ds);
     let stem = rom_name(path)?;
@@ -1186,18 +1445,42 @@ pub fn read_one(path: &Path) -> Option<Game> {
     })
 }
 
+/// Whether `path` is a PICO-8 cart saved as a picture, `<name>.p8.png`: the cartridge's label
+/// as a PNG, the game in the low bits of its pixels. Any case.
+pub fn is_p8_png(path: &Path) -> bool {
+    path.file_name()
+        .and_then(|n| n.to_str())
+        .is_some_and(|n| n.len() > 7 && n.to_ascii_lowercase().ends_with(".p8.png"))
+}
+
+/// A `.png` that is no PICO-8 cart: box art or a screenshot left among the carts, never a game.
+fn plain_picture(path: &Path) -> bool {
+    path.extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("png"))
+        && !is_p8_png(path)
+}
+
 /// A ROM's name: its file's without the extension, and without the ROM's own extension under a
-/// zip's (`Tetris DX (World).gbc.zip` is `Tetris DX (World)`). Its artwork and saves go by it.
+/// zip's (`Tetris DX (World).gbc.zip` is `Tetris DX (World)`); a PICO-8 picture cart's without
+/// both of its (`Celeste.p8.png` is `Celeste`, as `Celeste.p8` is, and as nibcase names it).
+/// Its artwork and saves go by it.
 pub fn rom_name(path: &Path) -> Option<String> {
     let stem = path.file_stem()?.to_str()?;
+    if is_p8_png(path) {
+        return Some(stem[..stem.len() - ".p8".len()].to_owned());
+    }
     let zipped = path
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("zip"));
+    if zipped && is_p8_png(Path::new(stem)) {
+        return Some(stem[..stem.len() - ".p8.png".len()].to_owned());
+    }
     let inner = Path::new(stem).extension().and_then(|e| e.to_str());
+    // `png` is a cart's only after `.p8`, which is dealt with above.
     let rom_ext = |e: &str| {
-        Console::ALL
-            .into_iter()
-            .any(|c| e != "zip" && c.takes(&e.to_ascii_lowercase()))
+        Console::ALL.into_iter().any(|c| {
+            e != "zip" && !e.eq_ignore_ascii_case("png") && c.takes(&e.to_ascii_lowercase())
+        })
     };
     Some(match inner {
         Some(e) if zipped && rom_ext(e) => stem[..stem.len() - e.len() - 1].to_owned(),
@@ -2047,6 +2330,113 @@ mod tests {
         );
     }
 
+    /// The Dreamcast's discs: a .gdi's tracks and a playlist's discs aren't games of their own;
+    /// a .gdi and a .cdi are the Dreamcast's anywhere, a .chd or .cue by its folder.
+    #[test]
+    fn dreamcast_discs() {
+        let dir = TempDir::new("dreamcast");
+        let dc = dir.path().join("Roms").join(Console::Dreamcast.folder());
+        fs::create_dir_all(&dc).unwrap();
+        for name in [
+            "Harbour Rally (USA).gdi",
+            "Harbour Rally (USA) (Track 1).bin",
+            "Harbour Rally (USA) (Track 2).raw",
+            "Harbour Rally (USA) (Track 3).bin",
+            "Kite Fighters (Japan).chd",
+            "Moon Courier (Europe).cdi",
+            "Paper Kingdom (USA).cue",
+            "Paper Kingdom (USA).bin",
+            "Long Road (USA) (Disc 1).chd",
+            "Long Road (USA) (Disc 2).chd",
+            "Notes.txt",
+        ] {
+            fs::write(dc.join(name), b"fixture").unwrap();
+        }
+        fs::write(
+            dc.join("Long Road (USA).m3u"),
+            "Long Road (USA) (Disc 1).chd\nLong Road (USA) (Disc 2).chd\n",
+        )
+        .unwrap();
+        // A dump kept in a folder of its own is a folder on the shelf, its game named after
+        // the file: `disc`.
+        let own = dc.join("Night Shift (USA)");
+        fs::create_dir_all(&own).unwrap();
+        fs::write(own.join("disc.gdi"), b"fixture").unwrap();
+        fs::write(own.join("track03.bin"), b"fixture").unwrap();
+        let cache = dir.path().join(Console::Dreamcast.known());
+        let games = scan(Console::Dreamcast, std::slice::from_ref(&dc), &cache);
+        let mut names: Vec<String> = games
+            .iter()
+            .filter(|g| !g.folder)
+            .map(|g| g.title.join(" "))
+            .collect();
+        names.sort();
+        assert_eq!(
+            names,
+            [
+                "Harbour Rally",
+                "Kite Fighters",
+                "Long Road",
+                "Moon Courier",
+                "Paper Kingdom",
+                "disc"
+            ]
+        );
+        let folders: Vec<&str> = games
+            .iter()
+            .filter(|g| g.folder)
+            .map(|g| g.name())
+            .collect();
+        assert_eq!(folders, ["Night Shift (USA)"]);
+        assert_eq!(Console::from_folder("DREAMCAST"), Some(Console::Dreamcast));
+        let console = |p: &Path| read_one(p).map(|g| g.console);
+        assert_eq!(
+            console(&dc.join("Kite Fighters (Japan).chd")),
+            Some(Console::Dreamcast)
+        );
+        assert_eq!(
+            console(&dc.join("Paper Kingdom (USA).cue")),
+            Some(Console::Dreamcast)
+        );
+        for (file, whose) in [
+            ("x.gdi", Console::Dreamcast),
+            ("x.cdi", Console::Dreamcast),
+            ("x.chd", Console::PcEngineCd),
+            ("x.cue", Console::PcEngineCd),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(console(&dir.path().join(file)), Some(whose), "{file}");
+        }
+        assert!(crate::art::disc::is_disc(Console::Dreamcast));
+    }
+
+    /// A Nintendo 64 cart in each of its three byte orders, in its folder and out of it, and
+    /// zipped in its folder.
+    #[test]
+    fn nintendo_64_carts_by_three_extensions() {
+        let dir = TempDir::new("n64");
+        let at = dir.path().join("N64");
+        fs::create_dir_all(&at).unwrap();
+        for file in ["Cube.z64", "Cube (little).n64", "Cube (swapped).v64"] {
+            fs::write(at.join(file), b"fixture").unwrap();
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            for path in [at.join(file), dir.path().join(file)] {
+                assert_eq!(
+                    read_one(&path).map(|g| g.console),
+                    Some(Console::N64),
+                    "{}",
+                    path.display()
+                );
+            }
+        }
+        let cache = dir.path().join(Console::N64.known());
+        let games = scan(Console::N64, std::slice::from_ref(&at), &cache);
+        assert_eq!(games.len(), 3);
+        assert_eq!(Console::from_folder("N64"), Some(Console::N64));
+        assert_eq!(Console::from_key("n64"), Some(Console::N64));
+        assert!(!crate::art::has_shell(Console::N64));
+    }
+
     /// PicoDrive's pages: Mega-CD discs and Pico carts by their folders, 32X carts by their
     /// extension too.
     #[test]
@@ -2083,6 +2473,321 @@ mod tests {
                 Some(console),
                 "{file}"
             );
+        }
+    }
+
+    /// The Virtual Boy, Pokémon Mini and Supervision pages: carts by their folders and by
+    /// their extensions; a `.bin` is the Supervision's only in its folder.
+    #[test]
+    fn virtual_boy_pokemon_mini_and_supervision() {
+        let dir = TempDir::new("small-handhelds");
+        for (folder, file, console) in [
+            ("VB", "Wario Land.vb", Console::VirtualBoy),
+            ("VB", "Red Alarm.vboy", Console::VirtualBoy),
+            ("VB", "Teleroboxer.zip", Console::VirtualBoy),
+            ("POKE", "Party Mini.min", Console::PokemonMini),
+            ("POKE", "Puzzle Collection.zip", Console::PokemonMini),
+            ("SUPERVISION", "Crystball.sv", Console::Supervision),
+            ("SUPERVISION", "Hash Blocks.bin", Console::Supervision),
+            ("SUPERVISION", "Carrier.zip", Console::Supervision),
+        ] {
+            let at = dir.path().join(folder);
+            fs::create_dir_all(&at).unwrap();
+            fs::write(at.join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&at.join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+            let cache = dir.path().join(console.known());
+            let games = scan(console, std::slice::from_ref(&at), &cache);
+            assert!(games.iter().any(|g| g.path.ends_with(file)), "{file}");
+            assert_eq!(Console::from_folder(folder), Some(console));
+        }
+        // Outside their folders the extension decides, and a .bin stays the Mega Drive's.
+        for (file, console) in [
+            ("x.vb", Console::VirtualBoy),
+            ("x.vboy", Console::VirtualBoy),
+            ("x.min", Console::PokemonMini),
+            ("x.sv", Console::Supervision),
+            ("x.bin", Console::MegaDrive),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&dir.path().join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+        }
+        // Their names come from their files, less what is in brackets.
+        let at = dir.path().join("VB");
+        fs::write(at.join("Galactic Pinball (Japan, USA).vb"), b"fixture").unwrap();
+        let game = read_one(&at.join("Galactic Pinball (Japan, USA).vb")).unwrap();
+        assert_eq!(game.name(), "Galactic Pinball");
+    }
+
+    /// Atari 2600 and 7800 carts: by their own extensions anywhere, and a `.bin` by its folder.
+    #[test]
+    fn atari_2600_and_7800_carts() {
+        let dir = TempDir::new("atari");
+        for (folder, file, console) in [
+            ("A2600", "Coast.a26", Console::Atari2600),
+            ("A2600", "Harbour.bin", Console::Atari2600),
+            ("A7800", "Coast.a78", Console::Atari7800),
+            ("A7800", "Harbour.bin", Console::Atari7800),
+        ] {
+            let at = dir.path().join(folder);
+            fs::create_dir_all(&at).unwrap();
+            fs::write(at.join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&at.join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+            let cache = dir.path().join(console.known());
+            let games = scan(console, std::slice::from_ref(&at), &cache);
+            assert!(games.iter().any(|g| g.path.ends_with(file)), "{file}");
+        }
+        // Outside their folders .a26 and .a78 are still theirs; a .bin is the Mega Drive's.
+        for (file, console) in [
+            ("x.a26", Console::Atari2600),
+            ("x.a78", Console::Atari7800),
+            ("x.bin", Console::MegaDrive),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&dir.path().join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+        }
+        assert_eq!(Console::from_folder("A2600"), Some(Console::Atari2600));
+        assert_eq!(Console::from_folder("A7800"), Some(Console::Atari7800));
+        // A 7800 cart may be zipped; a 2600 cart not.
+        assert!(Console::Atari7800.takes("zip") && !Console::Atari2600.takes("zip"));
+    }
+
+    /// The ColecoVision's, Intellivision's and Vectrex's pages: a `.col`, `.int` or `.vec`
+    /// anywhere, and in their folders the names the dumps also go by (`.rom`, `.bin`, `.gam`),
+    /// zipped too. Outside them a `.bin` stays the Mega Drive's.
+    #[test]
+    fn colecovision_intellivision_and_vectrex() {
+        let dir = TempDir::new("early-consoles");
+        for (folder, file, console) in [
+            ("COLECO", "Zaxxon.col", Console::ColecoVision),
+            ("COLECO", "Venture.rom", Console::ColecoVision),
+            ("COLECO", "Carnival.bin", Console::ColecoVision),
+            ("COLECO", "Looping.col.zip", Console::ColecoVision),
+            ("INTV", "Astrosmash.int", Console::Intellivision),
+            ("INTV", "4-Tris.bin", Console::Intellivision),
+            ("INTV", "Utopia.rom", Console::Intellivision),
+            ("VECTREX", "Scramble.vec", Console::Vectrex),
+            ("VECTREX", "Rip-Off.gam", Console::Vectrex),
+            ("VECTREX", "Thrust.bin", Console::Vectrex),
+        ] {
+            let at = dir.path().join(folder);
+            fs::create_dir_all(&at).unwrap();
+            fs::write(at.join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&at.join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+            let cache = dir.path().join(console.known());
+            let games = scan(console, std::slice::from_ref(&at), &cache);
+            assert!(games.iter().any(|g| g.path.ends_with(file)), "{file}");
+        }
+        for (file, console) in [
+            ("x.col", Some(Console::ColecoVision)),
+            ("x.int", Some(Console::Intellivision)),
+            ("x.vec", Some(Console::Vectrex)),
+            ("x.bin", Some(Console::MegaDrive)),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&dir.path().join(file)).map(|g| g.console),
+                console,
+                "{file}"
+            );
+        }
+        for (console, folder) in [
+            (Console::ColecoVision, "COLECO"),
+            (Console::Intellivision, "INTV"),
+            (Console::Vectrex, "VECTREX"),
+        ] {
+            assert_eq!(Console::from_folder(folder), Some(console));
+            assert!(Console::ALL.contains(&console) && Console::PAGES.contains(&console));
+        }
+    }
+
+    /// The SuperGrafx's cards by their folder or their .sgx; PC-FX and Neo Geo CD discs by
+    /// their folders, a cue sheet's tracks and a playlist's discs not games of their own.
+    #[test]
+    fn supergrafx_pc_fx_and_neo_geo_cd_by_folder() {
+        let dir = TempDir::new("nec-snk");
+        for (folder, file, console) in [
+            ("SGFX", "Aldynes.sgx", Console::SuperGrafx),
+            ("SGFX", "Daimakaimura.pce", Console::SuperGrafx),
+            ("SGFX", "Battle Ace.zip", Console::SuperGrafx),
+            ("PCFX", "Zenki.chd", Console::PcFx),
+            ("PCFX", "Battle Heat.cue", Console::PcFx),
+            ("PCFX", "Dragon Knight 4.m3u", Console::PcFx),
+            ("NEOCD", "Metal Slug.chd", Console::NeoGeoCd),
+            ("NEOCD", "Samurai Shodown RPG.cue", Console::NeoGeoCd),
+        ] {
+            let at = dir.path().join(folder);
+            fs::create_dir_all(&at).unwrap();
+            fs::write(at.join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&at.join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+            assert_eq!(Console::from_folder(folder), Some(console));
+        }
+        let found = |console: Console| {
+            let at = dir.path().join(console.folder());
+            let cache = dir.path().join(console.known());
+            let mut stems: Vec<String> = scan(console, std::slice::from_ref(&at), &cache)
+                .into_iter()
+                .map(|g| g.stem)
+                .collect();
+            stems.sort();
+            stems
+        };
+        // A cue sheet's tracks, and the discs a playlist lists, are not games of their own.
+        let pcfx = dir.path().join("PCFX");
+        fs::write(pcfx.join("Battle Heat (Track 1).bin"), b"track").unwrap();
+        fs::write(
+            pcfx.join("Dragon Knight 4.m3u"),
+            "Dragon Knight 4 (Disc 1).chd\nDragon Knight 4 (Disc 2).chd\n",
+        )
+        .unwrap();
+        for disc in [
+            "Dragon Knight 4 (Disc 1).chd",
+            "Dragon Knight 4 (Disc 2).chd",
+        ] {
+            fs::write(pcfx.join(disc), b"disc").unwrap();
+        }
+        assert_eq!(
+            found(Console::PcFx),
+            ["Battle Heat", "Dragon Knight 4", "Zenki"]
+        );
+        let neocd = dir.path().join("NEOCD");
+        fs::write(neocd.join("Samurai Shodown RPG (Track 02).bin"), b"track").unwrap();
+        fs::write(neocd.join("Samurai Shodown RPG.zip"), b"never zipped").unwrap();
+        assert_eq!(
+            found(Console::NeoGeoCd),
+            ["Metal Slug", "Samurai Shodown RPG"]
+        );
+        assert_eq!(
+            found(Console::SuperGrafx),
+            ["Aldynes", "Battle Ace", "Daimakaimura"]
+        );
+        // Outside their folders a .sgx is the SuperGrafx's; a .pce, .cue and .chd are whose
+        // they were.
+        for (file, console) in [
+            ("x.sgx", Console::SuperGrafx),
+            ("x.pce", Console::PcEngine),
+            ("x.cue", Console::PcEngineCd),
+            ("x.chd", Console::PcEngineCd),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&dir.path().join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+        }
+    }
+
+    /// PICO-8 carts: `.p8` and `.p8.png`, the picture its own box art; other pictures passed
+    /// over. Named without either extension, as nibcase names their saves.
+    #[test]
+    fn pico8_carts_are_p8_and_p8_png() {
+        let dir = TempDir::new("pico8");
+        let at = dir.path().join("PICO8");
+        fs::create_dir_all(at.join("Imgs")).unwrap();
+        for file in [
+            "Celeste.p8.png",
+            "Jelpi (demo).P8.PNG",
+            "Dank Tomb.p8",
+            "screenshot.png",
+            "Imgs/Dank Tomb.png",
+        ] {
+            fs::write(at.join(file), b"fixture").unwrap();
+        }
+        let cache = dir.path().join(Console::Pico8.known());
+        let mut games = scan(Console::Pico8, std::slice::from_ref(&at), &cache);
+        games.sort_by(|a, b| a.stem.cmp(&b.stem));
+        let stems: Vec<&str> = games.iter().map(|g| g.stem.as_str()).collect();
+        assert_eq!(stems, ["Celeste", "Dank Tomb", "Jelpi (demo)"]);
+        assert_eq!(games[2].name(), "Jelpi");
+        // The picture cart is its own art; the text cart's is the player's, in Imgs/.
+        assert_eq!(games[0].art("Imgs"), at.join("Celeste.p8.png"));
+        assert_eq!(games[1].art("Imgs"), at.join("Imgs/Dank Tomb.png"));
+        assert_eq!(games[0].art("Labels"), at.join("Labels/Celeste.png"));
+        // The player's own picture wins.
+        fs::write(at.join("Imgs/Celeste.png"), b"fixture").unwrap();
+        assert_eq!(games[0].art("Imgs"), at.join("Imgs/Celeste.png"));
+        assert_eq!(games[0].key(), "PICO8/Celeste");
+        // Known by their folder (Sega's Pico keeps PICO) or by both extensions together.
+        assert_eq!(Console::from_folder("PICO8"), Some(Console::Pico8));
+        assert_eq!(Console::from_folder("PICO"), Some(Console::Pico));
+        for (file, console) in [("x.p8", Console::Pico8), ("y.p8.png", Console::Pico8)] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            let game = read_one(&dir.path().join(file)).unwrap();
+            assert_eq!((game.console, game.stem.len()), (console, 1), "{file}");
+        }
+        assert_eq!(rom_name(Path::new("a.b.p8.png")).as_deref(), Some("a.b"));
+        assert_eq!(rom_name(Path::new("a.p8.png.zip")).as_deref(), Some("a"));
+        assert_eq!(rom_name(Path::new("a.p8.zip")).as_deref(), Some("a"));
+        assert_eq!(rom_name(Path::new("a.png.zip")).as_deref(), Some("a.png"));
+        assert_eq!(rom_name(Path::new(".p8.png")).as_deref(), Some(".p8"));
+        assert!(!is_p8_png(Path::new("Imgs/Celeste.png")));
+    }
+
+    /// The other fantasy consoles' carts, and the Arduboy's games: each known in its folder
+    /// and, outside it, by its extension; zipped or not.
+    #[test]
+    fn small_systems_carts() {
+        let dir = TempDir::new("small-systems");
+        for (console, folder, files, stems) in [
+            (
+                Console::Tic80,
+                "TIC80",
+                ["Quest (v1.2).tic", "Tetris.tic.zip"],
+                ["Quest (v1.2)", "Tetris"],
+            ),
+            (
+                Console::Wasm4,
+                "WASM4",
+                ["antcopter.wasm", "2048.wasm.zip"],
+                ["2048", "antcopter"],
+            ),
+            (
+                Console::Arduboy,
+                "ARDUBOY",
+                ["Dazzle Dash.arduboy", "ArduChess.hex"],
+                ["ArduChess", "Dazzle Dash"],
+            ),
+        ] {
+            let at = dir.path().join(folder);
+            fs::create_dir_all(&at).unwrap();
+            for file in files {
+                fs::write(at.join(file), b"fixture").unwrap();
+            }
+            fs::write(at.join("notes.txt"), b"fixture").unwrap();
+            let cache = dir.path().join(console.known());
+            let mut games = scan(console, std::slice::from_ref(&at), &cache);
+            games.sort_by(|a, b| a.stem.cmp(&b.stem));
+            let found: Vec<&str> = games.iter().map(|g| g.stem.as_str()).collect();
+            assert_eq!(found, stems, "{folder}");
+            assert_eq!(Console::from_folder(folder), Some(console));
+            // Outside its folder, the first file's extension says whose it is.
+            fs::write(dir.path().join(files[0]), b"fixture").unwrap();
+            let one = read_one(&dir.path().join(files[0])).unwrap();
+            assert_eq!(one.console, console, "{}", files[0]);
         }
     }
 

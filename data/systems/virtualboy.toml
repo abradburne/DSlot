@@ -1,0 +1,42 @@
+# Virtual Boy: the system card's facts, from https://en.wikipedia.org/wiki/Virtual_Boy
+# (read 11 December 2026). The bio and fun fact are DSlot's own words.
+name = "Virtual Boy"
+maker = "Nintendo"
+source = "https://en.wikipedia.org/wiki/Virtual_Boy"
+bio = "Nintendo's tabletop 3D console, from Gunpei Yokoi's R&D1 team, came out in Japan on 21 July 1995 and in North America on 14 August. Each eye looks at its own red-on-black screen, so pictures have depth. Only 22 games were released, and it is by far Nintendo's lowest-selling console."
+fact = "While it was being developed it went by the codename VR32."
+
+[[stats]]
+label = "Released"
+value = "1995"
+bar = 1995
+
+[[stats]]
+label = "Launch price"
+value = "US$179.95"
+bar = 179.95
+
+[[stats]]
+label = "Sold"
+value = "770,000"
+bar = 0.77
+
+[[stats]]
+label = "Processor"
+value = "20 MHz NEC V810"
+bar = 20
+
+[[stats]]
+label = "Memory"
+value = "64 KB + 128 KB video RAM"
+bar = 64
+
+[[stats]]
+label = "Screen"
+value = "2 × 384 × 224, 4 shades of red"
+bar = 86016
+
+[[stats]]
+label = "Games"
+value = "22"
+bar = 22

@@ -1,0 +1,37 @@
+# Vectrex: the system card's facts, from https://en.wikipedia.org/wiki/Vectrex
+# (read 11 December 2026). The bio and fun fact are DSlot's own words.
+name = "Vectrex"
+maker = "General Consumer Electronics"
+source = "https://en.wikipedia.org/wiki/Vectrex"
+bio = "A console with its own screen: an upright 9-inch black-and-white tube that draws games as glowing lines rather than dots. It came out in North America in October 1982 at US$199, with Mine Storm built in, and in Europe and Japan in 1983. Each game came with a coloured sheet to fit over the screen. Milton Bradley, which had bought its maker, stopped it in January 1984."
+fact = "Its 3D Imager, goggles with a spinning coloured disc, made it the first console with a 3D accessory."
+
+[[stats]]
+label = "Released"
+value = "1982"
+bar = 1982
+
+[[stats]]
+label = "Launch price"
+value = "US$199"
+bar = 199
+
+[[stats]]
+label = "Processor"
+value = "1.5 MHz Motorola 68A09"
+bar = 1.5
+
+[[stats]]
+label = "Memory"
+value = "1 KB"
+bar = 1
+
+[[stats]]
+label = "Screen"
+value = "9-inch vector tube"
+bar = 9
+
+[[stats]]
+label = "Cartridges"
+value = "32 KB"
+bar = 32

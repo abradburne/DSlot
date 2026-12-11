@@ -161,23 +161,42 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::Snes => "snes",
         Console::Nes => "nes",
         Console::Fds => "fds",
+        Console::VirtualBoy => "vb",
+        Console::PokemonMini => "pokemini",
+        Console::N64 => "n64",
         Console::MegaDrive => "md",
         Console::MegaCd => "mcd",
         Console::Sega32x => "32x",
         Console::Pico => "pico",
+        Console::ColecoVision => "coleco",
+        Console::Intellivision => "intv",
+        Console::Vectrex => "vectrex",
         Console::MasterSystem => "sms",
         Console::Sg1000 => "sg",
         Console::GameGear => "gg",
-        Console::PcEngine => "pce",
+        // LaunchBox files the SuperGrafx's few games apart; the index folds them into the PC
+        // Engine's (tools/update-launchbox-art.py).
+        Console::PcEngine | Console::SuperGrafx => "pce",
         Console::PcEngineCd => "pcecd",
+        Console::PcFx => "pcfx",
         Console::PlayStation => "ps",
         Console::Psp => "psp",
+        Console::Atari2600 => "a2600",
+        Console::Atari7800 => "a7800",
+        Console::Dreamcast => "dc",
         Console::Lynx => "lynx",
         Console::NeoGeoPocket => "ngp",
+        Console::NeoGeoCd => "neocd",
         Console::WonderSwan => "ws",
+        Console::Supervision => "sv",
         Console::GameWatch => "gw",
         Console::Arcade => "arcade",
-        Console::Ports | Console::Apps => return None,
+        Console::Ports
+        | Console::Apps
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy => return None,
     })
 }
 

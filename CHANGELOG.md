@@ -1,5 +1,78 @@
 # Changelog
 
+## 1.0.0-beta4
+
+- **nibkit 0.6.2** (from 0.5.0): nib-cheevos names the new systems' folders, so their games
+  have a RetroAchievements hash.
+- **Virtual Boy, Pokémon Mini and Watara Supervision pages**, for nibcase's Beetle VB, PokeMini
+  and Potator cores: `Roms/VB` (`.vb`, `.vboy`), `Roms/POKE` (`.min`) and
+  `Roms/SUPERVISION` (`.sv`, and `.bin` there; a `.bin` anywhere else stays a Mega Drive
+  cart), zipped or not. Each has a system card with its photo, and its artwork index; their
+  pages show boxes (no carts drawn). The Pokémon Mini's `bios.min` is optional, and its folder's
+  note says so.
+
+
+- **Atari 2600 and Atari 7800**: two pages, played by nibcase with `nibcase-stella` and
+  `nibcase-prosystem`. `.a26` carts in `Roms/A2600` and `.a78` carts in `Roms/A7800`, or a
+  `.bin` in those folders (a `.bin` anywhere else stays a Mega Drive cart); a 7800 cart may be zipped, a 2600 cart
+  not: boxes alone, no carts drawn. Box art from libretro's thumbnails and LaunchBox's index, and a
+  system card each (photos by Evan Amos, public domain). RetroAchievements for the two wait
+  for nibkit to name the consoles.
+
+
+- **ColecoVision, Intellivision and Vectrex**: three pages, played by nibcase with
+  `nibcase-gearcoleco`, `nibcase-freeintv` and `nibcase-vecx`. Carts in `Roms/COLECO` (`.col`,
+  and `.rom` or `.bin` there), `Roms/INTV` (`.int`, and `.bin` or `.rom` there) and
+  `Roms/VECTREX` (`.vec`, and `.gam` or `.bin` there), zipped too; boxes alone, no carts drawn.
+  The folders' READMEs name the BIOS: `colecovision.rom` for the ColecoVision, `exec.bin` and
+  `grom.bin`, both, for the Intellivision, none for the Vectrex. Box art from LaunchBox's index
+  and libretro's thumbnails, and a system card each (the Intellivision's and Vectrex's photos
+  by Evan Amos, CC BY-SA 3.0).
+
+
+- **SuperGrafx, PC-FX and Neo Geo CD**: three pages, played by nibcase with
+  `nibcase-beetle-supergrafx`, `nibcase-beetle-pcfx` and `nibcase-neocd`. SuperGrafx HuCards
+  (`.sgx`, or `.pce` there, zipped or not) in `Roms/SGFX`: boxes alone, as the PC Engine's. PC-FX
+  discs (`.cue`, `.chd`, `.m3u`) in `Roms/PCFX` and Neo Geo CD discs (`.cue`, `.chd`) in
+  `Roms/NEOCD`, known by their folders and drawn as discs, a cue sheet's tracks and a playlist's
+  discs not shown; their folders' READMEs name the BIOS each needs (`pcfx.rom`; the Neo Geo
+  CD's in `BIOS/neocd/`). Box art from libretro's thumbnails, and a system card each (the
+  SuperGrafx's and PC-FX's photos by Evan Amos, CC BY-SA 3.0). A `.pce`, `.cue` or `.chd`
+  outside these folders is whose it was.
+
+
+- **Dreamcast**: a page for discs in `Roms/DREAMCAST` (`.chd`, `.gdi`, `.cue`, `.cdi`, or an `.m3u` of
+  a game's discs), played by nibcase with the Flycast core (`nibcase-flycast`). A `.gdi`'s
+  tracks aren't listed as games; games are drawn as discs; a system card with its photo, and
+  LaunchBox's disc and box art. `dc_boot.bin` is optional, named in the folder's README.
+
+
+- **Nintendo 64**: a page for its carts, `Roms/N64` (`.z64`, `.n64`, `.v64`, or a `.zip` of
+  one), played by nibcase with `nibcase-mupen64plus-next`. No shell is drawn for its carts
+  yet, so the page shows boxes (landscape, as a Super Nintendo's). Box art from LaunchBox's
+  index (610 games) and libretro's thumbnails, and a system card with Evan Amos's photo.
+
+
+- **A PICO-8 page**, for nibcase's FAKE-08 core (`nibcase-fake08`): carts in `Roms/PICO8`
+  (`PICO` stays Sega's Pico), as `.p8.png`, `.p8` or either zipped. A `.p8.png` is the
+  cartridge's picture with the game in its pixels, so it is its own box art until a picture of
+  yours is in `Imgs/`; any other `.png` in the folder is passed over, not listed as a game. A
+  cart is named without `.p8` or `.p8.png`, as nibcase names its saves. The page shows boxes
+  (no carts drawn), and its system card is a fantasy console's: no photo, and only the figures
+  its rules give. PICO-8 is not a RetroAchievements console, so the shelf looks nothing up for
+  it.
+- **A TIC-80 page**, for nibcase's TIC-80 core (`nibcase-tic80`): `.tic` carts in `Roms/TIC80`,
+  zipped or not. Boxes (no carts drawn), landscape as a cart's cover is; a fantasy computer's
+  system card, with no photo. Artwork comes from libretro's thumbnails (`TIC-80`); there is no
+  LaunchBox index for it.
+- **A WASM-4 page**, for nibcase's WASM-4 core (`nibcase-wasm4`): `.wasm` carts in
+  `Roms/WASM4`, zipped or not. Boxes, square as its screen is; a fantasy console's system card,
+  with no photo. Artwork from libretro's thumbnails (`WASM-4`); no LaunchBox index.
+- **An Arduboy page**, for nibcase's Ardens core (`nibcase-ardens`): `.hex` and `.arduboy`
+  games in `Roms/ARDUBOY` (not zipped: the core refuses a zipped `.hex`). Boxes, landscape as its screen is; a system
+  card with the Arduboy's figures and photo (Drummyfish's, CC0). Artwork from libretro's
+  thumbnails (`Arduboy Inc - Arduboy`); no LaunchBox index.
+
 ## 1.0.0-beta3
 
 - **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the

@@ -86,6 +86,11 @@ starting a game never waits for a request to the service to finish.
   disc) is read through nib-cheevos' CHD reader and a PSP game's CSO through its CSO reader
   (nibkit 0.3.1, features `chd` and `cso`). Game & Watch units have no hash (rhash has no rule
   for them), so the shelf shows nothing for them.
+  The systems nibkit 0.6.2 added to `hash::CONSOLES` are looked up like the rest (the Virtual
+  Boy to the Arduboy, by their folders); an Arduboy `.arduboy` package and a Dreamcast `.cdi`
+  have no hash, as rhash is built and written.
+  PICO-8 is not a console the service has (rcheevos' `RC_CONSOLE_PICO` is Sega's Pico), so
+  its carts are never looked up.
   The shelf looks up any console's game, whether or not an emulator here earns achievements
   for it: it shows the set the service has. The hash is kept in `cache/achievements/hashes.tsv` against
   the file's path, size and date, so a ROM is read once. The index is anyone's, whoever is

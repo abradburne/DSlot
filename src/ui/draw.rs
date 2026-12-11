@@ -2862,18 +2862,35 @@ pub(crate) fn console_colour(console: Console) -> Color {
         Console::MegaCd => Color::RGB(40, 50, 78),
         Console::Sega32x => Color::RGB(112, 36, 36),
         Console::Pico => Color::RGB(56, 108, 150),
+        Console::ColecoVision => Color::RGB(150, 60, 48),
+        Console::Intellivision => Color::RGB(150, 118, 62),
+        Console::Vectrex => Color::RGB(70, 86, 150),
         Console::GameGear => Color::RGB(70, 72, 82),
+        Console::Atari2600 => Color::RGB(108, 70, 40),
+        Console::Atari7800 => Color::RGB(58, 60, 68),
         Console::Lynx => Color::RGB(50, 66, 70),
         Console::GameWatch => Color::RGB(146, 116, 58),
         Console::Fds => Color::RGB(150, 120, 40),
+        Console::N64 => Color::RGB(58, 60, 66),
         Console::MasterSystem => Color::RGB(36, 36, 44),
         Console::Sg1000 => Color::RGB(120, 44, 44),
         Console::PcEngine => Color::RGB(96, 98, 104),
         Console::PcEngineCd => Color::RGB(64, 72, 96),
+        Console::SuperGrafx => Color::RGB(58, 60, 70),
+        Console::PcFx => Color::RGB(132, 128, 118),
         Console::PlayStation => Color::RGB(110, 112, 122),
         Console::Psp => Color::RGB(42, 44, 52),
+        Console::Dreamcast => Color::RGB(196, 96, 44),
         Console::NeoGeoPocket => Color::RGB(40, 70, 120),
+        Console::NeoGeoCd => Color::RGB(30, 32, 40),
         Console::WonderSwan => Color::RGB(80, 100, 120),
+        Console::VirtualBoy => Color::RGB(150, 28, 36),
+        Console::PokemonMini => Color::RGB(58, 96, 150),
+        Console::Supervision => Color::RGB(98, 102, 98),
+        Console::Pico8 => Color::RGB(126, 37, 83),
+        Console::Tic80 => Color::RGB(41, 54, 111),
+        Console::Wasm4 => Color::RGB(52, 104, 86),
+        Console::Arduboy => Color::RGB(58, 60, 66),
         Console::Arcade => Color::RGB(120, 40, 60),
         Console::Ports => Color::RGB(150, 70, 48),
         Console::Apps => Color::RGB(46, 88, 90),
@@ -2982,7 +2999,10 @@ fn bar_for(console: Console) -> usize {
         | Console::PlayStation
         | Console::Psp
         | Console::PcEngineCd
-        | Console::MegaCd => 2,
+        | Console::MegaCd
+        | Console::PcFx
+        | Console::NeoGeoCd => 2,
+        Console::Dreamcast => 2,
         Console::Gba
         | Console::GbaDs
         | Console::Snes
@@ -2992,14 +3012,27 @@ fn bar_for(console: Console) -> usize {
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::VirtualBoy
+        | Console::PokemonMini
+        | Console::Supervision
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy
         | Console::Arcade
         | Console::Sega32x
-        | Console::Pico => 1,
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => 1,
+        Console::ColecoVision | Console::Intellivision | Console::Vectrex | Console::SuperGrafx => {
+            1
+        }
     }
 }
 

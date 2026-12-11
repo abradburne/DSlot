@@ -1,0 +1,37 @@
+# Dreamcast: the system card's facts, from https://en.wikipedia.org/wiki/Dreamcast
+# (read 11 December 2026). The bio and fun fact are DSlot's own words.
+name = "Dreamcast"
+maker = "Sega"
+source = "https://en.wikipedia.org/wiki/Dreamcast"
+bio = "Sega's last home console came out in Japan on 27 November 1998, and in North America on 9 September 1999. Its games are on GD-ROM discs, and saves go on the VMU, its memory card. Sega stopped making it on 31 March 2001."
+fact = "It was the first console to come with a modem built in, for going online and playing over the internet."
+
+[[stats]]
+label = "Released"
+value = "1998"
+bar = 1998
+
+[[stats]]
+label = "Launch price"
+value = "US$199"
+bar = 199
+
+[[stats]]
+label = "Sold"
+value = "9.13 million"
+bar = 9.13
+
+[[stats]]
+label = "Processor"
+value = "200 MHz Hitachi SH-4"
+bar = 200
+
+[[stats]]
+label = "Memory"
+value = "16 MB"
+bar = 16384
+
+[[stats]]
+label = "Games"
+value = "Over 600"
+bar = 600

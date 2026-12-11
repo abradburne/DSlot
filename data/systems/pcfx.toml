@@ -1,0 +1,41 @@
+# PC-FX: the system card's facts, from https://en.wikipedia.org/wiki/PC-FX (read 11 December
+# 2026). The bio and fun fact are DSlot's own words. Its sales have no bar: fewer than the
+# least of the cards that have one, they are given as the source gives them.
+name = "PC-FX"
+maker = "NEC"
+source = "https://en.wikipedia.org/wiki/PC-FX"
+bio = "NEC and Hudson's 32-bit successor to the PC Engine launched in Japan on 23 December 1994 and was never sold anywhere else. Built around a V810 processor and a CD-ROM drive, it was made for full-motion video rather than polygons, and 62 games came out before it was discontinued in 1998."
+fact = "It stands upright like a tower PC, with slots meant for later upgrades."
+
+[[stats]]
+label = "Released"
+value = "1994"
+bar = 1994
+
+[[stats]]
+label = "Launch price"
+value = "¥49,800"
+
+[[stats]]
+label = "Sold"
+value = "300,000"
+
+[[stats]]
+label = "Processor"
+value = "21.475 MHz NEC V810"
+bar = 21.475
+
+[[stats]]
+label = "Memory"
+value = "2 MB"
+bar = 2048
+
+[[stats]]
+label = "Screen"
+value = "Up to 341 × 240, 16.77 million colours"
+bar = 81840
+
+[[stats]]
+label = "Games"
+value = "62"
+bar = 62

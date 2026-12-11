@@ -42,6 +42,8 @@ const LYNX_BOX: (usize, usize) = (400, 520);
 const GW_BOX: (usize, usize) = (480, 300);
 /// A PSP game's case (a UMD keep case), 104 x 177 mm: tall and narrow, as high as an NES box.
 const PSP_BOX: (usize, usize) = (330, 560);
+/// A PICO-8 cart's picture is 160 x 205, a little taller than it is wide: its box is its shape.
+const PICO8_BOX: (usize, usize) = (436, 560);
 /// A DS case seen from the front, 137 x 125 mm, and the plastic showing around the cover.
 pub const CASE_SIZE: (usize, usize) = (482, 440);
 const CASE_EDGE: usize = 7;
@@ -252,17 +254,34 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::Dreamcast
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::VirtualBoy
+        | Console::PokemonMini
+        | Console::Supervision
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy
         | Console::Arcade
         | Console::MegaCd
-        | Console::Pico => None,
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => None,
+        Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
+        | Console::SuperGrafx
+        | Console::PcFx
+        | Console::NeoGeoCd => None,
     }
 }
 
@@ -306,18 +325,35 @@ pub fn slot(console: Console) -> Slot {
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::Dreamcast
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::VirtualBoy
+        | Console::PokemonMini
+        | Console::Supervision
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy
         | Console::Arcade
         | Console::MegaCd
         | Console::Sega32x
-        | Console::Pico => Slot::Two,
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => Slot::Two,
+        Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
+        | Console::SuperGrafx
+        | Console::PcFx
+        | Console::NeoGeoCd => Slot::Two,
     }
 }
 
@@ -395,7 +431,7 @@ impl Shell {
     /// on drawing a shell before frame 0.
     pub fn load() -> Shell {
         Shell {
-            frames: Default::default(),
+            frames: std::array::from_fn(|_| Default::default()),
             famicom: OnceLock::new(),
             styled: Mutex::default(),
         }
@@ -467,19 +503,38 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         Console::MegaDrive | Console::Sega32x => MD_CART,
         Console::GameGear => GG_CART,
         Console::Lynx => LYNX_CART,
-        Console::PlayStation | Console::Psp | Console::PcEngineCd | Console::MegaCd => disc::SIZE,
+        Console::PlayStation
+        | Console::Psp
+        | Console::PcEngineCd
+        | Console::MegaCd
+        | Console::PcFx
+        | Console::NeoGeoCd => disc::SIZE,
+        Console::Dreamcast => disc::SIZE,
         // A page without carts is a grid or a list: their size is asked for, never drawn.
         Console::GameWatch
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::VirtualBoy
+        | Console::PokemonMini
+        | Console::Supervision
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy
         | Console::Arcade
-        | Console::Pico => (GBA_CART_W, GBA_CART_H),
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => (GBA_CART_W, GBA_CART_H),
+        Console::ColecoVision | Console::Intellivision | Console::Vectrex | Console::SuperGrafx => {
+            (GBA_CART_W, GBA_CART_H)
+        }
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
     }
 }
@@ -489,17 +544,25 @@ pub fn box_size(console: Console) -> (usize, usize) {
     match console {
         Console::Ds => CASE_SIZE,
         Console::Snes => SNES_BOX,
+        // A Nintendo 64 box is card, landscape, about a Super Nintendo one's shape.
+        Console::N64 => SNES_BOX,
         Console::Nes => NES_BOX,
         Console::MegaDrive
         | Console::Sega32x
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico
         | Console::GameGear
         | Console::MasterSystem
         | Console::Sg1000 => SEGA_BOX,
         Console::Fds => NES_BOX,
+        // Atari's 2600 and 7800 boxes are tall card boxes, near enough the NES's shape.
+        Console::Atari2600 | Console::Atari7800 => NES_BOX,
         Console::Lynx => LYNX_BOX,
         // A Game & Watch box shows the unit, landscape, about as wide as a Wide Screen one.
-        Console::GameWatch | Console::Ports => GW_BOX,
+        // A TIC-80 cart's cover is its screen, 240 x 136: landscape too.
+        Console::GameWatch | Console::Ports | Console::Tic80 | Console::Arduboy => GW_BOX,
         // GB and GBC boxes are card and about square too, as the PC Engine's, the Neo Geo
         // Pocket's and the WonderSwan's are near enough; a CD's case is square. A PSP's case is
         // tall.
@@ -511,10 +574,17 @@ pub fn box_size(console: Console) -> (usize, usize) {
         | Console::PcEngine
         | Console::PcEngineCd
         | Console::MegaCd
+        | Console::Dreamcast
         | Console::PlayStation
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::VirtualBoy
+        | Console::PokemonMini
+        | Console::Supervision
+        | Console::Wasm4
         | Console::Arcade => GBA_BOX,
+        Console::SuperGrafx | Console::PcFx | Console::NeoGeoCd => GBA_BOX,
+        Console::Pico8 => PICO8_BOX,
         Console::Psp => PSP_BOX,
     }
 }
@@ -1146,17 +1216,34 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::Dreamcast
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::VirtualBoy
+        | Console::PokemonMini
+        | Console::Supervision
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy
         | Console::Arcade
         | Console::MegaCd
-        | Console::Pico => printed_gba(game, fonts, sw, sh, cover),
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => printed_gba(game, fonts, sw, sh, cover),
+        Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
+        | Console::SuperGrafx
+        | Console::PcFx
+        | Console::NeoGeoCd => printed_gba(game, fonts, sw, sh, cover),
     });
     img.blit(&sticker, full(&sticker), frame.sticker, false);
     img.blit(

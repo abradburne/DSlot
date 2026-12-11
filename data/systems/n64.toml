@@ -1,0 +1,42 @@
+# Nintendo 64: the system card's facts, from https://en.wikipedia.org/wiki/Nintendo_64
+# (read 11 December 2026). The bio and fun fact are DSlot's own words.
+name = "Nintendo 64"
+maker = "Nintendo"
+source = "https://en.wikipedia.org/wiki/Nintendo_64"
+bio = "Developed with Silicon Graphics as Project Reality and named for its 64-bit processor, Nintendo's third home console launched in Japan on 23 June 1996. Its controller was the first with a thumbstick as standard, and four of them plug in at once. Nintendo kept to cartridges, and 388 games were released. It sold 32.93 million units."
+fact = "It was the last major home console to take cartridges until the Nintendo Switch in 2017."
+
+[[stats]]
+label = "Released"
+value = "1996"
+bar = 1996
+
+[[stats]]
+label = "Launch price"
+value = "US$199.99"
+bar = 199.99
+
+[[stats]]
+label = "Sold"
+value = "32.93 million"
+bar = 32.93
+
+[[stats]]
+label = "Processor"
+value = "93.75 MHz NEC VR4300"
+bar = 93.75
+
+[[stats]]
+label = "Memory"
+value = "4 MB (8 MB with the Expansion Pak)"
+bar = 4096
+
+[[stats]]
+label = "Screen"
+value = "320 × 240 to 640 × 480, 16.8 million colours"
+bar = 76800
+
+[[stats]]
+label = "Games"
+value = "388"
+bar = 388
