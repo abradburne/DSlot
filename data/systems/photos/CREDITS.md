@@ -17,6 +17,8 @@ are Evan Amos's public-domain photos (Commons' 960-pixel-wide renderings). The P
 is Sesu Prime's photograph with its background removed by RickyCourtney, under the Creative
 Commons Attribution-ShareAlike 3.0 licence (https://creativecommons.org/licenses/by-sa/3.0/),
 reduced from Commons' original (643 × 851) and set on white; its card credits it.
+300); it shows the Japanese Kids Computer Pico, and its card credits it. The Atari 2600's and
+7800's were added on 11 December 2026, both Evan Amos's public-domain photos.
 
 | Card | Photograph | Author | Licence | Source |
 |---|---|---|---|---|
@@ -45,3 +47,5 @@ reduced from Commons' original (643 × 851) and set on white; its card credits i
 | `virtualboy.png` | Virtual-Boy-wController.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Virtual-Boy-wController.jpg |
 | `pokemonmini.png` | Pokemon_mini.png (from Pokémon_mini_system.jpg) | Sesu Prime; background removed by RickyCourtney | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Pokemon_mini.png |
 | `supervision.png` | Watara-Supervision-Tilted.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Watara-Supervision-Tilted.jpg |
+| `atari2600.png` | Atari-2600-Wood-4Sw-Set.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Atari-2600-Wood-4Sw-Set.jpg |
+| `atari7800.png` | Atari-7800-wControl-Pad-L.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Atari-7800-wControl-Pad-L.jpg |

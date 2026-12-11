@@ -9,6 +9,8 @@
 | PC Engine CD / PCE CD | `PCECD` | `.cue`, `.chd` (never zipped) | `nibcase-beetle-pce-fast` (needs `syscard3.pce` in `BIOS/`) |
 | PlayStation / PS | `PS` | `.m3u`, `.chd`, `.cue`, `.pbp` (never zipped) | `nibcase-pcsx-rearmed` (a BIOS such as `scph5501.bin` in `BIOS/` is optional) |
 | PlayStation Portable / PSP | `PSP` | `.iso`, `.cso`, `.chd`, `.pbp` (never zipped); a download as `<Name>/EBOOT.PBP` | nibcase with the PPSSPP core (no BIOS) |
+| Atari 2600 / 2600 | `A2600` | `.a26`, and `.bin` in this folder (never zipped) | `nibcase-stella` (no BIOS) |
+| Atari 7800 / 7800 | `A7800` | `.a78`, `.zip`, and `.bin` in this folder | `nibcase-prosystem` (no BIOS needed) |
 | Neo Geo Pocket / NGP | `NGP` | `.ngp`, `.ngc`, `.zip` | `nibcase-beetle-ngp` |
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
 | Virtual Boy / VB | `VB` | `.vb`, `.vboy`, `.zip` | `nibcase-beetle-vb` |
@@ -36,8 +38,14 @@ seen through the milky shell, a white "UMD" cap on the hub, the shell's notch at
 right and its yellow arrow at the top left. Their boxes on the top screen are a UMD keep case's
 shape, 104 x 177 mm, tall and narrow.
 
+An Atari 2600 or 7800 cart is often a plain `.bin`: in `Roms/A2600` and `Roms/A7800` it is
+that console's game, and anywhere else a `.bin` is a Mega Drive cart, as before. The console's
+switches (Select, Reset, the difficulty switches, the 2600's TV type) are on buttons, listed
+on nibcase's Play page.
+
 DSlot draws no carts for the other systems yet: a disk is no cart, and the Master
 System's, PC Engine's, Neo Geo Pocket's, WonderSwan's, Virtual Boy's, Pokémon Mini's and
 Supervision's carts have no shells drawn. Their pages
+System's, PC Engine's, Atari 2600's and 7800's, Neo Geo Pocket's and WonderSwan's carts have no shells drawn. Their pages
 show boxes, so the Carts view shows the cover grid instead; the lists work as everywhere else.
 A system's page appears once an emulator describing it is installed and it has games on a card.

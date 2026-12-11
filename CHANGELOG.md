@@ -9,6 +9,14 @@
   pages show boxes (no carts drawn). The Pokémon Mini's `bios.min` is optional, and its folder's
   note says so.
 
+
+- **Atari 2600 and Atari 7800**: two pages, played by nibcase with `nibcase-stella` and
+  `nibcase-prosystem`. `.a26` carts in `Roms/A2600` and `.a78` carts in `Roms/A7800`, or a
+  `.bin` in those folders (a `.bin` anywhere else stays a Mega Drive cart); a 7800 cart may be zipped, a 2600 cart
+  not: boxes alone, no carts drawn. Box art from libretro's thumbnails and LaunchBox's index, and a
+  system card each (photos by Evan Amos, public domain). RetroAchievements for the two wait
+  for nibkit to name the consoles.
+
 ## 1.0.0-beta3
 
 - **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the

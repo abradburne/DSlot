@@ -61,6 +61,10 @@ pub enum Console {
     /// The PlayStation Portable's UMDs (small discs in a shell), and its downloads (an
     /// EBOOT.PBP in a folder of its own): no carts.
     Psp,
+    /// Atari's 2600 (VCS): `.a26` carts, or `.bin` in `Roms/A2600`. No cart shell drawn.
+    Atari2600,
+    /// Atari's 7800 ProSystem: `.a78` carts, or `.bin` in `Roms/A7800`. No cart shell drawn.
+    Atari7800,
     Lynx,
     NeoGeoPocket,
     WonderSwan,
@@ -186,7 +190,7 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 28] = [
+    pub const ALL: [Console; 30] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -208,6 +212,8 @@ impl Console {
         Console::PcEngineCd,
         Console::PlayStation,
         Console::Psp,
+        Console::Atari2600,
+        Console::Atari7800,
         Console::Lynx,
         Console::NeoGeoPocket,
         Console::WonderSwan,
@@ -217,7 +223,7 @@ impl Console {
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 29] = [
+    pub const PAGES: [Console; 31] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -239,6 +245,8 @@ impl Console {
         Console::PcEngineCd,
         Console::PlayStation,
         Console::Psp,
+        Console::Atari2600,
+        Console::Atari7800,
         Console::Lynx,
         Console::NeoGeoPocket,
         Console::WonderSwan,
@@ -275,6 +283,8 @@ impl Console {
             Console::PcEngineCd => "PCECD",
             Console::PlayStation => "PS",
             Console::Psp => "PSP",
+            Console::Atari2600 => "A2600",
+            Console::Atari7800 => "A7800",
             Console::Lynx => "LYNX",
             Console::NeoGeoPocket => "NGP",
             Console::WonderSwan => "WS",
@@ -319,6 +329,8 @@ impl Console {
             Console::PcEngineCd => "PC Engine CD",
             Console::PlayStation => "PlayStation",
             Console::Psp => "PlayStation Portable",
+            Console::Atari2600 => "Atari 2600",
+            Console::Atari7800 => "Atari 7800",
             Console::Lynx => "Atari Lynx",
             Console::NeoGeoPocket => "Neo Geo Pocket",
             Console::WonderSwan => "WonderSwan",
@@ -354,6 +366,8 @@ impl Console {
             Console::PcEngineCd => "PCE CD",
             Console::PlayStation => "PS",
             Console::Psp => "PSP",
+            Console::Atari2600 => "2600",
+            Console::Atari7800 => "7800",
             Console::Lynx => "Lynx",
             Console::NeoGeoPocket => "NGP",
             Console::WonderSwan => "WS",
@@ -389,6 +403,8 @@ impl Console {
             Console::PcEngineCd => "pcenginecd",
             Console::PlayStation => "playstation",
             Console::Psp => "psp",
+            Console::Atari2600 => "atari2600",
+            Console::Atari7800 => "atari7800",
             Console::Lynx => "lynx",
             Console::NeoGeoPocket => "neogeopocket",
             Console::WonderSwan => "wonderswan",
@@ -433,6 +449,8 @@ impl Console {
             Console::PcEngineCd => "cue",
             Console::PlayStation => "pbp",
             Console::Psp => "iso",
+            Console::Atari2600 => "a26",
+            Console::Atari7800 => "a78",
             Console::Lynx => "lnx",
             Console::NeoGeoPocket => "ngp",
             Console::WonderSwan => "ws",
@@ -476,6 +494,10 @@ impl Console {
             Console::PcEngineCd => &["cue", "chd", "m3u"],
             Console::PlayStation => &["m3u", "chd", "cue", "pbp"],
             Console::Psp => &["iso", "cso", "chd", "pbp"],
+            // A .bin in their folders is theirs; elsewhere it is a Mega Drive cart. A 2600
+            // cart isn't played zipped (Stella refuses it).
+            Console::Atari2600 => &["a26", "bin"],
+            Console::Atari7800 => &["a78", "bin", "zip"],
             Console::Lynx => &["lnx", "zip"],
             Console::NeoGeoPocket => &["ngp", "ngc", "zip"],
             Console::WonderSwan => &["ws", "wsc", "zip"],
@@ -513,6 +535,8 @@ impl Console {
             Console::PcEngineCd => "pcenginecd.bin",
             Console::PlayStation => "playstation.bin",
             Console::Psp => "psp.bin",
+            Console::Atari2600 => "atari2600.bin",
+            Console::Atari7800 => "atari7800.bin",
             Console::Lynx => "lynx.bin",
             Console::NeoGeoPocket => "neogeopocket.bin",
             Console::WonderSwan => "wonderswan.bin",
@@ -548,6 +572,8 @@ impl Console {
             Console::PcEngineCd => "",
             Console::PlayStation => "",
             Console::Psp => "",
+            Console::Atari2600 => "",
+            Console::Atari7800 => "",
             Console::Lynx => "",
             Console::NeoGeoPocket => "",
             Console::WonderSwan => "",
@@ -1127,6 +1153,8 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::Sega32x
         | Console::Pico
         | Console::GameGear
+        | Console::Atari2600
+        | Console::Atari7800
         | Console::Lynx
         | Console::GameWatch
         | Console::Fds
@@ -2175,6 +2203,47 @@ mod tests {
         fs::write(at.join("Galactic Pinball (Japan, USA).vb"), b"fixture").unwrap();
         let game = read_one(&at.join("Galactic Pinball (Japan, USA).vb")).unwrap();
         assert_eq!(game.name(), "Galactic Pinball");
+    }
+
+    /// Atari 2600 and 7800 carts: by their own extensions anywhere, and a `.bin` by its folder.
+    #[test]
+    fn atari_2600_and_7800_carts() {
+        let dir = TempDir::new("atari");
+        for (folder, file, console) in [
+            ("A2600", "Coast.a26", Console::Atari2600),
+            ("A2600", "Harbour.bin", Console::Atari2600),
+            ("A7800", "Coast.a78", Console::Atari7800),
+            ("A7800", "Harbour.bin", Console::Atari7800),
+        ] {
+            let at = dir.path().join(folder);
+            fs::create_dir_all(&at).unwrap();
+            fs::write(at.join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&at.join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+            let cache = dir.path().join(console.known());
+            let games = scan(console, std::slice::from_ref(&at), &cache);
+            assert!(games.iter().any(|g| g.path.ends_with(file)), "{file}");
+        }
+        // Outside their folders .a26 and .a78 are still theirs; a .bin is the Mega Drive's.
+        for (file, console) in [
+            ("x.a26", Console::Atari2600),
+            ("x.a78", Console::Atari7800),
+            ("x.bin", Console::MegaDrive),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&dir.path().join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+        }
+        assert_eq!(Console::from_folder("A2600"), Some(Console::Atari2600));
+        assert_eq!(Console::from_folder("A7800"), Some(Console::Atari7800));
+        // A 7800 cart may be zipped; a 2600 cart not.
+        assert!(Console::Atari7800.takes("zip") && !Console::Atari2600.takes("zip"));
     }
 
     #[test]

@@ -2863,6 +2863,8 @@ pub(crate) fn console_colour(console: Console) -> Color {
         Console::Sega32x => Color::RGB(112, 36, 36),
         Console::Pico => Color::RGB(56, 108, 150),
         Console::GameGear => Color::RGB(70, 72, 82),
+        Console::Atari2600 => Color::RGB(108, 70, 40),
+        Console::Atari7800 => Color::RGB(58, 60, 68),
         Console::Lynx => Color::RGB(50, 66, 70),
         Console::GameWatch => Color::RGB(146, 116, 58),
         Console::Fds => Color::RGB(150, 120, 40),
@@ -3005,7 +3007,9 @@ fn bar_for(console: Console) -> usize {
         | Console::Supervision
         | Console::Arcade
         | Console::Sega32x
-        | Console::Pico => 1,
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => 1,
     }
 }
 

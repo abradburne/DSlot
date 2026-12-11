@@ -265,7 +265,9 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::Supervision
         | Console::Arcade
         | Console::MegaCd
-        | Console::Pico => None,
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => None,
     }
 }
 
@@ -323,7 +325,9 @@ pub fn slot(console: Console) -> Slot {
         | Console::Arcade
         | Console::MegaCd
         | Console::Sega32x
-        | Console::Pico => Slot::Two,
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => Slot::Two,
     }
 }
 
@@ -488,7 +492,9 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::PokemonMini
         | Console::Supervision
         | Console::Arcade
-        | Console::Pico => (GBA_CART_W, GBA_CART_H),
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => (GBA_CART_W, GBA_CART_H),
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
     }
 }
@@ -506,6 +512,8 @@ pub fn box_size(console: Console) -> (usize, usize) {
         | Console::MasterSystem
         | Console::Sg1000 => SEGA_BOX,
         Console::Fds => NES_BOX,
+        // Atari's 2600 and 7800 boxes are tall card boxes, near enough the NES's shape.
+        Console::Atari2600 | Console::Atari7800 => NES_BOX,
         Console::Lynx => LYNX_BOX,
         // A Game & Watch box shows the unit, landscape, about as wide as a Wide Screen one.
         Console::GameWatch | Console::Ports => GW_BOX,
@@ -1171,7 +1179,9 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::Supervision
         | Console::Arcade
         | Console::MegaCd
-        | Console::Pico => printed_gba(game, fonts, sw, sh, cover),
+        | Console::Pico
+        | Console::Atari2600
+        | Console::Atari7800 => printed_gba(game, fonts, sw, sh, cover),
     });
     img.blit(&sticker, full(&sticker), frame.sticker, false);
     img.blit(
