@@ -46,6 +46,12 @@ pub enum Console {
     /// Sega's Pico: its carts (Storyware books) are Mega Drive dumps, so known by their folder,
     /// `Roms/PICO`. No carts drawn.
     Pico,
+    /// The ColecoVision: carts, `.col`; a `.rom` or `.bin` is one by its folder, `Roms/COLECO`.
+    ColecoVision,
+    /// Mattel's Intellivision: carts, `.int`; a `.bin` or `.rom` by its folder, `Roms/INTV`.
+    Intellivision,
+    /// The Vectrex: carts, `.vec`; a `.gam` or `.bin` by its folder, `Roms/VECTREX`.
+    Vectrex,
     MasterSystem,
     Sg1000,
     GameGear,
@@ -179,7 +185,7 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 25] = [
+    pub const ALL: [Console; 28] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -202,12 +208,15 @@ impl Console {
         Console::Lynx,
         Console::NeoGeoPocket,
         Console::WonderSwan,
+        Console::ColecoVision,
+        Console::Intellivision,
+        Console::Vectrex,
         Console::GameWatch,
         Console::Arcade,
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 26] = [
+    pub const PAGES: [Console; 29] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -230,6 +239,9 @@ impl Console {
         Console::Lynx,
         Console::NeoGeoPocket,
         Console::WonderSwan,
+        Console::ColecoVision,
+        Console::Intellivision,
+        Console::Vectrex,
         Console::GameWatch,
         Console::Arcade,
         Console::Ports,
@@ -253,6 +265,9 @@ impl Console {
             Console::MegaCd => "SEGACD",
             Console::Sega32x => "32X",
             Console::Pico => "PICO",
+            Console::ColecoVision => "COLECO",
+            Console::Intellivision => "INTV",
+            Console::Vectrex => "VECTREX",
             Console::MasterSystem => "SMS",
             Console::Sg1000 => "SG1000",
             Console::GameGear => "GG",
@@ -294,6 +309,9 @@ impl Console {
             Console::MegaCd => "Mega-CD / Sega CD",
             Console::Sega32x => "32X",
             Console::Pico => "Pico",
+            Console::ColecoVision => "ColecoVision",
+            Console::Intellivision => "Intellivision",
+            Console::Vectrex => "Vectrex",
             Console::MasterSystem => "Master System",
             Console::Sg1000 => "SG-1000",
             Console::GameGear => "Game Gear",
@@ -326,6 +344,9 @@ impl Console {
             Console::MegaCd => "MCD",
             Console::Sega32x => "32X",
             Console::Pico => "Pico",
+            Console::ColecoVision => "Coleco",
+            Console::Intellivision => "INTV",
+            Console::Vectrex => "Vectrex",
             Console::MasterSystem => "SMS",
             Console::Sg1000 => "SG",
             Console::GameGear => "GG",
@@ -358,6 +379,9 @@ impl Console {
             Console::MegaCd => "megacd",
             Console::Sega32x => "sega32x",
             Console::Pico => "pico",
+            Console::ColecoVision => "colecovision",
+            Console::Intellivision => "intellivision",
+            Console::Vectrex => "vectrex",
             Console::MasterSystem => "mastersystem",
             Console::Sg1000 => "sg1000",
             Console::GameGear => "gamegear",
@@ -399,6 +423,9 @@ impl Console {
             Console::MegaCd => "cue",
             Console::Sega32x => "32x",
             Console::Pico => "md",
+            Console::ColecoVision => "col",
+            Console::Intellivision => "int",
+            Console::Vectrex => "vec",
             Console::MasterSystem => "sms",
             Console::Sg1000 => "sg",
             Console::GameGear => "gg",
@@ -439,6 +466,9 @@ impl Console {
             Console::MegaCd => &["cue", "chd", "m3u", "iso"],
             Console::Sega32x => &["32x", "zip"],
             Console::Pico => &["md", "bin", "zip"],
+            Console::ColecoVision => &["col", "rom", "bin", "zip"],
+            Console::Intellivision => &["int", "bin", "rom", "zip"],
+            Console::Vectrex => &["vec", "gam", "bin", "zip"],
             Console::MasterSystem => &["sms", "zip"],
             Console::Sg1000 => &["sg", "zip"],
             Console::GameGear => &["gg", "zip"],
@@ -473,6 +503,9 @@ impl Console {
             Console::MegaCd => "megacd.bin",
             Console::Sega32x => "sega32x.bin",
             Console::Pico => "pico.bin",
+            Console::ColecoVision => "colecovision.bin",
+            Console::Intellivision => "intellivision.bin",
+            Console::Vectrex => "vectrex.bin",
             Console::MasterSystem => "mastersystem.bin",
             Console::Sg1000 => "sg1000.bin",
             Console::GameGear => "gamegear.bin",
@@ -505,6 +538,9 @@ impl Console {
             Console::MegaCd => "",
             Console::Sega32x => "",
             Console::Pico => "",
+            Console::ColecoVision => "",
+            Console::Intellivision => "",
+            Console::Vectrex => "",
             Console::MasterSystem => "",
             Console::Sg1000 => "",
             Console::GameGear => "",
@@ -1088,6 +1124,9 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::MegaDrive
         | Console::MegaCd
         | Console::Sega32x
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico
         | Console::GameGear
         | Console::Lynx
@@ -2083,6 +2122,59 @@ mod tests {
                 Some(console),
                 "{file}"
             );
+        }
+    }
+
+    /// The ColecoVision's, Intellivision's and Vectrex's pages: a `.col`, `.int` or `.vec`
+    /// anywhere, and in their folders the names the dumps also go by (`.rom`, `.bin`, `.gam`),
+    /// zipped too. Outside them a `.bin` stays the Mega Drive's.
+    #[test]
+    fn colecovision_intellivision_and_vectrex() {
+        let dir = TempDir::new("early-consoles");
+        for (folder, file, console) in [
+            ("COLECO", "Zaxxon.col", Console::ColecoVision),
+            ("COLECO", "Venture.rom", Console::ColecoVision),
+            ("COLECO", "Carnival.bin", Console::ColecoVision),
+            ("COLECO", "Looping.col.zip", Console::ColecoVision),
+            ("INTV", "Astrosmash.int", Console::Intellivision),
+            ("INTV", "4-Tris.bin", Console::Intellivision),
+            ("INTV", "Utopia.rom", Console::Intellivision),
+            ("VECTREX", "Scramble.vec", Console::Vectrex),
+            ("VECTREX", "Rip-Off.gam", Console::Vectrex),
+            ("VECTREX", "Thrust.bin", Console::Vectrex),
+        ] {
+            let at = dir.path().join(folder);
+            fs::create_dir_all(&at).unwrap();
+            fs::write(at.join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&at.join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+            let cache = dir.path().join(console.known());
+            let games = scan(console, std::slice::from_ref(&at), &cache);
+            assert!(games.iter().any(|g| g.path.ends_with(file)), "{file}");
+        }
+        for (file, console) in [
+            ("x.col", Some(Console::ColecoVision)),
+            ("x.int", Some(Console::Intellivision)),
+            ("x.vec", Some(Console::Vectrex)),
+            ("x.bin", Some(Console::MegaDrive)),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&dir.path().join(file)).map(|g| g.console),
+                console,
+                "{file}"
+            );
+        }
+        for (console, folder) in [
+            (Console::ColecoVision, "COLECO"),
+            (Console::Intellivision, "INTV"),
+            (Console::Vectrex, "VECTREX"),
+        ] {
+            assert_eq!(Console::from_folder(folder), Some(console));
+            assert!(Console::ALL.contains(&console) && Console::PAGES.contains(&console));
         }
     }
 

@@ -1,0 +1,37 @@
+# ColecoVision: the system card's facts, from https://en.wikipedia.org/wiki/ColecoVision
+# (read 11 December 2026). The bio and fun fact are DSlot's own words.
+name = "ColecoVision"
+maker = "Coleco"
+source = "https://en.wikipedia.org/wiki/ColecoVision"
+bio = "Coleco's console came out in North America in August 1982 with Donkey Kong in the box, and in Europe in July 1983 as the CBS ColecoVision. Its controller has a short joystick over a 12-key keypad, and its expansion modules went as far as turning it into the Adam home computer. More than 2 million were sold before it was dropped in 1985."
+fact = "Expansion Module #1 let it play Atari 2600 cartridges. Atari took Coleco to court over it, and Coleco settled by taking a licence to Atari's patents."
+
+[[stats]]
+label = "Released"
+value = "1982"
+bar = 1982
+
+[[stats]]
+label = "Sold"
+value = "over 2 million"
+bar = 2
+
+[[stats]]
+label = "Processor"
+value = "3.58 MHz Zilog Z80A"
+bar = 3.58
+
+[[stats]]
+label = "Memory"
+value = "1 KB + 16 KB video RAM"
+bar = 1
+
+[[stats]]
+label = "System ROM"
+value = "8 KB"
+bar = 8
+
+[[stats]]
+label = "Keypad"
+value = "12 keys"
+bar = 12

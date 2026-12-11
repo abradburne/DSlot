@@ -11,6 +11,9 @@
 | PlayStation Portable / PSP | `PSP` | `.iso`, `.cso`, `.chd`, `.pbp` (never zipped); a download as `<Name>/EBOOT.PBP` | nibcase with the PPSSPP core (no BIOS) |
 | Neo Geo Pocket / NGP | `NGP` | `.ngp`, `.ngc`, `.zip` | `nibcase-beetle-ngp` |
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
+| ColecoVision / Coleco | `COLECO` | `.col`, `.rom`, `.bin`, `.zip` | `nibcase-gearcoleco` (needs `colecovision.rom` in `BIOS/`) |
+| Intellivision / INTV | `INTV` | `.int`, `.bin`, `.rom`, `.zip` | `nibcase-freeintv` (needs `exec.bin` and `grom.bin`, both, in `BIOS/`) |
+| Vectrex / Vectrex | `VECTREX` | `.vec`, `.gam`, `.bin`, `.zip` | `nibcase-vecx` (no BIOS; the core is non-commercial) |
 
 Put games in `Roms/<folder>` on either card, and BIOS files in `BIOS/` at the top of either card.
 Names come from the files, less what is in brackets; box art goes in `Imgs/` as for every
@@ -36,4 +39,6 @@ shape, 104 x 177 mm, tall and narrow.
 DSlot draws no carts for the other systems yet: a disk is no cart, and the Master
 System's, PC Engine's, Neo Geo Pocket's and WonderSwan's carts have no shells drawn. Their pages
 show boxes, so the Carts view shows the cover grid instead; the lists work as everywhere else.
+The ColecoVision's, Intellivision's and Vectrex's carts have no shells drawn either. A `.rom`,
+`.bin` or `.gam` is theirs only in their own folders; a `.col`, `.int` or `.vec` anywhere.
 A system's page appears once an emulator describing it is installed and it has games on a card.

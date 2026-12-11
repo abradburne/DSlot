@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **ColecoVision, Intellivision and Vectrex**: three pages, played by nibcase with
+  `nibcase-gearcoleco`, `nibcase-freeintv` and `nibcase-vecx`. Carts in `Roms/COLECO` (`.col`,
+  and `.rom` or `.bin` there), `Roms/INTV` (`.int`, and `.bin` or `.rom` there) and
+  `Roms/VECTREX` (`.vec`, and `.gam` or `.bin` there), zipped too; boxes alone, no carts drawn.
+  The folders' READMEs name the BIOS: `colecovision.rom` for the ColecoVision, `exec.bin` and
+  `grom.bin`, both, for the Intellivision, none for the Vectrex. Box art from LaunchBox's index
+  and libretro's thumbnails, and a system card each (the Intellivision's and Vectrex's photos
+  by Evan Amos, CC BY-SA 3.0).
+
 ## 1.0.0-beta3
 
 - **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the

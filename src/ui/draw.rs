@@ -2862,6 +2862,9 @@ pub(crate) fn console_colour(console: Console) -> Color {
         Console::MegaCd => Color::RGB(40, 50, 78),
         Console::Sega32x => Color::RGB(112, 36, 36),
         Console::Pico => Color::RGB(56, 108, 150),
+        Console::ColecoVision => Color::RGB(150, 60, 48),
+        Console::Intellivision => Color::RGB(150, 118, 62),
+        Console::Vectrex => Color::RGB(70, 86, 150),
         Console::GameGear => Color::RGB(70, 72, 82),
         Console::Lynx => Color::RGB(50, 66, 70),
         Console::GameWatch => Color::RGB(146, 116, 58),
@@ -2999,6 +3002,9 @@ fn bar_for(console: Console) -> usize {
         | Console::WonderSwan
         | Console::Arcade
         | Console::Sega32x
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico => 1,
     }
 }

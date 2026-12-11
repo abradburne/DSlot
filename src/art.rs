@@ -262,6 +262,9 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::WonderSwan
         | Console::Arcade
         | Console::MegaCd
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico => None,
     }
 }
@@ -317,6 +320,9 @@ pub fn slot(console: Console) -> Slot {
         | Console::Arcade
         | Console::MegaCd
         | Console::Sega32x
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico => Slot::Two,
     }
 }
@@ -479,6 +485,9 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Arcade
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico => (GBA_CART_W, GBA_CART_H),
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
     }
@@ -492,6 +501,9 @@ pub fn box_size(console: Console) -> (usize, usize) {
         Console::Nes => NES_BOX,
         Console::MegaDrive
         | Console::Sega32x
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico
         | Console::GameGear
         | Console::MasterSystem
@@ -1156,6 +1168,9 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::WonderSwan
         | Console::Arcade
         | Console::MegaCd
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico => printed_gba(game, fonts, sw, sh, cover),
     });
     img.blit(&sticker, full(&sticker), frame.sticker, false);

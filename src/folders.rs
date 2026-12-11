@@ -112,10 +112,20 @@ fn bios(console: Console) -> (&'static [&'static str], &'static [&'static str]) 
         Console::Lynx => (&["lynxboot.img"], &[]),
         Console::PcEngineCd => (&["syscard3.pce"], &[]),
         Console::Fds => (&["disksys.rom"], &[]),
+        Console::ColecoVision => (&["colecovision.rom"], &[]),
         // One a region: the US, Europe and Japan's (PicoDrive's names).
         Console::MegaCd => (&["bios_CD_U.bin", "bios_CD_E.bin", "bios_CD_J.bin"], &[]),
         Console::PlayStation => (&[], &["scph5501.bin", "scph1001.bin", "scph7001.bin"]),
         _ => (&[], &[]),
+    }
+}
+
+/// The BIOS files a system's emulator needs all of (the Intellivision's Executive and
+/// Graphics ROMs, FreeIntv's names); none for a system [`bios`] speaks for.
+fn bios_together(console: Console) -> &'static [&'static str] {
+    match console {
+        Console::Intellivision => &["exec.bin", "grom.bin"],
+        _ => &[],
     }
 }
 
@@ -144,7 +154,15 @@ pub fn readme(system: &str) -> String {
         "{name} games go in this folder.\n\nFiles: {}.\n",
         files.join(", ")
     );
+    let together = bios_together(console);
     match bios(console) {
+        _ if !together.is_empty() => {
+            text += &format!(
+                "BIOS: {name} needs {} in the BIOS folder at the card's root (your own copies, \
+                 both on the same card).\n",
+                together.join(" and ")
+            )
+        }
         ([need], _) => {
             text += &format!(
             "BIOS: {name} needs {need} in the BIOS folder at the card's root (your own copy).\n"
@@ -213,6 +231,23 @@ mod tests {
             fs::read_to_string(card.join("Roms/GB").join(README)).unwrap(),
             "mine"
         );
+    }
+
+    /// A system that needs two BIOS files names both; one that needs one, that one.
+    #[test]
+    fn a_readme_names_every_bios_file_needed() {
+        let intv = readme("INTV");
+        assert!(
+            intv.contains("Intellivision needs exec.bin and grom.bin in the BIOS folder")
+                && intv.contains(".int, .bin, .rom"),
+            "{intv}"
+        );
+        let coleco = readme("COLECO");
+        assert!(
+            coleco.contains("ColecoVision needs colecovision.rom in the BIOS folder"),
+            "{coleco}"
+        );
+        assert!(readme("VECTREX").contains("BIOS: none needed."));
     }
 
     /// A card with neither Roms/ nor Games/ is untouched, unless it is nibOS's own; a slot
