@@ -81,6 +81,7 @@ pub fn thumbnail_system(console: Console) -> Option<&'static str> {
         Console::Snes => "Nintendo - Super Nintendo Entertainment System",
         Console::Nes => "Nintendo - Nintendo Entertainment System",
         Console::Fds => "Nintendo - Family Computer Disk System",
+        Console::N64 => "Nintendo - Nintendo 64",
         Console::MegaDrive => "Sega - Mega Drive - Genesis",
         Console::MegaCd => "Sega - Mega-CD - Sega CD",
         Console::Sega32x => "Sega - 32X",

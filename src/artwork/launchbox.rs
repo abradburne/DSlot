@@ -161,6 +161,7 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::Snes => "snes",
         Console::Nes => "nes",
         Console::Fds => "fds",
+        Console::N64 => "n64",
         Console::MegaDrive => "md",
         Console::MegaCd => "mcd",
         Console::Sega32x => "32x",

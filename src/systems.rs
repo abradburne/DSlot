@@ -34,7 +34,7 @@ pub struct Stat {
 }
 
 /// The cards, by console: built into DSlot.
-const FILES: [(Console, &str); 25] = [
+const FILES: [(Console, &str); 26] = [
     (Console::Ds, include_str!("../data/systems/ds.toml")),
     (Console::Gba, include_str!("../data/systems/gba.toml")),
     (Console::GbaDs, include_str!("../data/systems/gbads.toml")),
@@ -43,6 +43,7 @@ const FILES: [(Console, &str); 25] = [
     (Console::Snes, include_str!("../data/systems/snes.toml")),
     (Console::Nes, include_str!("../data/systems/nes.toml")),
     (Console::Fds, include_str!("../data/systems/fds.toml")),
+    (Console::N64, include_str!("../data/systems/n64.toml")),
     (
         Console::MegaDrive,
         include_str!("../data/systems/megadrive.toml"),
@@ -130,7 +131,7 @@ const RETRO_EDITOR: &str = "Photo: RetroEditor, CC BY 4.0, cropped (Wikimedia Co
 
 const MUBAND: &str = "Photo: Muband, CC BY-SA 3.0 (Wikimedia Commons)";
 
-const PHOTOS: [(Console, Photo); 22] = [
+const PHOTOS: [(Console, Photo); 23] = [
     (Console::Ds, photo!("ds", EVAN_AMOS)),
     (Console::Gba, photo!("gba", EVAN_AMOS)),
     (Console::Gb, photo!("gb", EVAN_AMOS)),
@@ -138,6 +139,7 @@ const PHOTOS: [(Console, Photo); 22] = [
     (Console::Snes, photo!("snes", EVAN_AMOS)),
     (Console::Nes, photo!("nes", EVAN_AMOS)),
     (Console::Fds, photo!("fds", EVAN_AMOS)),
+    (Console::N64, photo!("n64", EVAN_AMOS)),
     (Console::MegaDrive, photo!("megadrive", EVAN_AMOS)),
     (Console::MegaCd, photo!("megacd", EVAN_AMOS)),
     (Console::Sega32x, photo!("sega32x", EVAN_AMOS)),

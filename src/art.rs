@@ -252,6 +252,7 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
@@ -306,6 +307,7 @@ pub fn slot(console: Console) -> Slot {
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
@@ -473,6 +475,7 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
@@ -489,6 +492,8 @@ pub fn box_size(console: Console) -> (usize, usize) {
     match console {
         Console::Ds => CASE_SIZE,
         Console::Snes => SNES_BOX,
+        // A Nintendo 64 box is card, landscape, about a Super Nintendo one's shape.
+        Console::N64 => SNES_BOX,
         Console::Nes => NES_BOX,
         Console::MegaDrive
         | Console::Sega32x
@@ -1146,6 +1151,7 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine

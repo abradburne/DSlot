@@ -2866,6 +2866,7 @@ pub(crate) fn console_colour(console: Console) -> Color {
         Console::Lynx => Color::RGB(50, 66, 70),
         Console::GameWatch => Color::RGB(146, 116, 58),
         Console::Fds => Color::RGB(150, 120, 40),
+        Console::N64 => Color::RGB(58, 60, 66),
         Console::MasterSystem => Color::RGB(36, 36, 44),
         Console::Sg1000 => Color::RGB(120, 44, 44),
         Console::PcEngine => Color::RGB(96, 98, 104),
@@ -2992,6 +2993,7 @@ fn bar_for(console: Console) -> usize {
         | Console::Apps
         | Console::Ports
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine

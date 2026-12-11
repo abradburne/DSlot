@@ -38,6 +38,9 @@ pub enum Console {
     Nes,
     /// The Famicom Disk System's disks: no carts.
     Fds,
+    /// The Nintendo 64: carts as `.z64`, `.n64` or `.v64` (one cart in three byte orders). No
+    /// shell drawn: its page shows boxes.
+    N64,
     MegaDrive,
     /// Sega's Mega-CD (Sega CD)'s discs, from `Roms/SEGACD`: no carts.
     MegaCd,
@@ -179,7 +182,7 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 25] = [
+    pub const ALL: [Console; 26] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -188,6 +191,7 @@ impl Console {
         Console::Snes,
         Console::Nes,
         Console::Fds,
+        Console::N64,
         Console::MegaDrive,
         Console::MegaCd,
         Console::Sega32x,
@@ -207,7 +211,7 @@ impl Console {
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 26] = [
+    pub const PAGES: [Console; 27] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -216,6 +220,7 @@ impl Console {
         Console::Snes,
         Console::Nes,
         Console::Fds,
+        Console::N64,
         Console::MegaDrive,
         Console::MegaCd,
         Console::Sega32x,
@@ -249,6 +254,7 @@ impl Console {
             Console::Snes => "SFC",
             Console::Nes => "FC",
             Console::Fds => "FDS",
+            Console::N64 => "N64",
             Console::MegaDrive => "MD",
             Console::MegaCd => "SEGACD",
             Console::Sega32x => "32X",
@@ -290,6 +296,7 @@ impl Console {
             Console::Snes => "Super Nintendo",
             Console::Nes => "NES / Famicom",
             Console::Fds => "Famicom Disk System",
+            Console::N64 => "Nintendo 64",
             Console::MegaDrive => "Mega Drive / Genesis",
             Console::MegaCd => "Mega-CD / Sega CD",
             Console::Sega32x => "32X",
@@ -322,6 +329,7 @@ impl Console {
             Console::Snes => "SNES",
             Console::Nes => "NES",
             Console::Fds => "FDS",
+            Console::N64 => "N64",
             Console::MegaDrive => "MD",
             Console::MegaCd => "MCD",
             Console::Sega32x => "32X",
@@ -354,6 +362,7 @@ impl Console {
             Console::Snes => "snes",
             Console::Nes => "nes",
             Console::Fds => "fds",
+            Console::N64 => "n64",
             Console::MegaDrive => "megadrive",
             Console::MegaCd => "megacd",
             Console::Sega32x => "sega32x",
@@ -395,6 +404,7 @@ impl Console {
             Console::Snes => "sfc",
             Console::Nes => "nes",
             Console::Fds => "fds",
+            Console::N64 => "z64",
             Console::MegaDrive => "md",
             Console::MegaCd => "cue",
             Console::Sega32x => "32x",
@@ -435,6 +445,7 @@ impl Console {
             Console::Snes => &["sfc", "smc", "zip"],
             Console::Nes => &["nes", "unf", "unif", "zip"],
             Console::Fds => &["fds", "zip"],
+            Console::N64 => &["z64", "n64", "v64", "zip"],
             Console::MegaDrive => &["md", "gen", "bin", "smd", "zip"],
             Console::MegaCd => &["cue", "chd", "m3u", "iso"],
             Console::Sega32x => &["32x", "zip"],
@@ -469,6 +480,7 @@ impl Console {
             Console::Snes => "snes.bin",
             Console::Nes => "nes.bin",
             Console::Fds => "fds.bin",
+            Console::N64 => "n64.bin",
             Console::MegaDrive => "megadrive.bin",
             Console::MegaCd => "megacd.bin",
             Console::Sega32x => "sega32x.bin",
@@ -501,6 +513,7 @@ impl Console {
             Console::Snes => "SNS",
             Console::Nes => "NES",
             Console::Fds => "",
+            Console::N64 => "",
             Console::MegaDrive => "",
             Console::MegaCd => "",
             Console::Sega32x => "",
@@ -1093,6 +1106,7 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::Lynx
         | Console::GameWatch
         | Console::Fds
+        | Console::N64
         | Console::MasterSystem
         | Console::Sg1000
         | Console::PcEngine
@@ -1150,6 +1164,7 @@ pub fn read_one(path: &Path) -> Option<Game> {
             c.ext() == rom_ext
                 || (*c == Console::Snes && rom_ext == "smc")
                 || (*c == Console::Nes && matches!(rom_ext, "unf" | "unif"))
+                || (*c == Console::N64 && matches!(rom_ext, "n64" | "v64"))
                 || (*c == Console::MegaDrive && matches!(rom_ext, "gen" | "bin" | "smd"))
                 || (*c == Console::NeoGeoPocket && rom_ext == "ngc")
                 || (*c == Console::WonderSwan && rom_ext == "wsc")
@@ -2045,6 +2060,33 @@ mod tests {
             read_one(&dir.path().join("mslug.zip")).map(|g| g.console),
             Some(Console::Arcade)
         );
+    }
+
+    /// A Nintendo 64 cart in each of its three byte orders, in its folder and out of it, and
+    /// zipped in its folder.
+    #[test]
+    fn nintendo_64_carts_by_three_extensions() {
+        let dir = TempDir::new("n64");
+        let at = dir.path().join("N64");
+        fs::create_dir_all(&at).unwrap();
+        for file in ["Cube.z64", "Cube (little).n64", "Cube (swapped).v64"] {
+            fs::write(at.join(file), b"fixture").unwrap();
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            for path in [at.join(file), dir.path().join(file)] {
+                assert_eq!(
+                    read_one(&path).map(|g| g.console),
+                    Some(Console::N64),
+                    "{}",
+                    path.display()
+                );
+            }
+        }
+        let cache = dir.path().join(Console::N64.known());
+        let games = scan(Console::N64, std::slice::from_ref(&at), &cache);
+        assert_eq!(games.len(), 3);
+        assert_eq!(Console::from_folder("N64"), Some(Console::N64));
+        assert_eq!(Console::from_key("n64"), Some(Console::N64));
+        assert!(!crate::art::has_shell(Console::N64));
     }
 
     /// PicoDrive's pages: Mega-CD discs and Pico carts by their folders, 32X carts by their

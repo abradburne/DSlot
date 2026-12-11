@@ -3,6 +3,7 @@
 | System / tab | Folder and save ID | Files | nibOS integration |
 |---|---|---|---|
 | Famicom Disk System / FDS | `FDS` | `.fds`, `.zip` | `nibcase-nestopia` (needs `disksys.rom` in `BIOS/`) |
+| Nintendo 64 / N64 | `N64` | `.z64`, `.n64`, `.v64`, `.zip` | `nibcase-mupen64plus-next` (no BIOS) |
 | Master System / SMS | `SMS` | `.sms`, `.zip` | `nibcase-gearsystem` |
 | SG-1000 / SG | `SG1000` (the cards have no such folder yet) | `.sg`, `.zip` | `nibcase-gearsystem` |
 | PC Engine / PCE | `PCE` | `.pce`, `.zip` | `nibcase-beetle-pce-fast` |
@@ -34,6 +35,9 @@ right and its yellow arrow at the top left. Their boxes on the top screen are a 
 shape, 104 x 177 mm, tall and narrow.
 
 DSlot draws no carts for the other systems yet: a disk is no cart, and the Master
-System's, PC Engine's, Neo Geo Pocket's and WonderSwan's carts have no shells drawn. Their pages
+System's, PC Engine's, Neo Geo Pocket's, WonderSwan's and Nintendo 64's carts have no shells drawn. Their pages
 show boxes, so the Carts view shows the cover grid instead; the lists work as everywhere else.
 A system's page appears once an emulator describing it is installed and it has games on a card.
+
+A Nintendo 64 cart's dump comes in three byte orders, `.z64`, `.n64` and `.v64`: all three are
+listed, and the emulator reads each. Its boxes are landscape, a Super Nintendo box's shape.
