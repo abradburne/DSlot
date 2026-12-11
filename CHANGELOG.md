@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Virtual Boy, Pokémon Mini and Watara Supervision pages**, for nibcase's Beetle VB, PokeMini
+  and Potator cores: `Roms/VB` (`.vb`, `.vboy`), `Roms/POKEMINI` (`.min`) and
+  `Roms/SUPERVISION` (`.sv`, and `.bin` there; a `.bin` anywhere else stays a Mega Drive
+  cart), zipped or not. Each has a system card with its photo, and its artwork index; their
+  pages show boxes (no carts drawn). The Pokémon Mini's `bios.min` is optional, and its folder's
+  note says so.
+
 ## 1.0.0-beta3
 
 - **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the

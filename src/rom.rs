@@ -38,6 +38,10 @@ pub enum Console {
     Nes,
     /// The Famicom Disk System's disks: no carts.
     Fds,
+    /// Nintendo's Virtual Boy, from `Roms/VB`: `.vb` and `.vboy` carts. No carts drawn.
+    VirtualBoy,
+    /// Nintendo's Pokémon Mini, from `Roms/POKEMINI`: `.min` carts. No carts drawn.
+    PokemonMini,
     MegaDrive,
     /// Sega's Mega-CD (Sega CD)'s discs, from `Roms/SEGACD`: no carts.
     MegaCd,
@@ -60,6 +64,9 @@ pub enum Console {
     Lynx,
     NeoGeoPocket,
     WonderSwan,
+    /// Watara's Supervision, from `Roms/SUPERVISION`: `.sv` carts, and `.bin` there (a `.bin`
+    /// anywhere else is a Mega Drive cart). No carts drawn.
+    Supervision,
     /// Nintendo's Game & Watch units: no carts, the unit is the game.
     GameWatch,
     /// Arcade boards (Neo Geo, CPS and the others): each game a MAME-style set, a `.zip` or
@@ -179,7 +186,7 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 25] = [
+    pub const ALL: [Console; 28] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -188,6 +195,8 @@ impl Console {
         Console::Snes,
         Console::Nes,
         Console::Fds,
+        Console::VirtualBoy,
+        Console::PokemonMini,
         Console::MegaDrive,
         Console::MegaCd,
         Console::Sega32x,
@@ -202,12 +211,13 @@ impl Console {
         Console::Lynx,
         Console::NeoGeoPocket,
         Console::WonderSwan,
+        Console::Supervision,
         Console::GameWatch,
         Console::Arcade,
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 26] = [
+    pub const PAGES: [Console; 29] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -216,6 +226,8 @@ impl Console {
         Console::Snes,
         Console::Nes,
         Console::Fds,
+        Console::VirtualBoy,
+        Console::PokemonMini,
         Console::MegaDrive,
         Console::MegaCd,
         Console::Sega32x,
@@ -230,6 +242,7 @@ impl Console {
         Console::Lynx,
         Console::NeoGeoPocket,
         Console::WonderSwan,
+        Console::Supervision,
         Console::GameWatch,
         Console::Arcade,
         Console::Ports,
@@ -249,6 +262,8 @@ impl Console {
             Console::Snes => "SFC",
             Console::Nes => "FC",
             Console::Fds => "FDS",
+            Console::VirtualBoy => "VB",
+            Console::PokemonMini => "POKEMINI",
             Console::MegaDrive => "MD",
             Console::MegaCd => "SEGACD",
             Console::Sega32x => "32X",
@@ -263,6 +278,7 @@ impl Console {
             Console::Lynx => "LYNX",
             Console::NeoGeoPocket => "NGP",
             Console::WonderSwan => "WS",
+            Console::Supervision => "SUPERVISION",
             Console::GameWatch => "GW",
             Console::Arcade => "ARCADE",
             Console::Ports => "PORTS",
@@ -290,6 +306,8 @@ impl Console {
             Console::Snes => "Super Nintendo",
             Console::Nes => "NES / Famicom",
             Console::Fds => "Famicom Disk System",
+            Console::VirtualBoy => "Virtual Boy",
+            Console::PokemonMini => "Pokémon Mini",
             Console::MegaDrive => "Mega Drive / Genesis",
             Console::MegaCd => "Mega-CD / Sega CD",
             Console::Sega32x => "32X",
@@ -304,6 +322,7 @@ impl Console {
             Console::Lynx => "Atari Lynx",
             Console::NeoGeoPocket => "Neo Geo Pocket",
             Console::WonderSwan => "WonderSwan",
+            Console::Supervision => "Supervision",
             Console::GameWatch => "Game & Watch",
             Console::Arcade => "Arcade",
             Console::Ports => "Ports",
@@ -322,6 +341,8 @@ impl Console {
             Console::Snes => "SNES",
             Console::Nes => "NES",
             Console::Fds => "FDS",
+            Console::VirtualBoy => "VB",
+            Console::PokemonMini => "PMini",
             Console::MegaDrive => "MD",
             Console::MegaCd => "MCD",
             Console::Sega32x => "32X",
@@ -336,6 +357,7 @@ impl Console {
             Console::Lynx => "Lynx",
             Console::NeoGeoPocket => "NGP",
             Console::WonderSwan => "WS",
+            Console::Supervision => "SV",
             Console::GameWatch => "G&W",
             Console::Arcade => "Arcade",
             Console::Ports => "Ports",
@@ -354,6 +376,8 @@ impl Console {
             Console::Snes => "snes",
             Console::Nes => "nes",
             Console::Fds => "fds",
+            Console::VirtualBoy => "virtualboy",
+            Console::PokemonMini => "pokemonmini",
             Console::MegaDrive => "megadrive",
             Console::MegaCd => "megacd",
             Console::Sega32x => "sega32x",
@@ -368,6 +392,7 @@ impl Console {
             Console::Lynx => "lynx",
             Console::NeoGeoPocket => "neogeopocket",
             Console::WonderSwan => "wonderswan",
+            Console::Supervision => "supervision",
             Console::GameWatch => "gamewatch",
             Console::Arcade => "arcade",
             Console::Ports => "ports",
@@ -395,6 +420,8 @@ impl Console {
             Console::Snes => "sfc",
             Console::Nes => "nes",
             Console::Fds => "fds",
+            Console::VirtualBoy => "vb",
+            Console::PokemonMini => "min",
             Console::MegaDrive => "md",
             Console::MegaCd => "cue",
             Console::Sega32x => "32x",
@@ -409,6 +436,7 @@ impl Console {
             Console::Lynx => "lnx",
             Console::NeoGeoPocket => "ngp",
             Console::WonderSwan => "ws",
+            Console::Supervision => "sv",
             Console::GameWatch => "mgw",
             Console::Arcade => "zip",
             Console::Ports => "sh",
@@ -435,6 +463,8 @@ impl Console {
             Console::Snes => &["sfc", "smc", "zip"],
             Console::Nes => &["nes", "unf", "unif", "zip"],
             Console::Fds => &["fds", "zip"],
+            Console::VirtualBoy => &["vb", "vboy", "zip"],
+            Console::PokemonMini => &["min", "zip"],
             Console::MegaDrive => &["md", "gen", "bin", "smd", "zip"],
             Console::MegaCd => &["cue", "chd", "m3u", "iso"],
             Console::Sega32x => &["32x", "zip"],
@@ -449,6 +479,7 @@ impl Console {
             Console::Lynx => &["lnx", "zip"],
             Console::NeoGeoPocket => &["ngp", "ngc", "zip"],
             Console::WonderSwan => &["ws", "wsc", "zip"],
+            Console::Supervision => &["sv", "bin", "zip"],
             Console::Ports => &["sh"],
             // A unit as a MAME set, zipped or 7-Zipped, as well as converted (.mgw).
             Console::GameWatch => &["mgw", "zip", "7z"],
@@ -469,6 +500,8 @@ impl Console {
             Console::Snes => "snes.bin",
             Console::Nes => "nes.bin",
             Console::Fds => "fds.bin",
+            Console::VirtualBoy => "virtualboy.bin",
+            Console::PokemonMini => "pokemonmini.bin",
             Console::MegaDrive => "megadrive.bin",
             Console::MegaCd => "megacd.bin",
             Console::Sega32x => "sega32x.bin",
@@ -483,6 +516,7 @@ impl Console {
             Console::Lynx => "lynx.bin",
             Console::NeoGeoPocket => "neogeopocket.bin",
             Console::WonderSwan => "wonderswan.bin",
+            Console::Supervision => "supervision.bin",
             Console::GameWatch => "gamewatch.bin",
             Console::Arcade => "arcade.bin",
             Console::Ports => "ports.bin",
@@ -501,6 +535,8 @@ impl Console {
             Console::Snes => "SNS",
             Console::Nes => "NES",
             Console::Fds => "",
+            Console::VirtualBoy => "",
+            Console::PokemonMini => "",
             Console::MegaDrive => "",
             Console::MegaCd => "",
             Console::Sega32x => "",
@@ -515,6 +551,7 @@ impl Console {
             Console::Lynx => "",
             Console::NeoGeoPocket => "",
             Console::WonderSwan => "",
+            Console::Supervision => "",
             Console::GameWatch => "",
             Console::Arcade => "",
             Console::Ports => "",
@@ -1100,7 +1137,10 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::PlayStation
         | Console::Psp
         | Console::NeoGeoPocket
-        | Console::WonderSwan => (String::new(), vec![tidy(stem)], None),
+        | Console::WonderSwan
+        | Console::VirtualBoy
+        | Console::PokemonMini
+        | Console::Supervision => (String::new(), vec![tidy(stem)], None),
         // A set's name says little (`mslug`): its emulator's list names it (`name_from_lists`).
         Console::Arcade => (String::new(), vec![stem.to_owned()], None),
         // An app says nothing about itself in a header: its app.toml has been read, and a
@@ -1153,6 +1193,7 @@ pub fn read_one(path: &Path) -> Option<Game> {
                 || (*c == Console::MegaDrive && matches!(rom_ext, "gen" | "bin" | "smd"))
                 || (*c == Console::NeoGeoPocket && rom_ext == "ngc")
                 || (*c == Console::WonderSwan && rom_ext == "wsc")
+                || (*c == Console::VirtualBoy && rom_ext == "vboy")
                 || (*c == Console::PcEngineCd && rom_ext == "chd")
                 || (*c == Console::Psp && rom_ext == "cso")
         });
@@ -2084,6 +2125,56 @@ mod tests {
                 "{file}"
             );
         }
+    }
+
+    /// The Virtual Boy, Pokémon Mini and Supervision pages: carts by their folders and by
+    /// their extensions; a `.bin` is the Supervision's only in its folder.
+    #[test]
+    fn virtual_boy_pokemon_mini_and_supervision() {
+        let dir = TempDir::new("small-handhelds");
+        for (folder, file, console) in [
+            ("VB", "Wario Land.vb", Console::VirtualBoy),
+            ("VB", "Red Alarm.vboy", Console::VirtualBoy),
+            ("VB", "Teleroboxer.zip", Console::VirtualBoy),
+            ("POKEMINI", "Party Mini.min", Console::PokemonMini),
+            ("POKEMINI", "Puzzle Collection.zip", Console::PokemonMini),
+            ("SUPERVISION", "Crystball.sv", Console::Supervision),
+            ("SUPERVISION", "Hash Blocks.bin", Console::Supervision),
+            ("SUPERVISION", "Carrier.zip", Console::Supervision),
+        ] {
+            let at = dir.path().join(folder);
+            fs::create_dir_all(&at).unwrap();
+            fs::write(at.join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&at.join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+            let cache = dir.path().join(console.known());
+            let games = scan(console, std::slice::from_ref(&at), &cache);
+            assert!(games.iter().any(|g| g.path.ends_with(file)), "{file}");
+            assert_eq!(Console::from_folder(folder), Some(console));
+        }
+        // Outside their folders the extension decides, and a .bin stays the Mega Drive's.
+        for (file, console) in [
+            ("x.vb", Console::VirtualBoy),
+            ("x.vboy", Console::VirtualBoy),
+            ("x.min", Console::PokemonMini),
+            ("x.sv", Console::Supervision),
+            ("x.bin", Console::MegaDrive),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(
+                read_one(&dir.path().join(file)).map(|g| g.console),
+                Some(console),
+                "{file}"
+            );
+        }
+        // Their names come from their files, less what is in brackets.
+        let at = dir.path().join("VB");
+        fs::write(at.join("Galactic Pinball (Japan, USA).vb"), b"fixture").unwrap();
+        let game = read_one(&at.join("Galactic Pinball (Japan, USA).vb")).unwrap();
+        assert_eq!(game.name(), "Galactic Pinball");
     }
 
     #[test]

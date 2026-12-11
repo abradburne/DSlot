@@ -1,7 +1,7 @@
 # Photos on the system cards
 
 Each photo is a reduced copy (fitted to 340 × 224 on white) of a photograph on Wikimedia
-Commons, downloaded on 21 October 2026 as Commons' 960-pixel-wide rendering. All but two are
+Commons, downloaded on 21 October 2026 as Commons' 960-pixel-wide rendering. All but three are
 by Evan Amos and released into the public domain; credited here all the same. The PC Engine
 CD's is by RetroEditor under the Creative Commons Attribution 4.0 licence
 (https://creativecommons.org/licenses/by/4.0/), cropped to the console (leaving out the
@@ -11,7 +11,12 @@ console. The Mega-CD, 32X and Pico photos were added on 7 November 2026; the Meg
 32X's are Evan Amos's public-domain photos. The Pico's is by Muband (Japanese Wikipedia)
 under the Creative Commons Attribution-ShareAlike 3.0 licence
 (https://creativecommons.org/licenses/by-sa/3.0/), reduced from Commons' original (400 ×
-300); it shows the Japanese Kids Computer Pico, and its card credits it.
+300); it shows the Japanese Kids Computer Pico, and its card credits it. The Virtual Boy, Pokémon Mini
+and Supervision photos were added on 11 December 2026; the Virtual Boy's and Supervision's
+are Evan Amos's public-domain photos (Commons' 960-pixel-wide renderings). The Pokémon Mini's
+is Sesu Prime's photograph with its background removed by RickyCourtney, under the Creative
+Commons Attribution-ShareAlike 3.0 licence (https://creativecommons.org/licenses/by-sa/3.0/),
+reduced from Commons' original (643 × 851) and set on white; its card credits it.
 
 | Card | Photograph | Author | Licence | Source |
 |---|---|---|---|---|
@@ -37,3 +42,6 @@ under the Creative Commons Attribution-ShareAlike 3.0 licence
 | `megacd.png` | Sega-CD-Model1-Set.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Sega-CD-Model1-Set.jpg |
 | `sega32x.png` | Sega-Genesis-Model2-32X.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Sega-Genesis-Model2-32X.jpg |
 | `pico.png` | Kids_Computer_Pico-01.jpg | Muband | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Kids_Computer_Pico-01.jpg |
+| `virtualboy.png` | Virtual-Boy-wController.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Virtual-Boy-wController.jpg |
+| `pokemonmini.png` | Pokemon_mini.png (from Pokémon_mini_system.jpg) | Sesu Prime; background removed by RickyCourtney | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Pokemon_mini.png |
+| `supervision.png` | Watara-Supervision-Tilted.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Watara-Supervision-Tilted.jpg |

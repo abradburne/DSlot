@@ -86,6 +86,10 @@ starting a game never waits for a request to the service to finish.
   disc) is read through nib-cheevos' CHD reader and a PSP game's CSO through its CSO reader
   (nibkit 0.3.1, features `chd` and `cso`). Game & Watch units have no hash (rhash has no rule
   for them), so the shelf shows nothing for them.
+  Virtual Boy, Pokémon Mini and Supervision games aren't looked up yet either: rcheevos knows
+  the three consoles (its ids 28, 24 and 63, each game the MD5 of its file), but nib-cheevos'
+  `hash::CONSOLES` doesn't name their folders (`VB`, `POKEMINI`, `SUPERVISION`) yet, and the
+  shelf asks it (`achievements::hashed`). They follow once nibkit lists them.
   The shelf looks up any console's game, whether or not an emulator here earns achievements
   for it: it shows the set the service has. The hash is kept in `cache/achievements/hashes.tsv` against
   the file's path, size and date, so a ROM is read once. The index is anyone's, whoever is

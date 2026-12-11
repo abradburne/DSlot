@@ -11,6 +11,9 @@
 | PlayStation Portable / PSP | `PSP` | `.iso`, `.cso`, `.chd`, `.pbp` (never zipped); a download as `<Name>/EBOOT.PBP` | nibcase with the PPSSPP core (no BIOS) |
 | Neo Geo Pocket / NGP | `NGP` | `.ngp`, `.ngc`, `.zip` | `nibcase-beetle-ngp` |
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
+| Virtual Boy / VB | `VB` | `.vb`, `.vboy`, `.zip` | `nibcase-beetle-vb` |
+| Pokémon Mini / PMini | `POKEMINI` | `.min`, `.zip` | `nibcase-pokemini` (the console's `bios.min` in `BIOS/` is optional) |
+| Supervision / SV | `SUPERVISION` | `.sv`, `.bin`, `.zip` | `nibcase-potator` |
 
 Put games in `Roms/<folder>` on either card, and BIOS files in `BIOS/` at the top of either card.
 Names come from the files, less what is in brackets; box art goes in `Imgs/` as for every
@@ -34,6 +37,7 @@ right and its yellow arrow at the top left. Their boxes on the top screen are a 
 shape, 104 x 177 mm, tall and narrow.
 
 DSlot draws no carts for the other systems yet: a disk is no cart, and the Master
-System's, PC Engine's, Neo Geo Pocket's and WonderSwan's carts have no shells drawn. Their pages
+System's, PC Engine's, Neo Geo Pocket's, WonderSwan's, Virtual Boy's, Pokémon Mini's and
+Supervision's carts have no shells drawn. Their pages
 show boxes, so the Carts view shows the cover grid instead; the lists work as everywhere else.
 A system's page appears once an emulator describing it is installed and it has games on a card.

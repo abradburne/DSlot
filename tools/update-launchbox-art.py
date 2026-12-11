@@ -32,6 +32,8 @@ PLATFORMS: dict[str, tuple[str, tuple[str, ...]]] = {
     "Super Nintendo Entertainment System": ("snes", ("Cart - Front",)),
     "Nintendo Entertainment System": ("nes", ("Cart - Front",)),
     "Nintendo Famicom Disk System": ("fds", ("Cart - Front", "Disc")),
+    "Nintendo Virtual Boy": ("vb", ("Cart - Front",)),
+    "Nintendo Pokemon Mini": ("pokemini", ("Cart - Front",)),
     "Sega Genesis": ("md", ("Cart - Front",)),
     "Sega CD": ("mcd", ("Disc",)),
     "Sega 32X": ("32x", ("Cart - Front",)),
@@ -49,6 +51,7 @@ PLATFORMS: dict[str, tuple[str, tuple[str, ...]]] = {
     "SNK Neo Geo Pocket Color": ("ngp", ("Cart - Front",)),
     "WonderSwan": ("ws", ("Cart - Front",)),
     "WonderSwan Color": ("ws", ("Cart - Front",)),
+    "Watara Supervision": ("sv", ("Cart - Front",)),
     "Nintendo Game & Watch": ("gw", ("Cart - Front",)),
     "Arcade": ("arcade", ()),
 }

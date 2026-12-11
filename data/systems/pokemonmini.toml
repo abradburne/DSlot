@@ -1,0 +1,37 @@
+# Pokémon Mini: the system card's facts, from https://en.wikipedia.org/wiki/Pok%C3%A9mon_Mini
+# (read 11 December 2026). The bio and fun fact are DSlot's own words.
+name = "Pokémon Mini"
+maker = "Nintendo"
+source = "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Mini"
+bio = "Nintendo's smallest console with interchangeable cartridges weighs 70 g with a cartridge and battery. It came out in North America on 16 November 2001, in Japan that December and in Europe in March 2002, with a clock, rumble, infrared and a sensor that feels it being shaken. Ten games were released."
+fact = "Up to six Pokémon Minis can play together over infrared, from about a metre apart."
+
+[[stats]]
+label = "Released"
+value = "2001"
+bar = 2001
+
+[[stats]]
+label = "Launch price"
+value = "US$40"
+bar = 40
+
+[[stats]]
+label = "Processor"
+value = "4 MHz Epson S1C88"
+bar = 4
+
+[[stats]]
+label = "Memory"
+value = "4 KB"
+bar = 4
+
+[[stats]]
+label = "Screen"
+value = "96 × 64, monochrome"
+bar = 6144
+
+[[stats]]
+label = "Games"
+value = "10"
+bar = 10
