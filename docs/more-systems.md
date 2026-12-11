@@ -24,6 +24,10 @@
 | ColecoVision / Coleco | `COLECO` | `.col`, `.rom`, `.bin`, `.zip` | `nibcase-gearcoleco` (needs `colecovision.rom` in `BIOS/`) |
 | Intellivision / INTV | `INTV` | `.int`, `.bin`, `.rom`, `.zip` | `nibcase-freeintv` (needs `exec.bin` and `grom.bin`, both, in `BIOS/`) |
 | Vectrex / Vectrex | `VECTREX` | `.vec`, `.gam`, `.bin`, `.zip` | `nibcase-vecx` (no BIOS; the core is non-commercial) |
+| PICO-8 / PICO-8 | `PICO8` | `.p8.png`, `.p8`, `.zip` | `nibcase-fake08` (FAKE-08, a free reimplementation; no BIOS) |
+| TIC-80 / TIC-80 | `TIC80` | `.tic`, `.zip` | `nibcase-tic80` (no BIOS) |
+| WASM-4 / WASM-4 | `WASM4` | `.wasm`, `.zip` | `nibcase-wasm4` (no BIOS) |
+| Arduboy / Arduboy | `ARDUBOY` | `.hex`, `.arduboy` | `nibcase-ardens` (no BIOS) |
 
 Put games in `Roms/<folder>` on either card, and BIOS files in `BIOS/` at the top of either card.
 Names come from the files, less what is in brackets; box art goes in `Imgs/` as for every
@@ -67,6 +71,25 @@ An Atari 2600 or 7800 cart is often a plain `.bin`: in `Roms/A2600` and `Roms/A7
 that console's game, and anywhere else a `.bin` is a Mega Drive cart, as before. The console's
 switches (Select, Reset, the difficulty switches, the 2600's TV type) are on buttons, listed
 on nibcase's Play page.
+
+A PICO-8 cart is a `.p8.png` (the cartridge's picture, 160 x 205, with the game hidden in its
+pixels) or a `.p8` (text), zipped or not, in `Roms/PICO8`; `Roms/PICO` is Sega's Pico. Only a
+`.png` whose name ends `.p8.png` is a game: a screenshot or box art left among the carts is
+passed over. A cart is named without `.p8.png` or `.p8` (`Celeste.p8.png` is "Celeste"), so its
+saves are `Saves/PICO8/Celeste/` and its own box art would be `Imgs/Celeste.png`. Without one,
+a `.p8.png` is its own box art: the picture is the cartridge's label, and its box on the top
+screen has that shape. A `.p8` has no picture until you give it one. PICO-8 is a fantasy
+console, so its system card has no photo and few figures, and it is played by FAKE-08, a free
+reimplementation (PICO-8 itself is commercial software and no part of it is here). It is not a
+RetroAchievements console.
+
+TIC-80 carts are `.tic` files in `Roms/TIC80`. TIC-80 is a fantasy computer too: its card has
+no photo, and its boxes are landscape, the shape of its screen.
+WASM-4 carts are `.wasm` files in `Roms/WASM4`; a fantasy console again, its boxes square.
+
+Arduboy games are `.hex` files (the program) or `.arduboy` packages (the program with its FX
+data and details) in `Roms/ARDUBOY`. A game is flashed, not a cart, so its page shows boxes,
+landscape as its screen is. Not zipped: the core refuses a zipped `.hex`.
 
 DSlot draws no carts for the other systems yet: a disk is no cart, and the Master
 System's, PC Engine's, Neo Geo Pocket's, WonderSwan's, Virtual Boy's, Pokémon Mini's and

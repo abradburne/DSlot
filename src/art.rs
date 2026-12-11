@@ -42,6 +42,8 @@ const LYNX_BOX: (usize, usize) = (400, 520);
 const GW_BOX: (usize, usize) = (480, 300);
 /// A PSP game's case (a UMD keep case), 104 x 177 mm: tall and narrow, as high as an NES box.
 const PSP_BOX: (usize, usize) = (330, 560);
+/// A PICO-8 cart's picture is 160 x 205, a little taller than it is wide: its box is its shape.
+const PICO8_BOX: (usize, usize) = (436, 560);
 /// A DS case seen from the front, 137 x 125 mm, and the plastic showing around the cover.
 pub const CASE_SIZE: (usize, usize) = (482, 440);
 const CASE_EDGE: usize = 7;
@@ -265,6 +267,10 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::VirtualBoy
         | Console::PokemonMini
         | Console::Supervision
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy
         | Console::Arcade
         | Console::MegaCd
         | Console::Pico
@@ -332,6 +338,10 @@ pub fn slot(console: Console) -> Slot {
         | Console::VirtualBoy
         | Console::PokemonMini
         | Console::Supervision
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy
         | Console::Arcade
         | Console::MegaCd
         | Console::Sega32x
@@ -514,6 +524,10 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::VirtualBoy
         | Console::PokemonMini
         | Console::Supervision
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy
         | Console::Arcade
         | Console::Pico
         | Console::Atari2600
@@ -547,7 +561,8 @@ pub fn box_size(console: Console) -> (usize, usize) {
         Console::Atari2600 | Console::Atari7800 => NES_BOX,
         Console::Lynx => LYNX_BOX,
         // A Game & Watch box shows the unit, landscape, about as wide as a Wide Screen one.
-        Console::GameWatch | Console::Ports => GW_BOX,
+        // A TIC-80 cart's cover is its screen, 240 x 136: landscape too.
+        Console::GameWatch | Console::Ports | Console::Tic80 | Console::Arduboy => GW_BOX,
         // GB and GBC boxes are card and about square too, as the PC Engine's, the Neo Geo
         // Pocket's and the WonderSwan's are near enough; a CD's case is square. A PSP's case is
         // tall.
@@ -566,8 +581,10 @@ pub fn box_size(console: Console) -> (usize, usize) {
         | Console::VirtualBoy
         | Console::PokemonMini
         | Console::Supervision
+        | Console::Wasm4
         | Console::Arcade => GBA_BOX,
         Console::SuperGrafx | Console::PcFx | Console::NeoGeoCd => GBA_BOX,
+        Console::Pico8 => PICO8_BOX,
         Console::Psp => PSP_BOX,
     }
 }
@@ -1212,6 +1229,10 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::VirtualBoy
         | Console::PokemonMini
         | Console::Supervision
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy
         | Console::Arcade
         | Console::MegaCd
         | Console::Pico

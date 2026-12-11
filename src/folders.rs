@@ -152,7 +152,11 @@ pub fn readme(system: &str) -> String {
     let files: Vec<String> = console
         .extensions()
         .iter()
-        .map(|e| format!(".{e}"))
+        // A PICO-8 cart's picture is a `.p8.png`: no other `.png` is a game.
+        .map(|e| match (console, *e) {
+            (Console::Pico8, "png") => ".p8.png".to_owned(),
+            _ => format!(".{e}"),
+        })
         .collect();
     let mut text = format!(
         "{name} games go in this folder.\n\nFiles: {}.\n",

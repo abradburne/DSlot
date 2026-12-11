@@ -35,6 +35,10 @@ added on 11 December 2026, Evan Amos's public-domain photo of the console alone.
 300); it shows the Japanese Kids Computer Pico, and its card credits it. The Nintendo 64's
 was added on 11 December 2026, Evan Amos's public-domain photo, from Commons' 960-pixel-wide
 rendering.
+300); it shows the Japanese Kids Computer Pico, and its card credits it. The Arduboy's photo was
+added on 11 December 2026: Drummyfish's own photograph of an Arduboy's front and back,
+dedicated to the public domain (CC0 1.0), reduced from Commons' 960-pixel copy and cropped
+at the sides to the card's shape.
 
 | Card | Photograph | Author | Licence | Source |
 |---|---|---|---|---|
@@ -73,3 +77,4 @@ rendering.
 | `neogeocd.png` | Neo-Geo-CD-TopLoader-wController-FL.png | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Neo-Geo-CD-TopLoader-wController-FL.png |
 | `dreamcast.png` | Sega-Dreamcast-Console-FL.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Sega-Dreamcast-Console-FL.jpg |
 | `n64.png` | N64-Console-Set.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:N64-Console-Set.jpg |
+| `arduboy.png` | Arduboy_front_back.jpg (cropped) | Drummyfish | CC0 1.0 (public domain dedication) | https://commons.wikimedia.org/wiki/File:Arduboy_front_back.jpg |

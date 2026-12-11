@@ -191,7 +191,12 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::Supervision => "sv",
         Console::GameWatch => "gw",
         Console::Arcade => "arcade",
-        Console::Ports | Console::Apps => return None,
+        Console::Ports
+        | Console::Apps
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy => return None,
     })
 }
 

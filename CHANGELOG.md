@@ -50,6 +50,27 @@
   yet, so the page shows boxes (landscape, as a Super Nintendo's). Box art from LaunchBox's
   index (610 games) and libretro's thumbnails, and a system card with Evan Amos's photo.
 
+
+- **A PICO-8 page**, for nibcase's FAKE-08 core (`nibcase-fake08`): carts in `Roms/PICO8`
+  (`PICO` stays Sega's Pico), as `.p8.png`, `.p8` or either zipped. A `.p8.png` is the
+  cartridge's picture with the game in its pixels, so it is its own box art until a picture of
+  yours is in `Imgs/`; any other `.png` in the folder is passed over, not listed as a game. A
+  cart is named without `.p8` or `.p8.png`, as nibcase names its saves. The page shows boxes
+  (no carts drawn), and its system card is a fantasy console's: no photo, and only the figures
+  its rules give. PICO-8 is not a RetroAchievements console, so the shelf looks nothing up for
+  it.
+- **A TIC-80 page**, for nibcase's TIC-80 core (`nibcase-tic80`): `.tic` carts in `Roms/TIC80`,
+  zipped or not. Boxes (no carts drawn), landscape as a cart's cover is; a fantasy computer's
+  system card, with no photo. Artwork comes from libretro's thumbnails (`TIC-80`); there is no
+  LaunchBox index for it.
+- **A WASM-4 page**, for nibcase's WASM-4 core (`nibcase-wasm4`): `.wasm` carts in
+  `Roms/WASM4`, zipped or not. Boxes, square as its screen is; a fantasy console's system card,
+  with no photo. Artwork from libretro's thumbnails (`WASM-4`); no LaunchBox index.
+- **An Arduboy page**, for nibcase's Ardens core (`nibcase-ardens`): `.hex` and `.arduboy`
+  games in `Roms/ARDUBOY` (not zipped: the core refuses a zipped `.hex`). Boxes, landscape as its screen is; a system
+  card with the Arduboy's figures and photo (Drummyfish's, CC0). Artwork from libretro's
+  thumbnails (`Arduboy Inc - Arduboy`); no LaunchBox index.
+
 ## 1.0.0-beta3
 
 - **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the

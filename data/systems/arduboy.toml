@@ -1,0 +1,33 @@
+# Arduboy: the system card. Figures from https://en.wikipedia.org/wiki/Arduboy (read
+# 11 December 2026). The bio and fact are DSlot's own words.
+name = "Arduboy"
+maker = "Kevin Bates"
+source = "https://en.wikipedia.org/wiki/Arduboy"
+bio = "A handheld the size of a credit card, built around the 8-bit microcontroller of an Arduino board and open for anyone to program. Kevin Bates designed the first as an electronic business card; a Kickstarter campaign in 2015 paid for its development, and it shipped in 2016. Its games are free and made by its community."
+fact = "The whole machine has 2.5 KB of RAM and 32 KB for a game; its screen has no greys, only pixels on or off."
+
+[[stats]]
+label = "Released"
+value = "2016"
+
+[[stats]]
+label = "Screen"
+value = "1.3-inch OLED, 128 × 64, 1-bit"
+bar = 8192
+
+[[stats]]
+label = "Processor"
+value = "8-bit ATmega32U4"
+
+[[stats]]
+label = "Memory"
+value = "2.5 KB RAM, 32 KB flash, 1 KB EEPROM"
+bar = 2.5
+
+[[stats]]
+label = "Battery"
+value = "180 mAh, about 5–8 hours"
+
+[[stats]]
+label = "Launch price"
+value = "$29"
