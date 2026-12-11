@@ -34,7 +34,7 @@ pub struct Stat {
 }
 
 /// The cards, by console: built into DSlot.
-const FILES: [(Console, &str); 28] = [
+const FILES: [(Console, &str); 29] = [
     (Console::Ds, include_str!("../data/systems/ds.toml")),
     (Console::Gba, include_str!("../data/systems/gba.toml")),
     (Console::GbaDs, include_str!("../data/systems/gbads.toml")),
@@ -85,6 +85,10 @@ const FILES: [(Console, &str); 28] = [
     (Console::Pico8, include_str!("../data/systems/pico8.toml")),
     (Console::Tic80, include_str!("../data/systems/tic80.toml")),
     (Console::Wasm4, include_str!("../data/systems/wasm4.toml")),
+    (
+        Console::Arduboy,
+        include_str!("../data/systems/arduboy.toml"),
+    ),
     (Console::Arcade, include_str!("../data/systems/arcade.toml")),
     (Console::MegaCd, include_str!("../data/systems/megacd.toml")),
     (
@@ -132,8 +136,9 @@ const EVAN_AMOS: &str = "Photo: Evan Amos, public domain (Wikimedia Commons)";
 const RETRO_EDITOR: &str = "Photo: RetroEditor, CC BY 4.0, cropped (Wikimedia Commons)";
 
 const MUBAND: &str = "Photo: Muband, CC BY-SA 3.0 (Wikimedia Commons)";
+const DRUMMYFISH: &str = "Photo: Drummyfish, CC0, cropped (Wikimedia Commons)";
 
-const PHOTOS: [(Console, Photo); 22] = [
+const PHOTOS: [(Console, Photo); 23] = [
     (Console::Ds, photo!("ds", EVAN_AMOS)),
     (Console::Gba, photo!("gba", EVAN_AMOS)),
     (Console::Gb, photo!("gb", EVAN_AMOS)),
@@ -156,6 +161,7 @@ const PHOTOS: [(Console, Photo); 22] = [
     (Console::NeoGeoPocket, photo!("neogeopocket", EVAN_AMOS)),
     (Console::WonderSwan, photo!("wonderswan", EVAN_AMOS)),
     (Console::GameWatch, photo!("gamewatch", EVAN_AMOS)),
+    (Console::Arduboy, photo!("arduboy", DRUMMYFISH)),
 ];
 
 /// `console`'s photo, if it has one.

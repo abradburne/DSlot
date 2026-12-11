@@ -11,7 +11,10 @@ console. The Mega-CD, 32X and Pico photos were added on 7 November 2026; the Meg
 32X's are Evan Amos's public-domain photos. The Pico's is by Muband (Japanese Wikipedia)
 under the Creative Commons Attribution-ShareAlike 3.0 licence
 (https://creativecommons.org/licenses/by-sa/3.0/), reduced from Commons' original (400 ×
-300); it shows the Japanese Kids Computer Pico, and its card credits it.
+300); it shows the Japanese Kids Computer Pico, and its card credits it. The Arduboy's photo was
+added on 11 December 2026: Drummyfish's own photograph of an Arduboy's front and back,
+dedicated to the public domain (CC0 1.0), reduced from Commons' 960-pixel copy and cropped
+at the sides to the card's shape.
 
 | Card | Photograph | Author | Licence | Source |
 |---|---|---|---|---|
@@ -37,3 +40,4 @@ under the Creative Commons Attribution-ShareAlike 3.0 licence
 | `megacd.png` | Sega-CD-Model1-Set.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Sega-CD-Model1-Set.jpg |
 | `sega32x.png` | Sega-Genesis-Model2-32X.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Sega-Genesis-Model2-32X.jpg |
 | `pico.png` | Kids_Computer_Pico-01.jpg | Muband | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Kids_Computer_Pico-01.jpg |
+| `arduboy.png` | Arduboy_front_back.jpg (cropped) | Drummyfish | CC0 1.0 (public domain dedication) | https://commons.wikimedia.org/wiki/File:Arduboy_front_back.jpg |

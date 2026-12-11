@@ -98,6 +98,7 @@ pub fn thumbnail_system(console: Console) -> Option<&'static str> {
         Console::GameWatch => "Handheld Electronic Game",
         Console::Tic80 => "TIC-80",
         Console::Wasm4 => "WASM-4",
+        Console::Arduboy => "Arduboy Inc - Arduboy",
         Console::Arcade => "FBNeo - Arcade Games",
         Console::Ports | Console::Apps | Console::Pico8 => return None,
     })

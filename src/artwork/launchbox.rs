@@ -177,9 +177,12 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::WonderSwan => "ws",
         Console::GameWatch => "gw",
         Console::Arcade => "arcade",
-        Console::Ports | Console::Apps | Console::Pico8 | Console::Tic80 | Console::Wasm4 => {
-            return None
-        }
+        Console::Ports
+        | Console::Apps
+        | Console::Pico8
+        | Console::Tic80
+        | Console::Wasm4
+        | Console::Arduboy => return None,
     })
 }
 
