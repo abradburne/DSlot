@@ -19,6 +19,11 @@ Commons Attribution-ShareAlike 3.0 licence (https://creativecommons.org/licenses
 reduced from Commons' original (643 × 851) and set on white; its card credits it.
 300); it shows the Japanese Kids Computer Pico, and its card credits it. The Atari 2600's and
 7800's were added on 11 December 2026, both Evan Amos's public-domain photos.
+300); it shows the Japanese Kids Computer Pico, and its card credits it. The ColecoVision,
+Intellivision and Vectrex photos were added on 11 December 2026, reduced from Commons'
+1280-pixel-wide renderings; all three are Evan Amos's. The ColecoVision's is public domain;
+the Intellivision's and the Vectrex's are under the Creative Commons Attribution-ShareAlike
+3.0 licence (https://creativecommons.org/licenses/by-sa/3.0/), and their cards credit them.
 
 | Card | Photograph | Author | Licence | Source |
 |---|---|---|---|---|
@@ -49,3 +54,6 @@ reduced from Commons' original (643 × 851) and set on white; its card credits i
 | `supervision.png` | Watara-Supervision-Tilted.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Watara-Supervision-Tilted.jpg |
 | `atari2600.png` | Atari-2600-Wood-4Sw-Set.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Atari-2600-Wood-4Sw-Set.jpg |
 | `atari7800.png` | Atari-7800-wControl-Pad-L.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:Atari-7800-wControl-Pad-L.jpg |
+| `colecovision.png` | ColecoVision-wController-L.jpg | Evan Amos | Public domain | https://commons.wikimedia.org/wiki/File:ColecoVision-wController-L.jpg |
+| `intellivision.png` | Intellivision-Console-Set.jpg | Evan Amos | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Intellivision-Console-Set.jpg |
+| `vectrex.png` | Vectrex-Console-Set.jpg | Evan Amos | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Vectrex-Console-Set.jpg |

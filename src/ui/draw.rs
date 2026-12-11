@@ -2862,6 +2862,9 @@ pub(crate) fn console_colour(console: Console) -> Color {
         Console::MegaCd => Color::RGB(40, 50, 78),
         Console::Sega32x => Color::RGB(112, 36, 36),
         Console::Pico => Color::RGB(56, 108, 150),
+        Console::ColecoVision => Color::RGB(150, 60, 48),
+        Console::Intellivision => Color::RGB(150, 118, 62),
+        Console::Vectrex => Color::RGB(70, 86, 150),
         Console::GameGear => Color::RGB(70, 72, 82),
         Console::Atari2600 => Color::RGB(108, 70, 40),
         Console::Atari7800 => Color::RGB(58, 60, 68),
@@ -3010,6 +3013,9 @@ fn bar_for(console: Console) -> usize {
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => 1,
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
     }
 }
 

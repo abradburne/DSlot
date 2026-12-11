@@ -1,0 +1,37 @@
+# Intellivision: the system card's facts, from https://en.wikipedia.org/wiki/Intellivision
+# (read 11 December 2026). The bio and fun fact are DSlot's own words.
+name = "Intellivision"
+maker = "Mattel"
+source = "https://en.wikipedia.org/wiki/Intellivision"
+bio = "Mattel's console reached its first shop, in Fresno, California, in December 1979 and the rest of the United States by the middle of 1980, at a list price of US$275. Its controller has a 16-direction disc, side buttons and a 12-key keypad that each game covered with its own printed overlay. More than 3.75 million were sold by 1983, and it stayed on sale in one form or another until 1990."
+fact = "Its best seller was a card game: Las Vegas Poker & Blackjack, at 1.939 million copies."
+
+[[stats]]
+label = "Released"
+value = "1979"
+bar = 1979
+
+[[stats]]
+label = "Launch price"
+value = "US$275"
+bar = 275
+
+[[stats]]
+label = "Sold"
+value = "over 3.75 million"
+bar = 3.75
+
+[[stats]]
+label = "Processor"
+value = "GI CP1610, 2 MHz clock"
+bar = 2
+
+[[stats]]
+label = "Memory"
+value = "1,456 bytes"
+bar = 1.456
+
+[[stats]]
+label = "Screen"
+value = "159 × 96, 16 colours"
+bar = 15264

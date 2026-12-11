@@ -268,6 +268,9 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => None,
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
     }
 }
 
@@ -328,6 +331,9 @@ pub fn slot(console: Console) -> Slot {
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => Slot::Two,
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
     }
 }
 
@@ -495,6 +501,9 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => (GBA_CART_W, GBA_CART_H),
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
     }
 }
@@ -507,6 +516,9 @@ pub fn box_size(console: Console) -> (usize, usize) {
         Console::Nes => NES_BOX,
         Console::MegaDrive
         | Console::Sega32x
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
         | Console::Pico
         | Console::GameGear
         | Console::MasterSystem
@@ -1182,6 +1194,9 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => printed_gba(game, fonts, sw, sh, cover),
+        | Console::ColecoVision
+        | Console::Intellivision
+        | Console::Vectrex
     });
     img.blit(&sticker, full(&sticker), frame.sticker, false);
     img.blit(

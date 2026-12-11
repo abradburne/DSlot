@@ -16,6 +16,9 @@
 | Virtual Boy / VB | `VB` | `.vb`, `.vboy`, `.zip` | `nibcase-beetle-vb` |
 | Pokémon Mini / PMini | `POKEMINI` | `.min`, `.zip` | `nibcase-pokemini` (the console's `bios.min` in `BIOS/` is optional) |
 | Supervision / SV | `SUPERVISION` | `.sv`, `.bin`, `.zip` | `nibcase-potator` |
+| ColecoVision / Coleco | `COLECO` | `.col`, `.rom`, `.bin`, `.zip` | `nibcase-gearcoleco` (needs `colecovision.rom` in `BIOS/`) |
+| Intellivision / INTV | `INTV` | `.int`, `.bin`, `.rom`, `.zip` | `nibcase-freeintv` (needs `exec.bin` and `grom.bin`, both, in `BIOS/`) |
+| Vectrex / Vectrex | `VECTREX` | `.vec`, `.gam`, `.bin`, `.zip` | `nibcase-vecx` (no BIOS; the core is non-commercial) |
 
 Put games in `Roms/<folder>` on either card, and BIOS files in `BIOS/` at the top of either card.
 Names come from the files, less what is in brackets; box art goes in `Imgs/` as for every
@@ -48,4 +51,6 @@ System's, PC Engine's, Neo Geo Pocket's, WonderSwan's, Virtual Boy's, Pokémon M
 Supervision's carts have no shells drawn. Their pages
 System's, PC Engine's, Atari 2600's and 7800's, Neo Geo Pocket's and WonderSwan's carts have no shells drawn. Their pages
 show boxes, so the Carts view shows the cover grid instead; the lists work as everywhere else.
+The ColecoVision's, Intellivision's and Vectrex's carts have no shells drawn either. A `.rom`,
+`.bin` or `.gam` is theirs only in their own folders; a `.col`, `.int` or `.vec` anywhere.
 A system's page appears once an emulator describing it is installed and it has games on a card.
