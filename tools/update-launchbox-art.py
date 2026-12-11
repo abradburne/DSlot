@@ -34,6 +34,7 @@ PLATFORMS: dict[str, tuple[str, tuple[str, ...]]] = {
     "Nintendo Famicom Disk System": ("fds", ("Cart - Front", "Disc")),
     "Nintendo Virtual Boy": ("vb", ("Cart - Front",)),
     "Nintendo Pokemon Mini": ("pokemini", ("Cart - Front",)),
+    "Nintendo 64": ("n64", ("Cart - Front",)),
     "Sega Genesis": ("md", ("Cart - Front",)),
     "Sega CD": ("mcd", ("Disc",)),
     "Sega 32X": ("32x", ("Cart - Front",)),

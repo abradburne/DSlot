@@ -44,6 +44,12 @@
   tracks aren't listed as games; games are drawn as discs; a system card with its photo, and
   LaunchBox's disc and box art. `dc_boot.bin` is optional, named in the folder's README.
 
+
+- **Nintendo 64**: a page for its carts, `Roms/N64` (`.z64`, `.n64`, `.v64`, or a `.zip` of
+  one), played by nibcase with `nibcase-mupen64plus-next`. No shell is drawn for its carts
+  yet, so the page shows boxes (landscape, as a Super Nintendo's). Box art from LaunchBox's
+  index (610 games) and libretro's thumbnails, and a system card with Evan Amos's photo.
+
 ## 1.0.0-beta3
 
 - **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the

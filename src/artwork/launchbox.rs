@@ -163,6 +163,7 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::Fds => "fds",
         Console::VirtualBoy => "vb",
         Console::PokemonMini => "pokemini",
+        Console::N64 => "n64",
         Console::MegaDrive => "md",
         Console::MegaCd => "mcd",
         Console::Sega32x => "32x",
