@@ -176,14 +176,11 @@ const RETRO_EDITOR: &str = "Photo: RetroEditor, CC BY 4.0, cropped (Wikimedia Co
 const MUBAND: &str = "Photo: Muband, CC BY-SA 3.0 (Wikimedia Commons)";
 const SESU_PRIME: &str = "Photo: Sesu Prime, CC BY-SA 3.0, background removed (Wikimedia Commons)";
 
-const PHOTOS: [(Console, Photo); 27] = [
 const EVAN_AMOS_BY_SA: &str = "Photo: Evan Amos, CC BY-SA 3.0 (Wikimedia Commons)";
 
-const PHOTOS: [(Console, Photo); 25] = [
 const EVAN_AMOS_SA: &str = "Photo: Evan Amos, CC BY-SA 3.0 (Wikimedia Commons)";
 
-const PHOTOS: [(Console, Photo); 25] = [
-const PHOTOS: [(Console, Photo); 23] = [
+const PHOTOS: [(Console, Photo); 34] = [
     (Console::Ds, photo!("ds", EVAN_AMOS)),
     (Console::Gba, photo!("gba", EVAN_AMOS)),
     (Console::Gb, photo!("gb", EVAN_AMOS)),

@@ -477,10 +477,7 @@ impl Service {
                             | Console::PcEngineCd
                             | Console::PcFx
                             | Console::NeoGeoCd => Folder::Labels,
-                            Console::PlayStation
-                            | Console::MegaCd
-                            | Console::PcEngineCd
-                            | Console::Dreamcast => Folder::Labels,
+                            Console::Dreamcast => Folder::Labels,
                             _ => Folder::Carts,
                         };
                         return Ok(Some((img, folder, "LaunchBox · media".into())));

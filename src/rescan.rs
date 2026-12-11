@@ -258,7 +258,8 @@ impl Notify {
         };
         let gone = IN_DELETE_SELF | IN_MOVE_SELF;
         let mut roots: Vec<(PathBuf, bool)> = Vec::new();
-        let mut present: [Vec<PathBuf>; Console::COUNT] = Default::default();
+        let mut present: [Vec<PathBuf>; Console::COUNT] =
+            std::array::from_fn(|_| Default::default());
         for console in Console::ALL {
             for dir in &folders.searched[console as usize] {
                 let Some(root) = dir.parent() else { continue };
@@ -406,7 +407,8 @@ mod tests {
         let dir = TempDir::new("rescan");
         let gba = dir.path().join("Roms/GBA");
         fs::create_dir_all(&gba).unwrap();
-        let mut searched: [Vec<PathBuf>; Console::COUNT] = Default::default();
+        let mut searched: [Vec<PathBuf>; Console::COUNT] =
+            std::array::from_fn(|_| Default::default());
         searched[Console::Gba as usize] = vec![gba.clone()];
         let rescan = Rescan::start(Folders {
             searched,
@@ -433,7 +435,8 @@ mod tests {
         let dir = TempDir::new("rescan-shared");
         let gba = dir.path().join("Roms/GBA");
         fs::create_dir_all(&gba).unwrap();
-        let mut searched: [Vec<PathBuf>; Console::COUNT] = Default::default();
+        let mut searched: [Vec<PathBuf>; Console::COUNT] =
+            std::array::from_fn(|_| Default::default());
         searched[Console::Gba as usize] = vec![gba.clone()];
         searched[Console::GbaDs as usize] = vec![gba.clone()];
         let rescan = Rescan::start(Folders {
@@ -461,7 +464,8 @@ mod tests {
         let gba = dir.path().join("Roms/GBA");
         fs::create_dir_all(&gba).unwrap();
         fs::write(gba.join("Moth & Lamp (Europe).gba"), [0u8; 512]).unwrap();
-        let mut searched: [Vec<PathBuf>; Console::COUNT] = Default::default();
+        let mut searched: [Vec<PathBuf>; Console::COUNT] =
+            std::array::from_fn(|_| Default::default());
         searched[Console::Gba as usize] = vec![gba];
         let rescan = Rescan::start(Folders {
             searched,

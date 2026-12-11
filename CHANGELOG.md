@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **Virtual Boy, Pokémon Mini and Watara Supervision pages**, for nibcase's Beetle VB, PokeMini
-  and Potator cores: `Roms/VB` (`.vb`, `.vboy`), `Roms/POKEMINI` (`.min`) and
+  and Potator cores: `Roms/VB` (`.vb`, `.vboy`), `Roms/POKE` (`.min`) and
   `Roms/SUPERVISION` (`.sv`, and `.bin` there; a `.bin` anywhere else stays a Mega Drive
   cart), zipped or not. Each has a system card with its photo, and its artwork index; their
   pages show boxes (no carts drawn). The Pokémon Mini's `bios.min` is optional, and its folder's
@@ -39,7 +39,7 @@
   outside these folders is whose it was.
 
 
-- **Dreamcast**: a page for discs in `Roms/DC` (`.chd`, `.gdi`, `.cue`, `.cdi`, or an `.m3u` of
+- **Dreamcast**: a page for discs in `Roms/DREAMCAST` (`.chd`, `.gdi`, `.cue`, `.cdi`, or an `.m3u` of
   a game's discs), played by nibcase with the Flycast core (`nibcase-flycast`). A `.gdi`'s
   tracks aren't listed as games; games are drawn as discs; a system card with its photo, and
   LaunchBox's disc and box art. `dc_boot.bin` is optional, named in the folder's README.

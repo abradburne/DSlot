@@ -40,7 +40,7 @@ pub enum Console {
     Fds,
     /// Nintendo's Virtual Boy, from `Roms/VB`: `.vb` and `.vboy` carts. No carts drawn.
     VirtualBoy,
-    /// Nintendo's Pokémon Mini, from `Roms/POKEMINI`: `.min` carts. No carts drawn.
+    /// Nintendo's Pokémon Mini, from `Roms/POKE`: `.min` carts. No carts drawn.
     PokemonMini,
     MegaDrive,
     /// Sega's Mega-CD (Sega CD)'s discs, from `Roms/SEGACD`: no carts.
@@ -59,7 +59,7 @@ pub enum Console {
     MasterSystem,
     Sg1000,
     GameGear,
-    /// Sega's Dreamcast's discs (GD-ROMs, and CDs), from `Roms/DC`: no carts.
+    /// Sega's Dreamcast's discs (GD-ROMs, and CDs), from `Roms/DREAMCAST`: no carts.
     Dreamcast,
     PcEngine,
     /// The PC Engine CD's discs: no carts.
@@ -300,7 +300,7 @@ impl Console {
             Console::Nes => "FC",
             Console::Fds => "FDS",
             Console::VirtualBoy => "VB",
-            Console::PokemonMini => "POKEMINI",
+            Console::PokemonMini => "POKE",
             Console::MegaDrive => "MD",
             Console::MegaCd => "SEGACD",
             Console::Sega32x => "32X",
@@ -319,7 +319,7 @@ impl Console {
             Console::Psp => "PSP",
             Console::Atari2600 => "A2600",
             Console::Atari7800 => "A7800",
-            Console::Dreamcast => "DC",
+            Console::Dreamcast => "DREAMCAST",
             Console::Lynx => "LYNX",
             Console::NeoGeoPocket => "NGP",
             Console::NeoGeoCd => "NEOCD",
@@ -1261,8 +1261,8 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::WonderSwan
         | Console::VirtualBoy
         | Console::PokemonMini
-        | Console::Supervision => (String::new(), vec![tidy(stem)], None),
-        | Console::NeoGeoCd
+        | Console::Supervision
+        | Console::NeoGeoCd => (String::new(), vec![tidy(stem)], None),
         // A set's name says little (`mslug`): its emulator's list names it (`name_from_lists`).
         Console::Arcade => (String::new(), vec![stem.to_owned()], None),
         // An app says nothing about itself in a header: its app.toml has been read, and a
@@ -2279,7 +2279,7 @@ mod tests {
             .map(|g| g.name())
             .collect();
         assert_eq!(folders, ["Night Shift (USA)"]);
-        assert_eq!(Console::from_folder("DC"), Some(Console::Dreamcast));
+        assert_eq!(Console::from_folder("DREAMCAST"), Some(Console::Dreamcast));
         let console = |p: &Path| read_one(p).map(|g| g.console);
         assert_eq!(
             console(&dc.join("Kite Fighters (Japan).chd")),
@@ -2349,8 +2349,8 @@ mod tests {
             ("VB", "Wario Land.vb", Console::VirtualBoy),
             ("VB", "Red Alarm.vboy", Console::VirtualBoy),
             ("VB", "Teleroboxer.zip", Console::VirtualBoy),
-            ("POKEMINI", "Party Mini.min", Console::PokemonMini),
-            ("POKEMINI", "Puzzle Collection.zip", Console::PokemonMini),
+            ("POKE", "Party Mini.min", Console::PokemonMini),
+            ("POKE", "Puzzle Collection.zip", Console::PokemonMini),
             ("SUPERVISION", "Crystball.sv", Console::Supervision),
             ("SUPERVISION", "Hash Blocks.bin", Console::Supervision),
             ("SUPERVISION", "Carrier.zip", Console::Supervision),

@@ -269,10 +269,9 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => None,
-        | Console::ColecoVision
+        Console::ColecoVision
         | Console::Intellivision
         | Console::Vectrex
-        | Console::Pico
         | Console::SuperGrafx
         | Console::PcFx
         | Console::NeoGeoCd => None,
@@ -337,10 +336,9 @@ pub fn slot(console: Console) -> Slot {
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => Slot::Two,
-        | Console::ColecoVision
+        Console::ColecoVision
         | Console::Intellivision
         | Console::Vectrex
-        | Console::Pico
         | Console::SuperGrafx
         | Console::PcFx
         | Console::NeoGeoCd => Slot::Two,
@@ -421,7 +419,7 @@ impl Shell {
     /// on drawing a shell before frame 0.
     pub fn load() -> Shell {
         Shell {
-            frames: Default::default(),
+            frames: std::array::from_fn(|_| Default::default()),
             famicom: OnceLock::new(),
             styled: Mutex::default(),
         }
@@ -499,11 +497,7 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::MegaCd
         | Console::PcFx
         | Console::NeoGeoCd => disc::SIZE,
-        Console::PlayStation
-        | Console::Psp
-        | Console::PcEngineCd
-        | Console::MegaCd
-        | Console::Dreamcast => disc::SIZE,
+        Console::Dreamcast => disc::SIZE,
         // A page without carts is a grid or a list: their size is asked for, never drawn.
         Console::GameWatch
         | Console::Apps
@@ -521,11 +515,9 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => (GBA_CART_W, GBA_CART_H),
-        | Console::ColecoVision
-        | Console::Intellivision
-        | Console::Vectrex
-        | Console::Pico
-        | Console::SuperGrafx => (GBA_CART_W, GBA_CART_H),
+        Console::ColecoVision | Console::Intellivision | Console::Vectrex | Console::SuperGrafx => {
+            (GBA_CART_W, GBA_CART_H)
+        }
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
     }
 }
@@ -570,10 +562,7 @@ pub fn box_size(console: Console) -> (usize, usize) {
         | Console::PokemonMini
         | Console::Supervision
         | Console::Arcade => GBA_BOX,
-        | Console::Arcade
-        | Console::SuperGrafx
-        | Console::PcFx
-        | Console::NeoGeoCd => GBA_BOX,
+        Console::SuperGrafx | Console::PcFx | Console::NeoGeoCd => GBA_BOX,
         Console::Psp => PSP_BOX,
     }
 }
@@ -1222,10 +1211,9 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => printed_gba(game, fonts, sw, sh, cover),
-        | Console::ColecoVision
+        Console::ColecoVision
         | Console::Intellivision
         | Console::Vectrex
-        | Console::Pico
         | Console::SuperGrafx
         | Console::PcFx
         | Console::NeoGeoCd => printed_gba(game, fonts, sw, sh, cover),

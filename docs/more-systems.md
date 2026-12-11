@@ -13,12 +13,12 @@
 | PlayStation Portable / PSP | `PSP` | `.iso`, `.cso`, `.chd`, `.pbp` (never zipped); a download as `<Name>/EBOOT.PBP` | nibcase with the PPSSPP core (no BIOS) |
 | Atari 2600 / 2600 | `A2600` | `.a26`, and `.bin` in this folder (never zipped) | `nibcase-stella` (no BIOS) |
 | Atari 7800 / 7800 | `A7800` | `.a78`, `.zip`, and `.bin` in this folder | `nibcase-prosystem` (no BIOS needed) |
-| Dreamcast / DC | `DC` | `.m3u`, `.chd`, `.gdi`, `.cue`, `.cdi` (never zipped) | `nibcase-flycast` (`dc_boot.bin` in `BIOS/dc/` or `BIOS/` is optional) |
+| Dreamcast / DREAMCAST | `DREAMCAST` | `.m3u`, `.chd`, `.gdi`, `.cue`, `.cdi` (never zipped) | `nibcase-flycast` (`dc_boot.bin` in `BIOS/dc/` or `BIOS/` is optional) |
 | Neo Geo Pocket / NGP | `NGP` | `.ngp`, `.ngc`, `.zip` | `nibcase-beetle-ngp` |
 | Neo Geo CD / NG CD | `NEOCD` | `.cue`, `.chd` (never zipped) | `nibcase-neocd` (needs your console's BIOS in `BIOS/neocd/`) |
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
 | Virtual Boy / VB | `VB` | `.vb`, `.vboy`, `.zip` | `nibcase-beetle-vb` |
-| Pokémon Mini / PMini | `POKEMINI` | `.min`, `.zip` | `nibcase-pokemini` (the console's `bios.min` in `BIOS/` is optional) |
+| Pokémon Mini / PMini | `POKE` | `.min`, `.zip` | `nibcase-pokemini` (the console's `bios.min` in `BIOS/` is optional) |
 | Supervision / SV | `SUPERVISION` | `.sv`, `.bin`, `.zip` | `nibcase-potator` |
 | ColecoVision / Coleco | `COLECO` | `.col`, `.rom`, `.bin`, `.zip` | `nibcase-gearcoleco` (needs `colecovision.rom` in `BIOS/`) |
 | Intellivision / INTV | `INTV` | `.int`, `.bin`, `.rom`, `.zip` | `nibcase-freeintv` (needs `exec.bin` and `grom.bin`, both, in `BIOS/`) |
@@ -49,9 +49,9 @@ The PlayStation's, PC Engine CD's, PC-FX's and Neo Geo CD's games are drawn as d
 A Dreamcast game is a `.chd`, a `.gdi` (a GD-ROM's track list: the `.bin` and `.raw` tracks
 beside it are not shown as games of their own, as a cue sheet's aren't), a `.cue`, a `.cdi`, or
 a playlist of a game's discs. A `.gdi` and a `.cdi` are the Dreamcast's wherever they are; a
-`.chd` or `.cue` is by its folder, `Roms/DC`. A dump that keeps each game in a folder of its own
+`.chd` or `.cue` is by its folder, `Roms/DREAMCAST`. A dump that keeps each game in a folder of its own
 (`<Name>/disc.gdi`) shows as a folder with the game inside, named after the file ("disc"), and
-saves go by that name too, so two such games would share `Saves/DC/disc/`: name the `.gdi`
+saves go by that name too, so two such games would share `Saves/DREAMCAST/disc/`: name the `.gdi`
 after its game, or keep a `.chd` beside the others. The shelf shows no RetroAchievements for a Dreamcast game yet:
 nib-cheevos has no rule for the console.
 

@@ -107,7 +107,7 @@ fn run() -> Result<(), String> {
         swap: std::env::var("DSLOT_SWAP").is_ok_and(|v| v == "1"),
         shot: None,
         press: Vec::new(),
-        searched: Default::default(),
+        searched: std::array::from_fn(|_| Default::default()),
         outputs: std::sync::Mutex::new(None),
         last_frame: std::sync::Mutex::new(None),
         update_announcements: Default::default(),
@@ -230,7 +230,8 @@ fn run() -> Result<(), String> {
             shell
         });
         let emulators = Emulators::load(&bg_emulators_dirs);
-        let mut searched: [Vec<PathBuf>; Console::COUNT] = Default::default();
+        let mut searched: [Vec<PathBuf>; Console::COUNT] =
+            std::array::from_fn(|_| Default::default());
         let playable = |c: Console| !on_device || emulators.for_system(c.folder()).next().is_some();
         for console in Console::ALL.into_iter().filter(|&c| playable(c)) {
             searched[console as usize] = bg_roots.iter().map(|r| r.join(console.roms())).collect();

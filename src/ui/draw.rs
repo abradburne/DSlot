@@ -2997,8 +2997,7 @@ fn bar_for(console: Console) -> usize {
         | Console::MegaCd
         | Console::PcFx
         | Console::NeoGeoCd => 2,
-        | Console::MegaCd
-        | Console::Dreamcast => 2,
+        Console::Dreamcast => 2,
         Console::Gba
         | Console::GbaDs
         | Console::Snes
@@ -3021,11 +3020,9 @@ fn bar_for(console: Console) -> usize {
         | Console::Pico
         | Console::Atari2600
         | Console::Atari7800 => 1,
-        | Console::ColecoVision
-        | Console::Intellivision
-        | Console::Vectrex
-        | Console::Pico
-        | Console::SuperGrafx => 1,
+        Console::ColecoVision | Console::Intellivision | Console::Vectrex | Console::SuperGrafx => {
+            1
+        }
     }
 }
 
