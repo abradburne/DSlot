@@ -263,6 +263,7 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Pico8
+        | Console::Tic80
         | Console::Arcade
         | Console::MegaCd
         | Console::Pico => None,
@@ -318,6 +319,7 @@ pub fn slot(console: Console) -> Slot {
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Pico8
+        | Console::Tic80
         | Console::Arcade
         | Console::MegaCd
         | Console::Sega32x
@@ -483,6 +485,7 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Pico8
+        | Console::Tic80
         | Console::Arcade
         | Console::Pico => (GBA_CART_W, GBA_CART_H),
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
@@ -504,7 +507,8 @@ pub fn box_size(console: Console) -> (usize, usize) {
         Console::Fds => NES_BOX,
         Console::Lynx => LYNX_BOX,
         // A Game & Watch box shows the unit, landscape, about as wide as a Wide Screen one.
-        Console::GameWatch | Console::Ports => GW_BOX,
+        // A TIC-80 cart's cover is its screen, 240 x 136: landscape too.
+        Console::GameWatch | Console::Ports | Console::Tic80 => GW_BOX,
         // GB and GBC boxes are card and about square too, as the PC Engine's, the Neo Geo
         // Pocket's and the WonderSwan's are near enough; a CD's case is square. A PSP's case is
         // tall.
@@ -1161,6 +1165,7 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Pico8
+        | Console::Tic80
         | Console::Arcade
         | Console::MegaCd
         | Console::Pico => printed_gba(game, fonts, sw, sh, cover),

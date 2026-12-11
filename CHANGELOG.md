@@ -10,6 +10,10 @@
   (no carts drawn), and its system card is a fantasy console's: no photo, and only the figures
   its rules give. PICO-8 is not a RetroAchievements console, so the shelf looks nothing up for
   it.
+- **A TIC-80 page**, for nibcase's TIC-80 core (`nibcase-tic80`): `.tic` carts in `Roms/TIC80`,
+  zipped or not. Boxes (no carts drawn), landscape as a cart's cover is; a fantasy computer's
+  system card, with no photo. Artwork comes from libretro's thumbnails (`TIC-80`); there is no
+  LaunchBox index for it.
 
 ## 1.0.0-beta3
 

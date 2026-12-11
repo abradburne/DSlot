@@ -34,7 +34,7 @@ pub struct Stat {
 }
 
 /// The cards, by console: built into DSlot.
-const FILES: [(Console, &str); 26] = [
+const FILES: [(Console, &str); 27] = [
     (Console::Ds, include_str!("../data/systems/ds.toml")),
     (Console::Gba, include_str!("../data/systems/gba.toml")),
     (Console::GbaDs, include_str!("../data/systems/gbads.toml")),
@@ -83,6 +83,7 @@ const FILES: [(Console, &str); 26] = [
         include_str!("../data/systems/gamewatch.toml"),
     ),
     (Console::Pico8, include_str!("../data/systems/pico8.toml")),
+    (Console::Tic80, include_str!("../data/systems/tic80.toml")),
     (Console::Arcade, include_str!("../data/systems/arcade.toml")),
     (Console::MegaCd, include_str!("../data/systems/megacd.toml")),
     (
@@ -207,7 +208,7 @@ mod tests {
             // fantasy console is no machine: only the few figures its rules give.
             if !matches!(
                 console,
-                Console::Ports | Console::Arcade | Console::GbaDs | Console::Pico8
+                Console::Ports | Console::Arcade | Console::GbaDs | Console::Pico8 | Console::Tic80
             ) {
                 assert!(card.stats.len() >= 5, "{console:?}");
             }
@@ -236,7 +237,7 @@ mod tests {
         for (console, _) in FILES.into_iter().filter(|&(c, _)| {
             !matches!(
                 c,
-                Console::Ports | Console::Arcade | Console::GbaDs | Console::Pico8
+                Console::Ports | Console::Arcade | Console::GbaDs | Console::Pico8 | Console::Tic80
             )
         }) {
             let photo = photo(console).unwrap_or_else(|| panic!("{console:?} has no photo"));

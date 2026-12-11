@@ -1,0 +1,17 @@
+# TIC-80: the system card for TIC-80 carts. A fantasy computer: there is no machine, so (as
+# Ports) no photo, and only the figures its own rules give; from
+# https://en.wikipedia.org/wiki/TIC-80 (read 11 December 2026). The bio and fact are DSlot's
+# own words.
+name = "TIC-80"
+maker = "Vadim Grigoruk (Nesbox)"
+source = "https://en.wikipedia.org/wiki/TIC-80"
+bio = "A fantasy computer: a small machine that exists only as a program, with limits chosen to keep games small. Vadim Grigoruk released it in March 2017, free and open source, with editors for code, sprites, maps, sound and music built in. A cart can be written in Lua, JavaScript, Fennel, Wren and several other languages."
+fact = "A cart may use the mouse and the keyboard as well as a gamepad. Here the stick is the mouse; there is no keyboard."
+
+[[stats]]
+label = "Released"
+value = "2017"
+
+[[stats]]
+label = "Screen"
+value = "240 × 136, 16 colours"

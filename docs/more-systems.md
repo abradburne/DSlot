@@ -12,6 +12,7 @@
 | Neo Geo Pocket / NGP | `NGP` | `.ngp`, `.ngc`, `.zip` | `nibcase-beetle-ngp` |
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
 | PICO-8 / PICO-8 | `PICO8` | `.p8.png`, `.p8`, `.zip` | `nibcase-fake08` (FAKE-08, a free reimplementation; no BIOS) |
+| TIC-80 / TIC-80 | `TIC80` | `.tic`, `.zip` | `nibcase-tic80` (no BIOS) |
 
 Put games in `Roms/<folder>` on either card, and BIOS files in `BIOS/` at the top of either card.
 Names come from the files, less what is in brackets; box art goes in `Imgs/` as for every
@@ -44,6 +45,9 @@ screen has that shape. A `.p8` has no picture until you give it one. PICO-8 is a
 console, so its system card has no photo and few figures, and it is played by FAKE-08, a free
 reimplementation (PICO-8 itself is commercial software and no part of it is here). It is not a
 RetroAchievements console.
+
+TIC-80 carts are `.tic` files in `Roms/TIC80`. TIC-80 is a fantasy computer too: its card has
+no photo, and its boxes are landscape, the shape of its screen.
 
 DSlot draws no carts for the other systems yet: a disk is no cart, and the Master
 System's, PC Engine's, Neo Geo Pocket's and WonderSwan's carts have no shells drawn. Their pages
