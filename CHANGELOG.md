@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta4
 
 - **nibkit 0.6.2** (from 0.5.0): nib-cheevos names the new systems' folders, so their games
   have a RetroAchievements hash.
