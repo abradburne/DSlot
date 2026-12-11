@@ -449,6 +449,9 @@ fn saver_frame() -> Duration {
 const REST_AFTER: Duration = Duration::from_secs(3);
 const REST_POLL: Duration = Duration::from_millis(50);
 const REST_STATUS_POLL: Duration = Duration::from_millis(500);
+/// How often the volume and brightness announcements are asked for again while there is no
+/// watch on them.
+const LEVELS_RETRY: Duration = Duration::from_secs(1);
 const REGISTRY_ACTIVE: Duration = Duration::from_secs(2);
 const REGISTRY_REST: Duration = Duration::from_secs(5);
 const REGISTRY_FULL: Duration = Duration::from_secs(60);
@@ -1677,7 +1680,10 @@ fn show(
     // The volume and brightness indicator: what the volume keys set (nibOS announces it), over
     // the top screen for a moment; and whether the last frame drawn had it, so the frame after
     // it has faded is drawn without it.
+    // At boot DSlot is up before the folder the levels are announced in is made (it starts
+    // ahead of systemd-tmpfiles), so a watch that can't be had yet is asked for again.
     let mut levels = nibkit::levels::watch();
+    let mut levels_asked = Instant::now();
     let mut indicator = nibkit::menu::level::Indicator::new();
     let mut level_drawn = false;
     let mut artwork_counts: Option<(Console, crate::artwork::ArtKind, u64, usize, usize)> = None;
@@ -1717,6 +1723,10 @@ fn show(
         let gap = tick.elapsed();
         let dt = gap.as_secs_f32().min(0.05);
         tick = Instant::now();
+        if levels.is_none() && levels_asked.elapsed() >= LEVELS_RETRY {
+            levels_asked = tick;
+            levels = nibkit::levels::watch();
+        }
 
         // The screensaver: nothing else is worked out or drawn while it is on. Anything wakes
         // it (the system having slept too), and does nothing else: the first press is its.
