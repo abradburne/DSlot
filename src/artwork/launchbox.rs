@@ -168,12 +168,16 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::MasterSystem => "sms",
         Console::Sg1000 => "sg",
         Console::GameGear => "gg",
-        Console::PcEngine => "pce",
+        // LaunchBox files the SuperGrafx's few games apart; the index folds them into the PC
+        // Engine's (tools/update-launchbox-art.py).
+        Console::PcEngine | Console::SuperGrafx => "pce",
         Console::PcEngineCd => "pcecd",
+        Console::PcFx => "pcfx",
         Console::PlayStation => "ps",
         Console::Psp => "psp",
         Console::Lynx => "lynx",
         Console::NeoGeoPocket => "ngp",
+        Console::NeoGeoCd => "neocd",
         Console::WonderSwan => "ws",
         Console::GameWatch => "gw",
         Console::Arcade => "arcade",

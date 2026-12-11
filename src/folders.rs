@@ -115,6 +115,7 @@ fn bios(console: Console) -> (&'static [&'static str], &'static [&'static str]) 
         // One a region: the US, Europe and Japan's (PicoDrive's names).
         Console::MegaCd => (&["bios_CD_U.bin", "bios_CD_E.bin", "bios_CD_J.bin"], &[]),
         Console::PlayStation => (&[], &["scph5501.bin", "scph1001.bin", "scph7001.bin"]),
+        Console::PcFx => (&["pcfx.rom"], &[]),
         _ => (&[], &[]),
     }
 }
@@ -145,6 +146,14 @@ pub fn readme(system: &str) -> String {
         files.join(", ")
     );
     match bios(console) {
+        // NeoCD looks in a folder of its own, and knows a BIOS by its contents.
+        _ if console == Console::NeoGeoCd => {
+            text += &format!(
+                "BIOS: {name} needs your console's BIOS (neocd_z.rom, neocd_f.rom or \
+                 neocd_t.rom; any name will do) in a folder named neocd in the BIOS folder at \
+                 the card's root: BIOS/neocd/ (your own copy).\n"
+            )
+        }
         ([need], _) => {
             text += &format!(
             "BIOS: {name} needs {need} in the BIOS folder at the card's root (your own copy).\n"

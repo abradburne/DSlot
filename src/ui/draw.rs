@@ -2870,9 +2870,12 @@ pub(crate) fn console_colour(console: Console) -> Color {
         Console::Sg1000 => Color::RGB(120, 44, 44),
         Console::PcEngine => Color::RGB(96, 98, 104),
         Console::PcEngineCd => Color::RGB(64, 72, 96),
+        Console::SuperGrafx => Color::RGB(58, 60, 70),
+        Console::PcFx => Color::RGB(132, 128, 118),
         Console::PlayStation => Color::RGB(110, 112, 122),
         Console::Psp => Color::RGB(42, 44, 52),
         Console::NeoGeoPocket => Color::RGB(40, 70, 120),
+        Console::NeoGeoCd => Color::RGB(30, 32, 40),
         Console::WonderSwan => Color::RGB(80, 100, 120),
         Console::Arcade => Color::RGB(120, 40, 60),
         Console::Ports => Color::RGB(150, 70, 48),
@@ -2982,7 +2985,9 @@ fn bar_for(console: Console) -> usize {
         | Console::PlayStation
         | Console::Psp
         | Console::PcEngineCd
-        | Console::MegaCd => 2,
+        | Console::MegaCd
+        | Console::PcFx
+        | Console::NeoGeoCd => 2,
         Console::Gba
         | Console::GbaDs
         | Console::Snes
@@ -2999,7 +3004,8 @@ fn bar_for(console: Console) -> usize {
         | Console::WonderSwan
         | Console::Arcade
         | Console::Sega32x
-        | Console::Pico => 1,
+        | Console::Pico
+        | Console::SuperGrafx => 1,
     }
 }
 

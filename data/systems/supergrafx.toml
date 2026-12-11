@@ -1,0 +1,38 @@
+# PC Engine SuperGrafx: the system card's facts, from
+# https://en.wikipedia.org/wiki/PC_Engine_SuperGrafx (read 11 December 2026). The bio and fun fact
+# are DSlot's own words. Its sales have no bar: fewer than any other card's, they are given as
+# the source gives them.
+name = "PC Engine SuperGrafx"
+maker = "NEC"
+source = "https://en.wikipedia.org/wiki/PC_Engine_SuperGrafx"
+bio = "NEC's upgraded PC Engine went on sale in Japan on 8 December 1989, months ahead of plan. A second video chip gave it two scrolling backgrounds and twice the sprites, and it had four times the PC Engine's work RAM; it plays ordinary HuCards too. Only a handful of games used the extra hardware."
+fact = "Its own HuCards' labels are printed the other way up from the PC Engine's, so an ordinary card reads upside down in a SuperGrafx."
+
+[[stats]]
+label = "Released"
+value = "1989"
+bar = 1989
+
+[[stats]]
+label = "Sold"
+value = "75,000"
+
+[[stats]]
+label = "Processor"
+value = "7.16 MHz HuC6280A"
+bar = 7.16
+
+[[stats]]
+label = "Memory"
+value = "32 KB + 128 KB video"
+bar = 32
+
+[[stats]]
+label = "Screen"
+value = "Up to 565 × 242, 512 colours"
+bar = 136730
+
+[[stats]]
+label = "Games"
+value = "6 of its own"
+bar = 6

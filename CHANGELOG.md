@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **SuperGrafx, PC-FX and Neo Geo CD**: three pages, played by nibcase with
+  `nibcase-beetle-supergrafx`, `nibcase-beetle-pcfx` and `nibcase-neocd`. SuperGrafx HuCards
+  (`.sgx`, or `.pce` there, zipped or not) in `Roms/SGFX`: boxes alone, as the PC Engine's. PC-FX
+  discs (`.cue`, `.chd`, `.m3u`) in `Roms/PCFX` and Neo Geo CD discs (`.cue`, `.chd`) in
+  `Roms/NEOCD`, known by their folders and drawn as discs, a cue sheet's tracks and a playlist's
+  discs not shown; their folders' READMEs name the BIOS each needs (`pcfx.rom`; the Neo Geo
+  CD's in `BIOS/neocd/`). Box art from libretro's thumbnails, and a system card each (the
+  SuperGrafx's and PC-FX's photos by Evan Amos, CC BY-SA 3.0). A `.pce`, `.cue` or `.chd`
+  outside these folders is whose it was.
+
 ## 1.0.0-beta3
 
 - **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the
