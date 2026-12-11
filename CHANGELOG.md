@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **nibkit 0.6.2** (from 0.5.0): nib-cheevos names the new systems' folders, so their games
+  have a RetroAchievements hash.
 - **Virtual Boy, Pokémon Mini and Watara Supervision pages**, for nibcase's Beetle VB, PokeMini
   and Potator cores: `Roms/VB` (`.vb`, `.vboy`), `Roms/POKE` (`.min`) and
   `Roms/SUPERVISION` (`.sv`, and `.bin` there; a `.bin` anywhere else stays a Mega Drive
