@@ -97,7 +97,7 @@ pub fn thumbnail_system(console: Console) -> Option<&'static str> {
         Console::WonderSwan => "Bandai - WonderSwan",
         Console::GameWatch => "Handheld Electronic Game",
         Console::Arcade => "FBNeo - Arcade Games",
-        Console::Ports | Console::Apps => return None,
+        Console::Ports | Console::Apps | Console::Pico8 => return None,
     })
 }
 

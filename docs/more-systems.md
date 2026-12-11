@@ -11,6 +11,7 @@
 | PlayStation Portable / PSP | `PSP` | `.iso`, `.cso`, `.chd`, `.pbp` (never zipped); a download as `<Name>/EBOOT.PBP` | nibcase with the PPSSPP core (no BIOS) |
 | Neo Geo Pocket / NGP | `NGP` | `.ngp`, `.ngc`, `.zip` | `nibcase-beetle-ngp` |
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
+| PICO-8 / PICO-8 | `PICO8` | `.p8.png`, `.p8`, `.zip` | `nibcase-fake08` (FAKE-08, a free reimplementation; no BIOS) |
 
 Put games in `Roms/<folder>` on either card, and BIOS files in `BIOS/` at the top of either card.
 Names come from the files, less what is in brackets; box art goes in `Imgs/` as for every
@@ -32,6 +33,17 @@ art (`Imgs/`) or a label (`Labels/`). The PSP's are drawn as UMDs, to a UMD's pr
 seen through the milky shell, a white "UMD" cap on the hub, the shell's notch at the bottom
 right and its yellow arrow at the top left. Their boxes on the top screen are a UMD keep case's
 shape, 104 x 177 mm, tall and narrow.
+
+A PICO-8 cart is a `.p8.png` (the cartridge's picture, 160 x 205, with the game hidden in its
+pixels) or a `.p8` (text), zipped or not, in `Roms/PICO8`; `Roms/PICO` is Sega's Pico. Only a
+`.png` whose name ends `.p8.png` is a game: a screenshot or box art left among the carts is
+passed over. A cart is named without `.p8.png` or `.p8` (`Celeste.p8.png` is "Celeste"), so its
+saves are `Saves/PICO8/Celeste/` and its own box art would be `Imgs/Celeste.png`. Without one,
+a `.p8.png` is its own box art: the picture is the cartridge's label, and its box on the top
+screen has that shape. A `.p8` has no picture until you give it one. PICO-8 is a fantasy
+console, so its system card has no photo and few figures, and it is played by FAKE-08, a free
+reimplementation (PICO-8 itself is commercial software and no part of it is here). It is not a
+RetroAchievements console.
 
 DSlot draws no carts for the other systems yet: a disk is no cart, and the Master
 System's, PC Engine's, Neo Geo Pocket's and WonderSwan's carts have no shells drawn. Their pages

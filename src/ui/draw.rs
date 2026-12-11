@@ -2874,6 +2874,7 @@ pub(crate) fn console_colour(console: Console) -> Color {
         Console::Psp => Color::RGB(42, 44, 52),
         Console::NeoGeoPocket => Color::RGB(40, 70, 120),
         Console::WonderSwan => Color::RGB(80, 100, 120),
+        Console::Pico8 => Color::RGB(126, 37, 83),
         Console::Arcade => Color::RGB(120, 40, 60),
         Console::Ports => Color::RGB(150, 70, 48),
         Console::Apps => Color::RGB(46, 88, 90),
@@ -2997,6 +2998,7 @@ fn bar_for(console: Console) -> usize {
         | Console::PcEngine
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::Pico8
         | Console::Arcade
         | Console::Sega32x
         | Console::Pico => 1,

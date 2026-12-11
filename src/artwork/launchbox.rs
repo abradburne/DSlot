@@ -177,7 +177,7 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::WonderSwan => "ws",
         Console::GameWatch => "gw",
         Console::Arcade => "arcade",
-        Console::Ports | Console::Apps => return None,
+        Console::Ports | Console::Apps | Console::Pico8 => return None,
     })
 }
 

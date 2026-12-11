@@ -62,6 +62,10 @@ pub enum Console {
     WonderSwan,
     /// Nintendo's Game & Watch units: no carts, the unit is the game.
     GameWatch,
+    /// PICO-8 carts, from `Roms/PICO8` (`PICO` is Sega's Pico): `.p8.png`, a picture of the
+    /// cartridge with the game in its pixels, which is also its box art, and `.p8` text carts.
+    /// A `.png` that isn't a `.p8.png` is a picture, not a game. No carts drawn.
+    Pico8,
     /// Arcade boards (Neo Geo, CPS and the others): each game a MAME-style set, a `.zip` or
     /// `.7z` named by the set (`mslug.zip`), named on the shelf by its emulator's list
     /// (`[games]`). No carts; a board's BIOS set (`neogeo.zip`) is no game and isn't shown.
@@ -179,7 +183,7 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 25] = [
+    pub const ALL: [Console; 26] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -203,11 +207,12 @@ impl Console {
         Console::NeoGeoPocket,
         Console::WonderSwan,
         Console::GameWatch,
+        Console::Pico8,
         Console::Arcade,
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 26] = [
+    pub const PAGES: [Console; 27] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -231,6 +236,7 @@ impl Console {
         Console::NeoGeoPocket,
         Console::WonderSwan,
         Console::GameWatch,
+        Console::Pico8,
         Console::Arcade,
         Console::Ports,
         Console::Apps,
@@ -264,6 +270,7 @@ impl Console {
             Console::NeoGeoPocket => "NGP",
             Console::WonderSwan => "WS",
             Console::GameWatch => "GW",
+            Console::Pico8 => "PICO8",
             Console::Arcade => "ARCADE",
             Console::Ports => "PORTS",
             Console::Apps => "APPS",
@@ -305,6 +312,7 @@ impl Console {
             Console::NeoGeoPocket => "Neo Geo Pocket",
             Console::WonderSwan => "WonderSwan",
             Console::GameWatch => "Game & Watch",
+            Console::Pico8 => "PICO-8",
             Console::Arcade => "Arcade",
             Console::Ports => "Ports",
             Console::Apps => "Apps",
@@ -337,6 +345,7 @@ impl Console {
             Console::NeoGeoPocket => "NGP",
             Console::WonderSwan => "WS",
             Console::GameWatch => "G&W",
+            Console::Pico8 => "PICO-8",
             Console::Arcade => "Arcade",
             Console::Ports => "Ports",
             Console::Apps => "Apps",
@@ -369,6 +378,7 @@ impl Console {
             Console::NeoGeoPocket => "neogeopocket",
             Console::WonderSwan => "wonderswan",
             Console::GameWatch => "gamewatch",
+            Console::Pico8 => "pico8",
             Console::Arcade => "arcade",
             Console::Ports => "ports",
             Console::Apps => "apps",
@@ -410,6 +420,7 @@ impl Console {
             Console::NeoGeoPocket => "ngp",
             Console::WonderSwan => "ws",
             Console::GameWatch => "mgw",
+            Console::Pico8 => "p8",
             Console::Arcade => "zip",
             Console::Ports => "sh",
             // Apps are folders, not ROM files: never scanned for.
@@ -452,6 +463,8 @@ impl Console {
             Console::Ports => &["sh"],
             // A unit as a MAME set, zipped or 7-Zipped, as well as converted (.mgw).
             Console::GameWatch => &["mgw", "zip", "7z"],
+            // A `.png` only as `.p8.png` ([`is_p8_png`]): the scan passes other pictures over.
+            Console::Pico8 => &["p8", "png", "zip"],
             // A set is its archive, zipped or 7-Zipped.
             Console::Arcade => &["zip", "7z"],
             Console::Apps => &[],
@@ -484,6 +497,7 @@ impl Console {
             Console::NeoGeoPocket => "neogeopocket.bin",
             Console::WonderSwan => "wonderswan.bin",
             Console::GameWatch => "gamewatch.bin",
+            Console::Pico8 => "pico8.bin",
             Console::Arcade => "arcade.bin",
             Console::Ports => "ports.bin",
             Console::Apps => "apps.bin",
@@ -516,6 +530,7 @@ impl Console {
             Console::NeoGeoPocket => "",
             Console::WonderSwan => "",
             Console::GameWatch => "",
+            Console::Pico8 => "",
             Console::Arcade => "",
             Console::Ports => "",
             Console::Apps => "",
@@ -603,15 +618,19 @@ impl Game {
         }
         let file = format!("{}.png", self.stem);
         let own = self.dir().join(folder).join(&file);
-        if self.sub.is_empty() || self.folder {
-            return own;
-        }
         let top = self.root_dir().join(folder).join(&file);
-        if !own.is_file() && top.is_file() {
-            top
-        } else {
+        let found = if self.sub.is_empty() || self.folder || own.is_file() || !top.is_file() {
             own
+        } else {
+            top
+        };
+        // A PICO-8 picture cart is its own box art (the PNG is the cartridge's label), unless
+        // the player put a picture of their own in `Imgs/`.
+        let cart = folder == "Imgs" && self.console == Console::Pico8 && !self.folder;
+        if cart && is_p8_png(&self.path) && !found.is_file() {
+            return self.path.clone();
         }
+        found
     }
 
     /// The console's folder (`Roms/GB`), for a game in a folder of games as well.
@@ -697,7 +716,7 @@ pub fn scan(console: Console, dirs: &[PathBuf], known: &Path) -> Vec<Game> {
                 .and_then(|e| e.to_str())
                 .unwrap_or("")
                 .to_ascii_lowercase();
-            if stem.starts_with('.') || !console.takes(&ext) {
+            if stem.starts_with('.') || !console.takes(&ext) || plain_picture(&path) {
                 continue;
             }
             // A board's BIOS set beside its games is no game of its own.
@@ -931,7 +950,11 @@ pub fn folder_samples(folder: &Game, most: usize) -> Vec<Game> {
                 .and_then(|e| e.to_str())
                 .unwrap_or("")
                 .to_ascii_lowercase();
-            if stem.starts_with('.') || !folder.console.takes(&ext) || !path.is_file() {
+            if stem.starts_with('.')
+                || !folder.console.takes(&ext)
+                || plain_picture(&path)
+                || !path.is_file()
+            {
                 continue;
             }
             let (code, title, icon) = match folder.console == Console::Ds && ext == "zip" {
@@ -1100,6 +1123,7 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::PlayStation
         | Console::Psp
         | Console::NeoGeoPocket
+        | Console::Pico8
         | Console::WonderSwan => (String::new(), vec![tidy(stem)], None),
         // A set's name says little (`mslug`): its emulator's list names it (`name_from_lists`).
         Console::Arcade => (String::new(), vec![stem.to_owned()], None),
@@ -1156,7 +1180,9 @@ pub fn read_one(path: &Path) -> Option<Game> {
                 || (*c == Console::PcEngineCd && rom_ext == "chd")
                 || (*c == Console::Psp && rom_ext == "cso")
         });
+    // A PICO-8 picture cart says `png`: its two extensions together name it.
     let console = Console::from_folder(folder)
+        .or(is_p8_png(path).then_some(Console::Pico8))
         .or(by_ext)
         .unwrap_or(Console::Ds);
     let stem = rom_name(path)?;
@@ -1186,18 +1212,42 @@ pub fn read_one(path: &Path) -> Option<Game> {
     })
 }
 
+/// Whether `path` is a PICO-8 cart saved as a picture, `<name>.p8.png`: the cartridge's label
+/// as a PNG, the game in the low bits of its pixels. Any case.
+pub fn is_p8_png(path: &Path) -> bool {
+    path.file_name()
+        .and_then(|n| n.to_str())
+        .is_some_and(|n| n.len() > 7 && n.to_ascii_lowercase().ends_with(".p8.png"))
+}
+
+/// A `.png` that is no PICO-8 cart: box art or a screenshot left among the carts, never a game.
+fn plain_picture(path: &Path) -> bool {
+    path.extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("png"))
+        && !is_p8_png(path)
+}
+
 /// A ROM's name: its file's without the extension, and without the ROM's own extension under a
-/// zip's (`Tetris DX (World).gbc.zip` is `Tetris DX (World)`). Its artwork and saves go by it.
+/// zip's (`Tetris DX (World).gbc.zip` is `Tetris DX (World)`); a PICO-8 picture cart's without
+/// both of its (`Celeste.p8.png` is `Celeste`, as `Celeste.p8` is, and as nibcase names it).
+/// Its artwork and saves go by it.
 pub fn rom_name(path: &Path) -> Option<String> {
     let stem = path.file_stem()?.to_str()?;
+    if is_p8_png(path) {
+        return Some(stem[..stem.len() - ".p8".len()].to_owned());
+    }
     let zipped = path
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("zip"));
+    if zipped && is_p8_png(Path::new(stem)) {
+        return Some(stem[..stem.len() - ".p8.png".len()].to_owned());
+    }
     let inner = Path::new(stem).extension().and_then(|e| e.to_str());
+    // `png` is a cart's only after `.p8`, which is dealt with above.
     let rom_ext = |e: &str| {
-        Console::ALL
-            .into_iter()
-            .any(|c| e != "zip" && c.takes(&e.to_ascii_lowercase()))
+        Console::ALL.into_iter().any(|c| {
+            e != "zip" && !e.eq_ignore_ascii_case("png") && c.takes(&e.to_ascii_lowercase())
+        })
     };
     Some(match inner {
         Some(e) if zipped && rom_ext(e) => stem[..stem.len() - e.len() - 1].to_owned(),
@@ -2084,6 +2134,52 @@ mod tests {
                 "{file}"
             );
         }
+    }
+
+    /// PICO-8 carts: `.p8` and `.p8.png`, the picture its own box art; other pictures passed
+    /// over. Named without either extension, as nibcase names their saves.
+    #[test]
+    fn pico8_carts_are_p8_and_p8_png() {
+        let dir = TempDir::new("pico8");
+        let at = dir.path().join("PICO8");
+        fs::create_dir_all(at.join("Imgs")).unwrap();
+        for file in [
+            "Celeste.p8.png",
+            "Jelpi (demo).P8.PNG",
+            "Dank Tomb.p8",
+            "screenshot.png",
+            "Imgs/Dank Tomb.png",
+        ] {
+            fs::write(at.join(file), b"fixture").unwrap();
+        }
+        let cache = dir.path().join(Console::Pico8.known());
+        let mut games = scan(Console::Pico8, std::slice::from_ref(&at), &cache);
+        games.sort_by(|a, b| a.stem.cmp(&b.stem));
+        let stems: Vec<&str> = games.iter().map(|g| g.stem.as_str()).collect();
+        assert_eq!(stems, ["Celeste", "Dank Tomb", "Jelpi (demo)"]);
+        assert_eq!(games[2].name(), "Jelpi");
+        // The picture cart is its own art; the text cart's is the player's, in Imgs/.
+        assert_eq!(games[0].art("Imgs"), at.join("Celeste.p8.png"));
+        assert_eq!(games[1].art("Imgs"), at.join("Imgs/Dank Tomb.png"));
+        assert_eq!(games[0].art("Labels"), at.join("Labels/Celeste.png"));
+        // The player's own picture wins.
+        fs::write(at.join("Imgs/Celeste.png"), b"fixture").unwrap();
+        assert_eq!(games[0].art("Imgs"), at.join("Imgs/Celeste.png"));
+        assert_eq!(games[0].key(), "PICO8/Celeste");
+        // Known by their folder (Sega's Pico keeps PICO) or by both extensions together.
+        assert_eq!(Console::from_folder("PICO8"), Some(Console::Pico8));
+        assert_eq!(Console::from_folder("PICO"), Some(Console::Pico));
+        for (file, console) in [("x.p8", Console::Pico8), ("y.p8.png", Console::Pico8)] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            let game = read_one(&dir.path().join(file)).unwrap();
+            assert_eq!((game.console, game.stem.len()), (console, 1), "{file}");
+        }
+        assert_eq!(rom_name(Path::new("a.b.p8.png")).as_deref(), Some("a.b"));
+        assert_eq!(rom_name(Path::new("a.p8.png.zip")).as_deref(), Some("a"));
+        assert_eq!(rom_name(Path::new("a.p8.zip")).as_deref(), Some("a"));
+        assert_eq!(rom_name(Path::new("a.png.zip")).as_deref(), Some("a.png"));
+        assert_eq!(rom_name(Path::new(".p8.png")).as_deref(), Some(".p8"));
+        assert!(!is_p8_png(Path::new("Imgs/Celeste.png")));
     }
 
     #[test]

@@ -42,6 +42,8 @@ const LYNX_BOX: (usize, usize) = (400, 520);
 const GW_BOX: (usize, usize) = (480, 300);
 /// A PSP game's case (a UMD keep case), 104 x 177 mm: tall and narrow, as high as an NES box.
 const PSP_BOX: (usize, usize) = (330, 560);
+/// A PICO-8 cart's picture is 160 x 205, a little taller than it is wide: its box is its shape.
+const PICO8_BOX: (usize, usize) = (436, 560);
 /// A DS case seen from the front, 137 x 125 mm, and the plastic showing around the cover.
 pub const CASE_SIZE: (usize, usize) = (482, 440);
 const CASE_EDGE: usize = 7;
@@ -260,6 +262,7 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::Psp
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::Pico8
         | Console::Arcade
         | Console::MegaCd
         | Console::Pico => None,
@@ -314,6 +317,7 @@ pub fn slot(console: Console) -> Slot {
         | Console::Psp
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::Pico8
         | Console::Arcade
         | Console::MegaCd
         | Console::Sega32x
@@ -478,6 +482,7 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::PcEngine
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::Pico8
         | Console::Arcade
         | Console::Pico => (GBA_CART_W, GBA_CART_H),
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
@@ -515,6 +520,7 @@ pub fn box_size(console: Console) -> (usize, usize) {
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Arcade => GBA_BOX,
+        Console::Pico8 => PICO8_BOX,
         Console::Psp => PSP_BOX,
     }
 }
@@ -1154,6 +1160,7 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::Psp
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::Pico8
         | Console::Arcade
         | Console::MegaCd
         | Console::Pico => printed_gba(game, fonts, sw, sh, cover),

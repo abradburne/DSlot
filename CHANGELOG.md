@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **A PICO-8 page**, for nibcase's FAKE-08 core (`nibcase-fake08`): carts in `Roms/PICO8`
+  (`PICO` stays Sega's Pico), as `.p8.png`, `.p8` or either zipped. A `.p8.png` is the
+  cartridge's picture with the game in its pixels, so it is its own box art until a picture of
+  yours is in `Imgs/`; any other `.png` in the folder is passed over, not listed as a game. A
+  cart is named without `.p8` or `.p8.png`, as nibcase names its saves. The page shows boxes
+  (no carts drawn), and its system card is a fantasy console's: no photo, and only the figures
+  its rules give. PICO-8 is not a RetroAchievements console, so the shelf looks nothing up for
+  it.
+
 ## 1.0.0-beta3
 
 - **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the

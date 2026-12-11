@@ -34,7 +34,7 @@ pub struct Stat {
 }
 
 /// The cards, by console: built into DSlot.
-const FILES: [(Console, &str); 25] = [
+const FILES: [(Console, &str); 26] = [
     (Console::Ds, include_str!("../data/systems/ds.toml")),
     (Console::Gba, include_str!("../data/systems/gba.toml")),
     (Console::GbaDs, include_str!("../data/systems/gbads.toml")),
@@ -82,6 +82,7 @@ const FILES: [(Console, &str); 25] = [
         Console::GameWatch,
         include_str!("../data/systems/gamewatch.toml"),
     ),
+    (Console::Pico8, include_str!("../data/systems/pico8.toml")),
     (Console::Arcade, include_str!("../data/systems/arcade.toml")),
     (Console::MegaCd, include_str!("../data/systems/megacd.toml")),
     (
@@ -202,8 +203,12 @@ mod tests {
             let card = card(console).unwrap_or_else(|| panic!("{console:?}'s card doesn't read"));
             assert!(card.source.starts_with("https://"), "{console:?}");
             assert!(!card.bio.is_empty() && !card.fact.is_empty());
-            // Ports, the arcade's boards and GBA DS aren't one console: no stats to give.
-            if !matches!(console, Console::Ports | Console::Arcade | Console::GbaDs) {
+            // Ports, the arcade's boards and GBA DS aren't one console: no stats to give. A
+            // fantasy console is no machine: only the few figures its rules give.
+            if !matches!(
+                console,
+                Console::Ports | Console::Arcade | Console::GbaDs | Console::Pico8
+            ) {
                 assert!(card.stats.len() >= 5, "{console:?}");
             }
         }
@@ -227,11 +232,13 @@ mod tests {
     #[test]
     fn every_card_has_its_photo() {
         // Ports, the arcade's boards and GBA DS aren't one console: a neutral card, with no
-        // photo.
-        for (console, _) in FILES
-            .into_iter()
-            .filter(|&(c, _)| !matches!(c, Console::Ports | Console::Arcade | Console::GbaDs))
-        {
+        // photo. Nor is there anything to photograph of a fantasy console.
+        for (console, _) in FILES.into_iter().filter(|&(c, _)| {
+            !matches!(
+                c,
+                Console::Ports | Console::Arcade | Console::GbaDs | Console::Pico8
+            )
+        }) {
             let photo = photo(console).unwrap_or_else(|| panic!("{console:?} has no photo"));
             let img = crate::gfx::decode_png(photo.png).expect("a PNG");
             assert!(photo.credit.starts_with("Photo: "));
