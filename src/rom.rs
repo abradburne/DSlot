@@ -498,7 +498,7 @@ impl Console {
             Console::Tic80 => &["tic", "zip"],
             Console::Wasm4 => &["wasm", "zip"],
             // An `.arduboy` is a zip itself; the core opens it.
-            Console::Arduboy => &["hex", "arduboy", "zip"],
+            Console::Arduboy => &["hex", "arduboy"],
             // A set is its archive, zipped or 7-Zipped.
             Console::Arcade => &["zip", "7z"],
             Console::Apps => &[],

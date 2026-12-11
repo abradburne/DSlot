@@ -18,7 +18,7 @@
   `Roms/WASM4`, zipped or not. Boxes, square as its screen is; a fantasy console's system card,
   with no photo. Artwork from libretro's thumbnails (`WASM-4`); no LaunchBox index.
 - **An Arduboy page**, for nibcase's Ardens core (`nibcase-ardens`): `.hex` and `.arduboy`
-  games in `Roms/ARDUBOY` (a `.hex` zipped or not). Boxes, landscape as its screen is; a system
+  games in `Roms/ARDUBOY` (not zipped: the core refuses a zipped `.hex`). Boxes, landscape as its screen is; a system
   card with the Arduboy's figures and photo (Drummyfish's, CC0). Artwork from libretro's
   thumbnails (`Arduboy Inc - Arduboy`); no LaunchBox index.
 
