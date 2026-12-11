@@ -17,25 +17,25 @@ are Evan Amos's public-domain photos (Commons' 960-pixel-wide renderings). The P
 is Sesu Prime's photograph with its background removed by RickyCourtney, under the Creative
 Commons Attribution-ShareAlike 3.0 licence (https://creativecommons.org/licenses/by-sa/3.0/),
 reduced from Commons' original (643 × 851) and set on white; its card credits it.
-300); it shows the Japanese Kids Computer Pico, and its card credits it. The Atari 2600's and
+The Atari 2600's and
 7800's were added on 11 December 2026, both Evan Amos's public-domain photos.
-300); it shows the Japanese Kids Computer Pico, and its card credits it. The ColecoVision,
+The ColecoVision,
 Intellivision and Vectrex photos were added on 11 December 2026, reduced from Commons'
 1280-pixel-wide renderings; all three are Evan Amos's. The ColecoVision's is public domain;
 the Intellivision's and the Vectrex's are under the Creative Commons Attribution-ShareAlike
 3.0 licence (https://creativecommons.org/licenses/by-sa/3.0/), and their cards credit them.
-300); it shows the Japanese Kids Computer Pico, and its card credits it. The SuperGrafx, PC-FX
+The SuperGrafx, PC-FX
 and Neo Geo CD photos were added on 11 December 2026, each Commons' 960-pixel-wide rendering
 trimmed of its white margin and reduced. All three are by Evan Amos: the Neo Geo CD's is in
 the public domain; the SuperGrafx's and the PC-FX's are under the Creative Commons
 Attribution-ShareAlike 3.0 licence (https://creativecommons.org/licenses/by-sa/3.0/), and
 their cards credit them.
-300); it shows the Japanese Kids Computer Pico, and its card credits it. The Dreamcast's was
+The Dreamcast's was
 added on 11 December 2026, Evan Amos's public-domain photo of the console alone.
-300); it shows the Japanese Kids Computer Pico, and its card credits it. The Nintendo 64's
+The Nintendo 64's
 was added on 11 December 2026, Evan Amos's public-domain photo, from Commons' 960-pixel-wide
 rendering.
-300); it shows the Japanese Kids Computer Pico, and its card credits it. The Arduboy's photo was
+The Arduboy's photo was
 added on 11 December 2026: Drummyfish's own photograph of an Arduboy's front and back,
 dedicated to the public domain (CC0 1.0), reduced from Commons' 960-pixel copy and cropped
 at the sides to the card's shape.

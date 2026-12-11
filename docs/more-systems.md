@@ -50,17 +50,15 @@ console. The Neo Geo CD's BIOS goes in a folder of its own, `BIOS/neocd/`, under
 core knows it by its contents); a loose `neocd_z.rom`, `neocd_f.rom` or `neocd_t.rom` in `BIOS/`
 is found too.
 
-The PlayStation's, PC Engine CD's, PC-FX's and Neo Geo CD's games are drawn as discs on the shelf, their print the box
 A Dreamcast game is a `.chd`, a `.gdi` (a GD-ROM's track list: the `.bin` and `.raw` tracks
 beside it are not shown as games of their own, as a cue sheet's aren't), a `.cue`, a `.cdi`, or
 a playlist of a game's discs. A `.gdi` and a `.cdi` are the Dreamcast's wherever they are; a
 `.chd` or `.cue` is by its folder, `Roms/DREAMCAST`. A dump that keeps each game in a folder of its own
 (`<Name>/disc.gdi`) shows as a folder with the game inside, named after the file ("disc"), and
 saves go by that name too, so two such games would share `Saves/DREAMCAST/disc/`: name the `.gdi`
-after its game, or keep a `.chd` beside the others. The shelf shows no RetroAchievements for a Dreamcast game yet:
-nib-cheevos has no rule for the console.
+after its game, or keep a `.chd` beside the others.
 
-The PlayStation's, PC Engine CD's, Mega-CD's and Dreamcast's games are drawn as discs on the shelf, their print the box
+The PlayStation's, PC Engine CD's, Mega-CD's, PC-FX's, Neo Geo CD's and Dreamcast's games are drawn as discs on the shelf, their print the box
 art (`Imgs/`) or a label (`Labels/`). The PSP's are drawn as UMDs, to a UMD's proportions: the
 60 mm disc in its 64 x 65 mm shell, half round at the top and a wide arc at the bottom, the same print
 seen through the milky shell, a white "UMD" cap on the hub, the shell's notch at the bottom
