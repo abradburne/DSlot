@@ -1,0 +1,17 @@
+# WASM-4: the system card for WASM-4 carts. A fantasy console: there is no machine, so (as
+# Ports) no photo, and only the figures its own rules give; from its own documentation,
+# https://wasm4.org/docs/ (the repository's site/docs/intro.md, read 11 December 2026), and
+# the date of its repository's first commit. The bio and fact are DSlot's own words.
+name = "WASM-4"
+maker = "Bruno Garcia and contributors"
+source = "https://wasm4.org/docs/"
+bio = "A fantasy console for games made with WebAssembly: a cart is one small .wasm file, written in any language that compiles to it, Rust, Go and AssemblyScript among them. It first appeared in July 2021 and is free and open source. Its limits are tight on purpose: four colours at a time and 64 KB for everything."
+fact = "A game has 1,024 bytes of disk to save to, and four colours it may change whenever it likes."
+
+[[stats]]
+label = "Released"
+value = "2021"
+
+[[stats]]
+label = "Screen"
+value = "160 × 160, 4 colours"

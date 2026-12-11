@@ -2876,6 +2876,7 @@ pub(crate) fn console_colour(console: Console) -> Color {
         Console::WonderSwan => Color::RGB(80, 100, 120),
         Console::Pico8 => Color::RGB(126, 37, 83),
         Console::Tic80 => Color::RGB(41, 54, 111),
+        Console::Wasm4 => Color::RGB(52, 104, 86),
         Console::Arcade => Color::RGB(120, 40, 60),
         Console::Ports => Color::RGB(150, 70, 48),
         Console::Apps => Color::RGB(46, 88, 90),
@@ -3001,6 +3002,7 @@ fn bar_for(console: Console) -> usize {
         | Console::WonderSwan
         | Console::Pico8
         | Console::Tic80
+        | Console::Wasm4
         | Console::Arcade
         | Console::Sega32x
         | Console::Pico => 1,

@@ -13,6 +13,7 @@
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
 | PICO-8 / PICO-8 | `PICO8` | `.p8.png`, `.p8`, `.zip` | `nibcase-fake08` (FAKE-08, a free reimplementation; no BIOS) |
 | TIC-80 / TIC-80 | `TIC80` | `.tic`, `.zip` | `nibcase-tic80` (no BIOS) |
+| WASM-4 / WASM-4 | `WASM4` | `.wasm`, `.zip` | `nibcase-wasm4` (no BIOS) |
 
 Put games in `Roms/<folder>` on either card, and BIOS files in `BIOS/` at the top of either card.
 Names come from the files, less what is in brackets; box art goes in `Imgs/` as for every
@@ -48,6 +49,7 @@ RetroAchievements console.
 
 TIC-80 carts are `.tic` files in `Roms/TIC80`. TIC-80 is a fantasy computer too: its card has
 no photo, and its boxes are landscape, the shape of its screen.
+WASM-4 carts are `.wasm` files in `Roms/WASM4`; a fantasy console again, its boxes square.
 
 DSlot draws no carts for the other systems yet: a disk is no cart, and the Master
 System's, PC Engine's, Neo Geo Pocket's and WonderSwan's carts have no shells drawn. Their pages

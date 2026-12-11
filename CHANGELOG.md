@@ -14,6 +14,9 @@
   zipped or not. Boxes (no carts drawn), landscape as a cart's cover is; a fantasy computer's
   system card, with no photo. Artwork comes from libretro's thumbnails (`TIC-80`); there is no
   LaunchBox index for it.
+- **A WASM-4 page**, for nibcase's WASM-4 core (`nibcase-wasm4`): `.wasm` carts in
+  `Roms/WASM4`, zipped or not. Boxes, square as its screen is; a fantasy console's system card,
+  with no photo. Artwork from libretro's thumbnails (`WASM-4`); no LaunchBox index.
 
 ## 1.0.0-beta3
 

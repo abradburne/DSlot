@@ -69,6 +69,9 @@ pub enum Console {
     /// TIC-80 carts (`.tic`), from `Roms/TIC80`: the fantasy computer's own format. No carts
     /// drawn.
     Tic80,
+    /// WASM-4 carts (`.wasm`), from `Roms/WASM4`: a game is one small WebAssembly file. No
+    /// carts drawn.
+    Wasm4,
     /// Arcade boards (Neo Geo, CPS and the others): each game a MAME-style set, a `.zip` or
     /// `.7z` named by the set (`mslug.zip`), named on the shelf by its emulator's list
     /// (`[games]`). No carts; a board's BIOS set (`neogeo.zip`) is no game and isn't shown.
@@ -186,7 +189,7 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 27] = [
+    pub const ALL: [Console; 28] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -212,11 +215,12 @@ impl Console {
         Console::GameWatch,
         Console::Pico8,
         Console::Tic80,
+        Console::Wasm4,
         Console::Arcade,
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 28] = [
+    pub const PAGES: [Console; 29] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -242,6 +246,7 @@ impl Console {
         Console::GameWatch,
         Console::Pico8,
         Console::Tic80,
+        Console::Wasm4,
         Console::Arcade,
         Console::Ports,
         Console::Apps,
@@ -277,6 +282,7 @@ impl Console {
             Console::GameWatch => "GW",
             Console::Pico8 => "PICO8",
             Console::Tic80 => "TIC80",
+            Console::Wasm4 => "WASM4",
             Console::Arcade => "ARCADE",
             Console::Ports => "PORTS",
             Console::Apps => "APPS",
@@ -320,6 +326,7 @@ impl Console {
             Console::GameWatch => "Game & Watch",
             Console::Pico8 => "PICO-8",
             Console::Tic80 => "TIC-80",
+            Console::Wasm4 => "WASM-4",
             Console::Arcade => "Arcade",
             Console::Ports => "Ports",
             Console::Apps => "Apps",
@@ -354,6 +361,7 @@ impl Console {
             Console::GameWatch => "G&W",
             Console::Pico8 => "PICO-8",
             Console::Tic80 => "TIC-80",
+            Console::Wasm4 => "WASM-4",
             Console::Arcade => "Arcade",
             Console::Ports => "Ports",
             Console::Apps => "Apps",
@@ -388,6 +396,7 @@ impl Console {
             Console::GameWatch => "gamewatch",
             Console::Pico8 => "pico8",
             Console::Tic80 => "tic80",
+            Console::Wasm4 => "wasm4",
             Console::Arcade => "arcade",
             Console::Ports => "ports",
             Console::Apps => "apps",
@@ -431,6 +440,7 @@ impl Console {
             Console::GameWatch => "mgw",
             Console::Pico8 => "p8",
             Console::Tic80 => "tic",
+            Console::Wasm4 => "wasm",
             Console::Arcade => "zip",
             Console::Ports => "sh",
             // Apps are folders, not ROM files: never scanned for.
@@ -476,6 +486,7 @@ impl Console {
             // A `.png` only as `.p8.png` ([`is_p8_png`]): the scan passes other pictures over.
             Console::Pico8 => &["p8", "png", "zip"],
             Console::Tic80 => &["tic", "zip"],
+            Console::Wasm4 => &["wasm", "zip"],
             // A set is its archive, zipped or 7-Zipped.
             Console::Arcade => &["zip", "7z"],
             Console::Apps => &[],
@@ -510,6 +521,7 @@ impl Console {
             Console::GameWatch => "gamewatch.bin",
             Console::Pico8 => "pico8.bin",
             Console::Tic80 => "tic80.bin",
+            Console::Wasm4 => "wasm4.bin",
             Console::Arcade => "arcade.bin",
             Console::Ports => "ports.bin",
             Console::Apps => "apps.bin",
@@ -544,6 +556,7 @@ impl Console {
             Console::GameWatch => "",
             Console::Pico8 => "",
             Console::Tic80 => "",
+            Console::Wasm4 => "",
             Console::Arcade => "",
             Console::Ports => "",
             Console::Apps => "",
@@ -1138,6 +1151,7 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::NeoGeoPocket
         | Console::Pico8
         | Console::Tic80
+        | Console::Wasm4
         | Console::WonderSwan => (String::new(), vec![tidy(stem)], None),
         // A set's name says little (`mslug`): its emulator's list names it (`name_from_lists`).
         Console::Arcade => (String::new(), vec![stem.to_owned()], None),
@@ -2201,12 +2215,20 @@ mod tests {
     #[test]
     fn small_systems_carts() {
         let dir = TempDir::new("small-systems");
-        for (console, folder, files, stems) in [(
-            Console::Tic80,
-            "TIC80",
-            ["Quest (v1.2).tic", "Tetris.tic.zip"],
-            ["Quest (v1.2)", "Tetris"],
-        )] {
+        for (console, folder, files, stems) in [
+            (
+                Console::Tic80,
+                "TIC80",
+                ["Quest (v1.2).tic", "Tetris.tic.zip"],
+                ["Quest (v1.2)", "Tetris"],
+            ),
+            (
+                Console::Wasm4,
+                "WASM4",
+                ["antcopter.wasm", "2048.wasm.zip"],
+                ["2048", "antcopter"],
+            ),
+        ] {
             let at = dir.path().join(folder);
             fs::create_dir_all(&at).unwrap();
             for file in files {

@@ -264,6 +264,7 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::WonderSwan
         | Console::Pico8
         | Console::Tic80
+        | Console::Wasm4
         | Console::Arcade
         | Console::MegaCd
         | Console::Pico => None,
@@ -320,6 +321,7 @@ pub fn slot(console: Console) -> Slot {
         | Console::WonderSwan
         | Console::Pico8
         | Console::Tic80
+        | Console::Wasm4
         | Console::Arcade
         | Console::MegaCd
         | Console::Sega32x
@@ -486,6 +488,7 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         | Console::WonderSwan
         | Console::Pico8
         | Console::Tic80
+        | Console::Wasm4
         | Console::Arcade
         | Console::Pico => (GBA_CART_W, GBA_CART_H),
         Console::Gb | Console::Gbc => (GB_CART_W, GB_CART_H),
@@ -523,6 +526,7 @@ pub fn box_size(console: Console) -> (usize, usize) {
         | Console::PlayStation
         | Console::NeoGeoPocket
         | Console::WonderSwan
+        | Console::Wasm4
         | Console::Arcade => GBA_BOX,
         Console::Pico8 => PICO8_BOX,
         Console::Psp => PSP_BOX,
@@ -1166,6 +1170,7 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::WonderSwan
         | Console::Pico8
         | Console::Tic80
+        | Console::Wasm4
         | Console::Arcade
         | Console::MegaCd
         | Console::Pico => printed_gba(game, fonts, sw, sh, cover),
