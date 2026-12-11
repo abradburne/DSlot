@@ -182,6 +182,7 @@ pub fn console_key(console: Console) -> Option<&'static str> {
         Console::Psp => "psp",
         Console::Atari2600 => "a2600",
         Console::Atari7800 => "a7800",
+        Console::Dreamcast => "dc",
         Console::Lynx => "lynx",
         Console::NeoGeoPocket => "ngp",
         Console::NeoGeoCd => "neocd",

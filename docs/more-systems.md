@@ -13,6 +13,7 @@
 | PlayStation Portable / PSP | `PSP` | `.iso`, `.cso`, `.chd`, `.pbp` (never zipped); a download as `<Name>/EBOOT.PBP` | nibcase with the PPSSPP core (no BIOS) |
 | Atari 2600 / 2600 | `A2600` | `.a26`, and `.bin` in this folder (never zipped) | `nibcase-stella` (no BIOS) |
 | Atari 7800 / 7800 | `A7800` | `.a78`, `.zip`, and `.bin` in this folder | `nibcase-prosystem` (no BIOS needed) |
+| Dreamcast / DC | `DC` | `.m3u`, `.chd`, `.gdi`, `.cue`, `.cdi` (never zipped) | `nibcase-flycast` (`dc_boot.bin` in `BIOS/dc/` or `BIOS/` is optional) |
 | Neo Geo Pocket / NGP | `NGP` | `.ngp`, `.ngc`, `.zip` | `nibcase-beetle-ngp` |
 | Neo Geo CD / NG CD | `NEOCD` | `.cue`, `.chd` (never zipped) | `nibcase-neocd` (needs your console's BIOS in `BIOS/neocd/`) |
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
@@ -45,6 +46,16 @@ core knows it by its contents); a loose `neocd_z.rom`, `neocd_f.rom` or `neocd_t
 is found too.
 
 The PlayStation's, PC Engine CD's, PC-FX's and Neo Geo CD's games are drawn as discs on the shelf, their print the box
+A Dreamcast game is a `.chd`, a `.gdi` (a GD-ROM's track list: the `.bin` and `.raw` tracks
+beside it are not shown as games of their own, as a cue sheet's aren't), a `.cue`, a `.cdi`, or
+a playlist of a game's discs. A `.gdi` and a `.cdi` are the Dreamcast's wherever they are; a
+`.chd` or `.cue` is by its folder, `Roms/DC`. A dump that keeps each game in a folder of its own
+(`<Name>/disc.gdi`) shows as a folder with the game inside, named after the file ("disc"), and
+saves go by that name too, so two such games would share `Saves/DC/disc/`: name the `.gdi`
+after its game, or keep a `.chd` beside the others. The shelf shows no RetroAchievements for a Dreamcast game yet:
+nib-cheevos has no rule for the console.
+
+The PlayStation's, PC Engine CD's, Mega-CD's and Dreamcast's games are drawn as discs on the shelf, their print the box
 art (`Imgs/`) or a label (`Labels/`). The PSP's are drawn as UMDs, to a UMD's proportions: the
 60 mm disc in its 64 x 65 mm shell, half round at the top and a wide arc at the bottom, the same print
 seen through the milky shell, a white "UMD" cap on the hub, the shell's notch at the bottom

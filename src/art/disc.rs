@@ -40,6 +40,11 @@ pub fn is_disc(console: Console) -> bool {
             | Console::MegaCd
             | Console::PcFx
             | Console::NeoGeoCd
+        Console::PlayStation
+            | Console::Psp
+            | Console::PcEngineCd
+            | Console::MegaCd
+            | Console::Dreamcast
     )
 }
 

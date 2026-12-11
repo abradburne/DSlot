@@ -119,6 +119,7 @@ fn bios(console: Console) -> (&'static [&'static str], &'static [&'static str]) 
         // PokeMini has a free BIOS of its own; the console's is the player's choice.
         Console::PokemonMini => (&[], &["bios.min"]),
         Console::PcFx => (&["pcfx.rom"], &[]),
+        Console::Dreamcast => (&[], &["dc_boot.bin"]),
         _ => (&[], &[]),
     }
 }

@@ -38,6 +38,12 @@
   SuperGrafx's and PC-FX's photos by Evan Amos, CC BY-SA 3.0). A `.pce`, `.cue` or `.chd`
   outside these folders is whose it was.
 
+
+- **Dreamcast**: a page for discs in `Roms/DC` (`.chd`, `.gdi`, `.cue`, `.cdi`, or an `.m3u` of
+  a game's discs), played by nibcase with the Flycast core (`nibcase-flycast`). A `.gdi`'s
+  tracks aren't listed as games; games are drawn as discs; a system card with its photo, and
+  LaunchBox's disc and box art. `dc_boot.bin` is optional, named in the folder's README.
+
 ## 1.0.0-beta3
 
 - **Rumble**, on nibOS: a switch on the System page (Sound) turns games' rumble off for the

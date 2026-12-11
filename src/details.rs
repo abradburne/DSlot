@@ -101,6 +101,7 @@ pub fn thumbnail_system(console: Console) -> Option<&'static str> {
         Console::Psp => "Sony - PlayStation Portable",
         Console::Atari2600 => "Atari - 2600",
         Console::Atari7800 => "Atari - 7800",
+        Console::Dreamcast => "Sega - Dreamcast",
         Console::Lynx => "Atari - Lynx",
         Console::NeoGeoPocket => "SNK - Neo Geo Pocket Color",
         Console::NeoGeoCd => "SNK - Neo Geo CD",

@@ -2879,6 +2879,7 @@ pub(crate) fn console_colour(console: Console) -> Color {
         Console::PcFx => Color::RGB(132, 128, 118),
         Console::PlayStation => Color::RGB(110, 112, 122),
         Console::Psp => Color::RGB(42, 44, 52),
+        Console::Dreamcast => Color::RGB(196, 96, 44),
         Console::NeoGeoPocket => Color::RGB(40, 70, 120),
         Console::NeoGeoCd => Color::RGB(30, 32, 40),
         Console::WonderSwan => Color::RGB(80, 100, 120),
@@ -2996,6 +2997,8 @@ fn bar_for(console: Console) -> usize {
         | Console::MegaCd
         | Console::PcFx
         | Console::NeoGeoCd => 2,
+        | Console::MegaCd
+        | Console::Dreamcast => 2,
         Console::Gba
         | Console::GbaDs
         | Console::Snes
