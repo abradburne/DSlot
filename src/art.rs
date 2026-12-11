@@ -258,6 +258,7 @@ fn shell_of(console: Console) -> Option<fn() -> Frame> {
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::Dreamcast
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Arcade
@@ -312,6 +313,7 @@ pub fn slot(console: Console) -> Slot {
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::Dreamcast
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Arcade
@@ -467,7 +469,11 @@ pub fn cart_size(console: Console) -> (usize, usize) {
         Console::MegaDrive | Console::Sega32x => MD_CART,
         Console::GameGear => GG_CART,
         Console::Lynx => LYNX_CART,
-        Console::PlayStation | Console::Psp | Console::PcEngineCd | Console::MegaCd => disc::SIZE,
+        Console::PlayStation
+        | Console::Psp
+        | Console::PcEngineCd
+        | Console::MegaCd
+        | Console::Dreamcast => disc::SIZE,
         // A page without carts is a grid or a list: their size is asked for, never drawn.
         Console::GameWatch
         | Console::Apps
@@ -511,6 +517,7 @@ pub fn box_size(console: Console) -> (usize, usize) {
         | Console::PcEngine
         | Console::PcEngineCd
         | Console::MegaCd
+        | Console::Dreamcast
         | Console::PlayStation
         | Console::NeoGeoPocket
         | Console::WonderSwan
@@ -1152,6 +1159,7 @@ fn cart(shell: &Shell, game: &Game, fonts: &Fonts, cover: Option<&Img>, looks: L
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::Dreamcast
         | Console::NeoGeoPocket
         | Console::WonderSwan
         | Console::Arcade

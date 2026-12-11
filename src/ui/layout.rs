@@ -284,7 +284,8 @@ pub fn cart_geometry(console: Console) -> (f32, f32, f32) {
         | Console::PlayStation
         | Console::Psp
         | Console::PcEngineCd
-        | Console::MegaCd => (GB_SIZE, GB_STEP),
+        | Console::MegaCd
+        | Console::Dreamcast => (GB_SIZE, GB_STEP),
         _ => (SLOT2_SIZE, SLOT2_STEP),
     };
     match art::slot(console) {

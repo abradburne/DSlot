@@ -9,6 +9,7 @@
 | PC Engine CD / PCE CD | `PCECD` | `.cue`, `.chd` (never zipped) | `nibcase-beetle-pce-fast` (needs `syscard3.pce` in `BIOS/`) |
 | PlayStation / PS | `PS` | `.m3u`, `.chd`, `.cue`, `.pbp` (never zipped) | `nibcase-pcsx-rearmed` (a BIOS such as `scph5501.bin` in `BIOS/` is optional) |
 | PlayStation Portable / PSP | `PSP` | `.iso`, `.cso`, `.chd`, `.pbp` (never zipped); a download as `<Name>/EBOOT.PBP` | nibcase with the PPSSPP core (no BIOS) |
+| Dreamcast / DC | `DC` | `.m3u`, `.chd`, `.gdi`, `.cue`, `.cdi` (never zipped) | `nibcase-flycast` (`dc_boot.bin` in `BIOS/dc/` or `BIOS/` is optional) |
 | Neo Geo Pocket / NGP | `NGP` | `.ngp`, `.ngc`, `.zip` | `nibcase-beetle-ngp` |
 | WonderSwan / WS | `WS` | `.ws`, `.wsc`, `.zip` | `nibcase-beetle-wswan` |
 
@@ -26,7 +27,15 @@ Its box art is `Roms/PSP/Imgs/<Name>.png`, beside the other PSP games', and its 
 with no `EBOOT.PBP` in it is passed over. A folder copied in while DSlot runs shows up when its
 `EBOOT.PBP` is in place by the time DSlot looks; if it doesn't, **Rescan games** finds it.
 
-The PlayStation's and PC Engine CD's games are drawn as discs on the shelf, their print the box
+A Dreamcast game is a `.chd`, a `.gdi` (a GD-ROM's track list: the `.bin` and `.raw` tracks
+beside it are not shown as games of their own, as a cue sheet's aren't), a `.cue`, a `.cdi`, or
+a playlist of a game's discs. A `.gdi` and a `.cdi` are the Dreamcast's wherever they are; a
+`.chd` or `.cue` is by its folder, `Roms/DC`. Dumps that keep each game in a folder of its own
+(`<Name>/disc.gdi`) show as a folder with the game inside, named after the file: a `.chd` beside
+the others reads better. The shelf shows no RetroAchievements for a Dreamcast game yet:
+nib-cheevos has no rule for the console.
+
+The PlayStation's, PC Engine CD's, Mega-CD's and Dreamcast's games are drawn as discs on the shelf, their print the box
 art (`Imgs/`) or a label (`Labels/`). The PSP's are drawn as UMDs, to a UMD's proportions: the
 60 mm disc in its 64 x 65 mm shell, half round at the top and a wide arc at the bottom, the same print
 seen through the milky shell, a white "UMD" cap on the hub, the shell's notch at the bottom

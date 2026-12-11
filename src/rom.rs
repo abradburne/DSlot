@@ -57,6 +57,8 @@ pub enum Console {
     /// The PlayStation Portable's UMDs (small discs in a shell), and its downloads (an
     /// EBOOT.PBP in a folder of its own): no carts.
     Psp,
+    /// Sega's Dreamcast's discs (GD-ROMs, and CDs), from `Roms/DC`: no carts.
+    Dreamcast,
     Lynx,
     NeoGeoPocket,
     WonderSwan,
@@ -179,7 +181,7 @@ impl HomeSection {
 
 impl Console {
     /// The consoles, as against the apps, in tab order.
-    pub const ALL: [Console; 25] = [
+    pub const ALL: [Console; 26] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -195,6 +197,7 @@ impl Console {
         Console::MasterSystem,
         Console::Sg1000,
         Console::GameGear,
+        Console::Dreamcast,
         Console::PcEngine,
         Console::PcEngineCd,
         Console::PlayStation,
@@ -207,7 +210,7 @@ impl Console {
         Console::Ports,
     ];
     /// Every page there can be, in tab order: the consoles, then the apps.
-    pub const PAGES: [Console; 26] = [
+    pub const PAGES: [Console; 27] = [
         Console::Ds,
         Console::Gba,
         Console::GbaDs,
@@ -223,6 +226,7 @@ impl Console {
         Console::MasterSystem,
         Console::Sg1000,
         Console::GameGear,
+        Console::Dreamcast,
         Console::PcEngine,
         Console::PcEngineCd,
         Console::PlayStation,
@@ -260,6 +264,7 @@ impl Console {
             Console::PcEngineCd => "PCECD",
             Console::PlayStation => "PS",
             Console::Psp => "PSP",
+            Console::Dreamcast => "DC",
             Console::Lynx => "LYNX",
             Console::NeoGeoPocket => "NGP",
             Console::WonderSwan => "WS",
@@ -301,6 +306,7 @@ impl Console {
             Console::PcEngineCd => "PC Engine CD",
             Console::PlayStation => "PlayStation",
             Console::Psp => "PlayStation Portable",
+            Console::Dreamcast => "Dreamcast",
             Console::Lynx => "Atari Lynx",
             Console::NeoGeoPocket => "Neo Geo Pocket",
             Console::WonderSwan => "WonderSwan",
@@ -333,6 +339,7 @@ impl Console {
             Console::PcEngineCd => "PCE CD",
             Console::PlayStation => "PS",
             Console::Psp => "PSP",
+            Console::Dreamcast => "DC",
             Console::Lynx => "Lynx",
             Console::NeoGeoPocket => "NGP",
             Console::WonderSwan => "WS",
@@ -365,6 +372,7 @@ impl Console {
             Console::PcEngineCd => "pcenginecd",
             Console::PlayStation => "playstation",
             Console::Psp => "psp",
+            Console::Dreamcast => "dreamcast",
             Console::Lynx => "lynx",
             Console::NeoGeoPocket => "neogeopocket",
             Console::WonderSwan => "wonderswan",
@@ -406,6 +414,7 @@ impl Console {
             Console::PcEngineCd => "cue",
             Console::PlayStation => "pbp",
             Console::Psp => "iso",
+            Console::Dreamcast => "gdi",
             Console::Lynx => "lnx",
             Console::NeoGeoPocket => "ngp",
             Console::WonderSwan => "ws",
@@ -446,6 +455,9 @@ impl Console {
             Console::PcEngineCd => &["cue", "chd", "m3u"],
             Console::PlayStation => &["m3u", "chd", "cue", "pbp"],
             Console::Psp => &["iso", "cso", "chd", "pbp"],
+            // A .gdi lists a GD-ROM's tracks (.bin, .raw) as a .cue lists a CD's: the tracks
+            // are not games of their own. A .cdi is a whole CD.
+            Console::Dreamcast => &["m3u", "chd", "gdi", "cue", "cdi"],
             Console::Lynx => &["lnx", "zip"],
             Console::NeoGeoPocket => &["ngp", "ngc", "zip"],
             Console::WonderSwan => &["ws", "wsc", "zip"],
@@ -480,6 +492,7 @@ impl Console {
             Console::PcEngineCd => "pcenginecd.bin",
             Console::PlayStation => "playstation.bin",
             Console::Psp => "psp.bin",
+            Console::Dreamcast => "dreamcast.bin",
             Console::Lynx => "lynx.bin",
             Console::NeoGeoPocket => "neogeopocket.bin",
             Console::WonderSwan => "wonderswan.bin",
@@ -512,6 +525,7 @@ impl Console {
             Console::PcEngineCd => "",
             Console::PlayStation => "",
             Console::Psp => "",
+            Console::Dreamcast => "",
             Console::Lynx => "",
             Console::NeoGeoPocket => "",
             Console::WonderSwan => "",
@@ -1099,6 +1113,7 @@ fn read_header(console: Console, path: &Path, stem: &str) -> (String, Vec<String
         | Console::PcEngineCd
         | Console::PlayStation
         | Console::Psp
+        | Console::Dreamcast
         | Console::NeoGeoPocket
         | Console::WonderSwan => (String::new(), vec![tidy(stem)], None),
         // A set's name says little (`mslug`): its emulator's list names it (`name_from_lists`).
@@ -1155,6 +1170,7 @@ pub fn read_one(path: &Path) -> Option<Game> {
                 || (*c == Console::WonderSwan && rom_ext == "wsc")
                 || (*c == Console::PcEngineCd && rom_ext == "chd")
                 || (*c == Console::Psp && rom_ext == "cso")
+                || (*c == Console::Dreamcast && rom_ext == "cdi")
         });
     let console = Console::from_folder(folder)
         .or(by_ext)
@@ -2045,6 +2061,71 @@ mod tests {
             read_one(&dir.path().join("mslug.zip")).map(|g| g.console),
             Some(Console::Arcade)
         );
+    }
+
+    /// The Dreamcast's discs: a .gdi's tracks and a playlist's discs aren't games of their own;
+    /// a .gdi and a .cdi are the Dreamcast's anywhere, a .chd or .cue by its folder.
+    #[test]
+    fn dreamcast_discs() {
+        let dir = TempDir::new("dreamcast");
+        let dc = dir.path().join("Roms").join(Console::Dreamcast.folder());
+        fs::create_dir_all(&dc).unwrap();
+        for name in [
+            "Harbour Rally (USA).gdi",
+            "Harbour Rally (USA) (Track 1).bin",
+            "Harbour Rally (USA) (Track 2).raw",
+            "Harbour Rally (USA) (Track 3).bin",
+            "Kite Fighters (Japan).chd",
+            "Moon Courier (Europe).cdi",
+            "Paper Kingdom (USA).cue",
+            "Paper Kingdom (USA).bin",
+            "Long Road (USA) (Disc 1).chd",
+            "Long Road (USA) (Disc 2).chd",
+            "Notes.txt",
+        ] {
+            fs::write(dc.join(name), b"fixture").unwrap();
+        }
+        fs::write(
+            dc.join("Long Road (USA).m3u"),
+            "Long Road (USA) (Disc 1).chd\nLong Road (USA) (Disc 2).chd\n",
+        )
+        .unwrap();
+        let cache = dir.path().join(Console::Dreamcast.known());
+        let mut names: Vec<String> = scan(Console::Dreamcast, std::slice::from_ref(&dc), &cache)
+            .into_iter()
+            .map(|g| g.title.join(" "))
+            .collect();
+        names.sort();
+        assert_eq!(
+            names,
+            [
+                "Harbour Rally",
+                "Kite Fighters",
+                "Long Road",
+                "Moon Courier",
+                "Paper Kingdom"
+            ]
+        );
+        assert_eq!(Console::from_folder("DC"), Some(Console::Dreamcast));
+        let console = |p: &Path| read_one(p).map(|g| g.console);
+        assert_eq!(
+            console(&dc.join("Kite Fighters (Japan).chd")),
+            Some(Console::Dreamcast)
+        );
+        assert_eq!(
+            console(&dc.join("Paper Kingdom (USA).cue")),
+            Some(Console::Dreamcast)
+        );
+        for (file, whose) in [
+            ("x.gdi", Console::Dreamcast),
+            ("x.cdi", Console::Dreamcast),
+            ("x.chd", Console::PcEngineCd),
+            ("x.cue", Console::PcEngineCd),
+        ] {
+            fs::write(dir.path().join(file), b"fixture").unwrap();
+            assert_eq!(console(&dir.path().join(file)), Some(whose), "{file}");
+        }
+        assert!(crate::art::disc::is_disc(Console::Dreamcast));
     }
 
     /// PicoDrive's pages: Mega-CD discs and Pico carts by their folders, 32X carts by their

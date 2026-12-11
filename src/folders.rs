@@ -115,6 +115,7 @@ fn bios(console: Console) -> (&'static [&'static str], &'static [&'static str]) 
         // One a region: the US, Europe and Japan's (PicoDrive's names).
         Console::MegaCd => (&["bios_CD_U.bin", "bios_CD_E.bin", "bios_CD_J.bin"], &[]),
         Console::PlayStation => (&[], &["scph5501.bin", "scph1001.bin", "scph7001.bin"]),
+        Console::Dreamcast => (&[], &["dc_boot.bin"]),
         _ => (&[], &[]),
     }
 }

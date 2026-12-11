@@ -34,7 +34,11 @@ const RIM: f32 = 0.985;
 pub fn is_disc(console: Console) -> bool {
     matches!(
         console,
-        Console::PlayStation | Console::Psp | Console::PcEngineCd | Console::MegaCd
+        Console::PlayStation
+            | Console::Psp
+            | Console::PcEngineCd
+            | Console::MegaCd
+            | Console::Dreamcast
     )
 }
 
